@@ -31,7 +31,7 @@ func TestReleaseCompiler(t *testing.T) {
 	if !strings.Contains(read("go.mod"), "\ngo "+patch+"\n") {
 		t.Error("go.mod does not require the patched release compiler")
 	}
-	for _, name := range []string{"README.md", "docs/release-notes/v0.1.0-draft.md"} {
+	for _, name := range []string{"README.md", "docs/release-notes/v0.1.1.md"} {
 		if !strings.Contains(read(name), "Go "+patch+" or later") {
 			t.Errorf("%s recommends a different Go version", name)
 		}

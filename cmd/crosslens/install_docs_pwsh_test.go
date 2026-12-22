@@ -65,7 +65,7 @@ func TestWindowsInstallStopsAsOneUnit(t *testing.T) {
 	for name, script := range map[string]string{
 		"git":           "mkdir -p crosslens-source; exit $GIT_RC",
 		"go":            "exit $GO_RC",
-		"crosslens.exe": "echo crosslens 0.1.0",
+		"crosslens.exe": "echo crosslens 0.1.1",
 	} {
 		if err := os.WriteFile(filepath.Join(bin, name), []byte("#!/bin/sh\n"+script+"\n"), 0o755); err != nil {
 			t.Fatal(err)
@@ -77,8 +77,8 @@ func TestWindowsInstallStopsAsOneUnit(t *testing.T) {
 	}{{"good", "0", "0", true}, {"failed clone", "1", "0", false}, {"failed build", "0", "1", false}} {
 		for _, how := range []string{"pasted", "saved"} {
 			out := pwsh(t, how, block, t.TempDir(), "GIT_RC="+tc.git, "GO_RC="+tc.build, "HOME="+t.TempDir(),
-				"CROSSLENS_SOURCE=mirror", "PATH="+bin+string(os.PathListSeparator)+os.Getenv("PATH"))
-			if got := strings.Contains(out, "crosslens 0.1.0"); got != tc.pass {
+				"PATH="+bin+string(os.PathListSeparator)+os.Getenv("PATH"))
+			if got := strings.Contains(out, "crosslens 0.1.1"); got != tc.pass {
 				t.Errorf("%s, %s: version shown = %t, want %t\n%s", tc.name, how, got, tc.pass, out)
 			}
 		}
@@ -89,7 +89,7 @@ func TestWindowsInstallStopsAsOneUnit(t *testing.T) {
 func TestWindowsDownloadCheckStopsAsOneUnit(t *testing.T) {
 	block := powershellBlock(t, "minisign -V")
 	requireTools(t, "pwsh", "minisign")
-	const archive = "crosslens-0.1.0-win32-x64.zip"
+	const archive = "crosslens-0.1.1-win32-x64.zip"
 	const success = "Checksum matches " + archive
 	keys := t.TempDir()
 	run := func(dir string, name string, args ...string) {
@@ -122,7 +122,7 @@ func TestWindowsDownloadCheckStopsAsOneUnit(t *testing.T) {
 	} {
 		dir := t.TempDir()
 		for name, data := range map[string]string{
-			"release.pub": string(pub), archive: "archive", "provenance.json": "{}\n",
+			"crosslens-release.pub": string(pub), archive: "archive", "provenance.json": "{}\n",
 			"SHA256SUMS": fmt.Sprintf("%x  %s\n", sha256.Sum256([]byte(tc.listed)), archive),
 		} {
 			if err := os.WriteFile(filepath.Join(dir, name), []byte(data), 0o600); err != nil {

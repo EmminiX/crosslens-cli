@@ -1,6 +1,6 @@
 # Privacy
 
-Last updated: 13 October 2026
+Last updated: 22 December 2026
 
 crosslens is a local source-repository audit tool. This notice explains what it reads, stores and
 can send.
@@ -81,12 +81,11 @@ name later changes.
 GitHub privacy statement:
 https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
 
-## Future project website
+## Project website
 
-A future crosslens website must publish its own controller identity, hosting, logs, analytics,
-forms, storage, retention, rights and contact details. This file must not claim that a future site
-collects nothing until its deployed code and hosting settings have been checked.
+The project website is https://crosslense.eu. It has its own privacy notice at
+https://crosslense.eu/privacy. This file covers the crosslens tool, not the website.
 
 ## Contact
 
-The approved privacy contact will be published with the project’s controller notice before public launch.
+The privacy notice at https://crosslense.eu/privacy names the controller and the privacy contact.

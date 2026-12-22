@@ -3,8 +3,8 @@
 > **Start here:** [1. Vocabulary](#1-vocabulary), [5. Behaviour](#5-behaviour), [15. Decisions and open questions](#15-decisions-and-open-questions).
 
 Written 2026-10-09. Revised the same day after an independent review of the first draft, and
-again after the first independent re-check. Status: draft for re-review.
-No product code exists yet.
+again after the first independent re-check. Status: built and released. The first public version is
+0.1.0, of 2026-12-22.
 This file records what was decided and what is proposed. Section 2 separates the two.
 
 `crosslens` is a local audit tool for source repositories. Two passes read the same pinned
@@ -885,9 +885,9 @@ they cannot drift from the body.
 
 ## 14. Facts
 
-- The candidate targets a fresh repository at `EmminiX/crosslens-cli` and six scoped,
-  private npm packages. Confirm the repository, account and namespace before enabling
-  any public distribution. A previous availability check does not reserve a name.
+- crosslens is public. The repository is `EmminiX/crosslens-cli`, first released as v0.1.0 on
+  2026-12-22. npm distribution is six scoped packages, the launcher and one per platform, all
+  with the release version.
 - Other GitHub accounts hold small repositories named `crosslens`. The bare GitHub handle is taken.
   source: name check in the first investigation report, 2026-10-09.
 - Kimi Code cannot be run on the licence holder's current plan.

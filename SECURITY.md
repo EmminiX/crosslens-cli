@@ -2,10 +2,8 @@
 
 ## Reporting a vulnerability
 
-For this candidate, use the private channel that supplied the build. Public
-distribution is pending. After release, confirm the official project address
-and check that private reporting is enabled before opening a private advisory
-at `https://github.com/EmminiX/crosslens-cli/security/advisories/new`.
+Report it privately on the official repository, by opening a private advisory at
+`https://github.com/EmminiX/crosslens-cli/security/advisories/new`.
 
 Do not open a public issue, discussion or pull request for a vulnerability. No email address is
 monitored for vulnerability reports.

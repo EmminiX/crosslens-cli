@@ -1,27 +1,50 @@
-# crosslens launcher
+# crosslens
 
-This package holds only a small launcher script. The crosslens binary comes from one optional
-platform package in the same scope, which npm installs inside this package's own
-`node_modules`.
+crosslens is a local command-line tool that audits one committed snapshot of a Git repository,
+checks that every finding cites lines that exist in it, and writes a Markdown, JSON, SARIF or HTML
+report. It finds and documents problems; it does not fix them, and it can miss some.
 
 ## Install
 
-Public installation requires a verified
-publisher and a signed release. After release, obtain the approved package
-name and version independently and use npm's global install with optional
-dependencies enabled. Node.js 18 or later is required.
+```sh
+npm install -g @mayart-labs/crosslens && crosslens version
+```
 
-A local install, `npx`, pnpm, yarn and bun place the platform package where the launcher does not
-look. That is by design: the launcher resolves the binary only inside its own package tree
-(plan.md 2.3), never from the current directory or a parent `node_modules`. With those tools the
-launcher reports the missing package and exits.
+You need Node.js 18 or later and Git, on macOS or Linux (x64 or arm64). A Windows x64 binary is
+built, not yet tested.
 
-Do not run crosslens with `npx` inside a repository you do not trust.
+Keep optional dependencies enabled. This package holds only a small launcher; the binary comes
+from one optional platform package that npm installs with it. No install script runs.
+
+`npx`, a project install without `-g`, pnpm, yarn and bun do not work. They put the platform
+package outside this package's own `node_modules`, and the launcher looks nowhere else, so that a
+repository you audit can never supply the binary. The launcher then names the missing package and
+exits with 70.
+
+## First commands
+
+Run them in a directory outside the repository you want to review.
+
+```sh
+REPO=/absolute/path/to/your/repository
+RUN="$(crosslens prepare "$REPO" --ref HEAD --tier T0)"
+crosslens preview --run "$RUN"
+crosslens packet --run "$RUN" --pass A --out "$PWD/packet-a.md"
+```
+
+`prepare` pins the commit, `preview` lists what will be read, and `packet` writes the file that
+tells you, or a coding assistant, how to do the review. The
+[quick start](https://github.com/EmminiX/crosslens-cli#quick-start) goes on from there to the
+finished report.
 
 ## Exit codes
 
-The launcher exits with the binary's own exit code, or with 128 plus the signal number when a
-signal ended the binary. When the launcher itself refuses to run (the platform package is missing
-or built for another system, a link leads out of the package, or the binary does not match the
-trusted launcher's digest), it exits with **70** before probing the binary. A failed version probe
-also returns **70** without starting the requested command.
+The launcher exits with the binary's own code, listed by `crosslens --help`, or with 128 plus the
+signal number when a signal ended the binary. **70** means the launcher refused and your command
+did not run: the platform package is missing or built for another system, a link leads out of the
+package, or the binary does not match the digest from the signed release or fails its version check.
+
+## Links
+
+- Source, documentation and signed release archives: https://github.com/EmminiX/crosslens-cli
+- Website: https://crosslense.eu

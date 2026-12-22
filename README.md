@@ -2,7 +2,62 @@
 
 ![crosslens banner: checked citations and recorded decisions](docs/launch/assets/crosslens-banner-b.svg)
 
-Audit a committed source snapshot with checked citations and recorded decisions. crosslens supports one-pass and two-pass workflows, a critique step, and Markdown, JSON and SARIF reports. It finds and documents. It does not fix. `spec.md` is the contract and `plan.md` the build plan.
+Audit a committed source snapshot with checked citations and recorded decisions. crosslens supports one-pass and two-pass workflows, a critique step, and Markdown, JSON, SARIF and HTML reports. It finds and documents. It does not fix. `spec.md` is the contract and `plan.md` the build plan.
+
+## Install
+
+**With npm** (Node.js 18 or later, on macOS or Linux):
+
+```sh
+npm install -g @mayart-labs/crosslens && crosslens version
+```
+
+It ends with `crosslens 0.1.1`. Keep optional dependencies enabled: the binary
+for your system is one of them. No install script runs. `npx`, pnpm, yarn and bun do not work,
+because they put that binary where the launcher does not look. Do not use `npx` inside a
+repository you do not trust.
+
+**From a release archive.** Each
+[release](https://github.com/EmminiX/crosslens-cli/releases) holds one archive per system with
+signed checksums. It needs no Node.js. Follow [Download and verify](#download-and-verify).
+
+**From source**, with Git and Go 1.26.12 or later, as below. The first build may download Go
+dependencies. Start in an empty directory. The commands put crosslens on the search path for the
+current terminal session. To use it in a new terminal, add the same bin directory to your user
+PATH.
+
+### Build on macOS and Linux
+
+```sh
+git clone --depth 1 --branch v0.1.1 https://github.com/EmminiX/crosslens-cli.git crosslens-source &&
+  cd crosslens-source &&
+  mkdir -p "$HOME/.local/bin" &&
+  go build -o "$HOME/.local/bin/crosslens" ./cmd/crosslens &&
+  export PATH="$HOME/.local/bin:$PATH" CROSSLENS_REPO="$PWD" &&
+  crosslens version
+```
+
+### Build on Windows x64
+
+Use Windows PowerShell 5.1 or PowerShell 7, and Git for Windows. Windows is built, not yet
+tested: no native Windows test has been run, whichever way you install.
+
+```powershell
+& {
+  $ErrorActionPreference = 'Stop'
+  git clone --depth 1 --branch v0.1.1 https://github.com/EmminiX/crosslens-cli.git crosslens-source
+  if ($LASTEXITCODE -ne 0) { throw 'clone failed' }
+  Set-Location -LiteralPath crosslens-source
+  $BinDir = Join-Path $HOME '.local/bin'
+  New-Item -ItemType Directory -Force -Path $BinDir | Out-Null
+  go build -o "$BinDir/crosslens.exe" ./cmd/crosslens
+  if ($LASTEXITCODE -ne 0) { throw 'build failed' }
+  $env:PATH = "$BinDir$([IO.Path]::PathSeparator)$env:PATH"
+  crosslens.exe version
+}
+```
+
+Both builds print `crosslens 0.1.1`. Stop on any error or version mismatch.
 
 ## A recorded fixture run
 
@@ -30,7 +85,7 @@ a model provider, for checking provider retention terms, for protecting credenti
 reviewing the output before acting on it. See `PRIVACY.md`, `SECURITY.md`, `CONTRIBUTING.md`,
 `CODE_OF_CONDUCT.md`, `GOVERNANCE.md`, `LICENSE`, `NOTICE` and `THIRD_PARTY.md`.
 
-This is a prerelease build. `crosslens --help` lists commands and exit codes. Use `crosslens <command> --help` for command flags.
+`crosslens --help` lists commands and exit codes. Use `crosslens <command> --help` for command flags.
 
 ## Commands
 
@@ -58,54 +113,8 @@ critique `submit` come before `converge` (see below). After `prepare`, `preview`
 
 ## Quick start
 
-Install Git and Go 1.26.12 or later. Check both with `git --version` and
-`go version`. The first build may download Go dependencies. A manual review
-needs no harness or provider key.
-
-Start in an empty directory. Use an approved local Git mirror for this
-candidate. The proposed public repository is `EmminiX/crosslens-cli`.
-Do not use it until the release announcement confirms it. These commands
-put crosslens on the search path for the current terminal session.
-
-### Install on macOS and Linux
-
-Set `CROSSLENS_SOURCE` to the absolute path or Git URL of the approved mirror.
-For example, if it is in your home directory, use
-`export CROSSLENS_SOURCE="$HOME/crosslens-mirror"`.
-
-```sh
-git clone --no-local --single-branch --no-tags -- "$CROSSLENS_SOURCE" crosslens-source
-cd crosslens-source
-mkdir -p "$HOME/.local/bin"
-go build -o "$HOME/.local/bin/crosslens" ./cmd/crosslens
-export PATH="$HOME/.local/bin:$PATH" CROSSLENS_REPO="$PWD"
-crosslens version
-```
-
-### Install on Windows x64
-
-Use Windows PowerShell 5.1 or PowerShell 7, and Git for Windows. Set `$env:CROSSLENS_SOURCE`
-to the approved mirror, for example `$env:CROSSLENS_SOURCE = "$HOME/crosslens-mirror"`.
-This target is cross-built. A native Windows test remains outstanding.
-
-```powershell
-& {
-  $ErrorActionPreference = 'Stop'
-  git clone --no-local --single-branch --no-tags -- "$env:CROSSLENS_SOURCE" crosslens-source
-  if ($LASTEXITCODE -ne 0) { throw 'clone failed' }
-  Set-Location -LiteralPath crosslens-source
-  $BinDir = Join-Path $HOME '.local/bin'
-  New-Item -ItemType Directory -Force -Path $BinDir | Out-Null
-  go build -o "$BinDir/crosslens.exe" ./cmd/crosslens
-  if ($LASTEXITCODE -ne 0) { throw 'build failed' }
-  $env:PATH = "$BinDir$([IO.Path]::PathSeparator)$env:PATH"
-  crosslens.exe version
-}
-```
-
-Both installations should print `crosslens 0.1.0`. Stop on any error or
-version mismatch. To use it in a new terminal, add the same bin directory
-to your user PATH.
+[Install](#install) crosslens first. It needs Git to read a repository. A manual review needs no
+harness or provider key.
 
 ### Review a repository
 
@@ -176,9 +185,9 @@ Pass B, the critique and `converge` follow as in "Critique, converge and report"
 
 ## Without a harness
 
-For a complete example on macOS or Linux, return to the same terminal
-where you installed the tool from source. `CROSSLENS_REPO` points to that
-checkout. This walkthrough supplies an example pass, so you can run it
+For a complete example on macOS or Linux you need a source checkout and Go. Use the
+terminal where you [built from source](#build-on-macos-and-linux), or clone the repository and
+set `CROSSLENS_REPO` to the checkout. This walkthrough supplies an example pass, so you can run it
 without writing any files yourself. On Windows, use the manual review
 above and the pass in `fixtures/submissions/good-a.json` as a format guide.
 
@@ -233,21 +242,7 @@ earlier step and run the command again.
 
 ## Download and verify
 
-The local release candidate reports `crosslens 0.1.0`. Public distribution awaits approval.
-**Build from source** as in [Quick start](#quick-start):
-
-```sh
-go build -o crosslens ./cmd/crosslens
-./crosslens version
-```
-
-Nothing under "After the first release" exists today. Do not look for binaries, checksums or signatures.
-
-### After the first release
-
-This part describes what the first release will publish. It is not available yet.
-
-Pre-built binaries for five targets:
+Every [release](https://github.com/EmminiX/crosslens-cli/releases) holds five archives:
 
 | Target | Archive |
 |---|---|
@@ -257,35 +252,45 @@ Pre-built binaries for five targets:
 | linux-x64 | `crosslens-<v>-linux-x64.tar.gz` |
 | win32-x64 | `crosslens-<v>-win32-x64.zip` (built, not yet tested) |
 
+darwin-arm64 is a Mac with Apple silicon and darwin-x64 a Mac with an Intel processor. Beside the
+archives are `SHA256SUMS` and `provenance.json`, a [Minisign](https://jedisct1.github.io/minisign/)
+signature for each (`.minisig`), and the public key, `crosslens-release.pub`. `provenance.json`
+names the source commit, the build image and the digest of every binary.
+
 Every archive ships the licence material with the binary: `LICENSE`, `NOTICE`,
 `README.md`, `SECURITY.md`, `THIRD_PARTY.md`, `THIRD_PARTY_NOTICES` and the
 `third_party/` licence files. `THIRD_PARTY_NOTICES` is generated from the modules
 linked into the built binary. Regenerate it with `go run ./tools/gen-notices` and
 verify it with `go run ./tools/gen-notices --check` before a release.
 
-**Before downloading**, get the 64 lowercase hex characters of the SHA-256
-fingerprint of the complete Minisign public key file from a separately
-authenticated channel. This candidate has no approved public key or channel.
-Stop until both are confirmed. Never take the expected fingerprint from
-the same page as the archive.
+**1. Get the key fingerprint**, the 64 lowercase hex characters of the SHA-256 of the whole public
+key file. It is published on a separate channel, the documentation page
+<https://crosslense.eu/docs>. Never take it from the page that serves the archive: whoever could
+replace the archive there could replace the fingerprint too. That is why this file does not
+print it. Stop if you cannot get it from the separate channel.
 
-After approval, put that fingerprint in `CROSSLENS_SIGN_PUB_SHA256`. Save
-the public key as `release.pub` without editing it. In an empty directory
-alongside the key, put the archive for your platform, `SHA256SUMS`,
-`SHA256SUMS.minisig`, `provenance.json` and `provenance.json.minisig`.
-Install Minisign independently. Run the checks below before extracting.
+**2. Install Minisign** from your package manager, not from the release page.
 
-**macOS and Linux** need `shasum`. Set `ARCHIVE` to the exact file name,
-for example `export ARCHIVE=crosslens-0.1.0-darwin-arm64.tar.gz`.
+**3. Download and check, before extracting.** Work in an empty directory. Do not edit the files.
+
+**macOS and Linux** need `curl` and `shasum`. Set `ARCHIVE` to the exact file name and
+`CROSSLENS_SIGN_PUB_SHA256` to the fingerprint, for example
+`export ARCHIVE=crosslens-0.1.1-darwin-arm64.tar.gz`.
+
+```sh
+for file in "$ARCHIVE" SHA256SUMS SHA256SUMS.minisig provenance.json provenance.json.minisig crosslens-release.pub; do
+  curl -fLO "https://github.com/EmminiX/crosslens-cli/releases/download/v0.1.1/$file" || break
+done
+```
 
 ```sh
 (
   set -eu
-  actual=$(shasum -a 256 <release.pub | cut -d' ' -f1)
+  actual=$(shasum -a 256 <crosslens-release.pub | cut -d' ' -f1)
   [ "${#actual}" = 64 ] && [ "$actual" = "${CROSSLENS_SIGN_PUB_SHA256:-}" ] ||
     { echo "public key fingerprint refused" >&2; exit 1; }
-  minisign -V -m SHA256SUMS -p release.pub
-  minisign -V -m provenance.json -p release.pub
+  minisign -V -m SHA256SUMS -p crosslens-release.pub
+  minisign -V -m provenance.json -p crosslens-release.pub
   expected=$(awk -v file="$ARCHIVE" '$2 == file { print $1 }' SHA256SUMS)
   [ "${#expected}" = 64 ] && [ "$expected" = "$(shasum -a 256 <"$ARCHIVE" | cut -d' ' -f1)" ] ||
     { echo "archive refused" >&2; exit 1; }
@@ -293,20 +298,21 @@ for example `export ARCHIVE=crosslens-0.1.0-darwin-arm64.tar.gz`.
 )
 ```
 
-**Windows x64** uses Windows PowerShell 5.1 or PowerShell 7. Set
-`$env:CROSSLENS_SIGN_PUB_SHA256` to the independently obtained fingerprint.
+**Windows x64** uses Windows PowerShell 5.1 or PowerShell 7. Download the same six files, with
+`crosslens-0.1.1-win32-x64.zip` as the archive, from the release page. Set
+`$env:CROSSLENS_SIGN_PUB_SHA256` to the fingerprint from the separate channel.
 Copy the whole block, including the first and last lines. They make it stop as one unit.
 
 ```powershell
 & {
   $ErrorActionPreference = 'Stop'
-  $Pin = (Get-FileHash -Algorithm SHA256 -LiteralPath 'release.pub').Hash.ToLowerInvariant()
+  $Pin = (Get-FileHash -Algorithm SHA256 -LiteralPath 'crosslens-release.pub').Hash.ToLowerInvariant()
   if ($Pin -cne $env:CROSSLENS_SIGN_PUB_SHA256) { throw 'public key fingerprint refused' }
-  minisign -V -m SHA256SUMS -p release.pub
+  minisign -V -m SHA256SUMS -p crosslens-release.pub
   if ($LASTEXITCODE -ne 0) { throw 'SHA256SUMS signature refused' }
-  minisign -V -m provenance.json -p release.pub
+  minisign -V -m provenance.json -p crosslens-release.pub
   if ($LASTEXITCODE -ne 0) { throw 'provenance.json signature refused' }
-  $Archive = 'crosslens-0.1.0-win32-x64.zip'
+  $Archive = 'crosslens-0.1.1-win32-x64.zip'
   $Digest = (Get-FileHash -Algorithm SHA256 -LiteralPath $Archive).Hash.ToLowerInvariant()
   if ((Get-Content -LiteralPath SHA256SUMS) -cnotcontains "$Digest  $Archive") { throw 'archive refused' }
   "Checksum matches $Archive"
@@ -316,7 +322,7 @@ Copy the whole block, including the first and last lines. They make it stop as o
 Continue only if the final line says `Checksum matches` followed by your file name.
 Extract into a new folder. Run `./crosslens version` there on macOS or
 Linux, or `./crosslens.exe version` on Windows. The expected output is
-`crosslens 0.1.0`.
+`crosslens 0.1.1`. Then move the binary to a directory on your PATH.
 
 ## Compatibility
 

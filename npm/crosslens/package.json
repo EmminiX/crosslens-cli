@@ -1,7 +1,7 @@
 {
   "name": "@mayart-labs/crosslens",
   "publishConfig": { "access": "public" },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Launcher for the crosslens binary. The binary itself comes from one platform package.",
   "author": "MayArt Labs",
   "license": "Apache-2.0",
@@ -22,10 +22,10 @@
     "node": ">=18"
   },
   "optionalDependencies": {
-    "@mayart-labs/crosslens-darwin-arm64": "0.1.0",
-    "@mayart-labs/crosslens-darwin-x64": "0.1.0",
-    "@mayart-labs/crosslens-linux-arm64": "0.1.0",
-    "@mayart-labs/crosslens-linux-x64": "0.1.0",
-    "@mayart-labs/crosslens-win32-x64": "0.1.0"
+    "@mayart-labs/crosslens-darwin-arm64": "0.1.1",
+    "@mayart-labs/crosslens-darwin-x64": "0.1.1",
+    "@mayart-labs/crosslens-linux-arm64": "0.1.1",
+    "@mayart-labs/crosslens-linux-x64": "0.1.1",
+    "@mayart-labs/crosslens-win32-x64": "0.1.1"
   }
 }

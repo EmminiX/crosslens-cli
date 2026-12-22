@@ -1,6 +1,9 @@
 package main
 
 import (
+	"archive/tar"
+	"bytes"
+	"compress/gzip"
 	"os"
 	"path/filepath"
 	"strings"
@@ -27,7 +30,8 @@ func TestReleaseCredit(t *testing.T) {
 	manifest := "npm/crosslens/package.json"
 	author := "  \"author\": \"" + brand + "\","
 	name := "  \"name\": \"" + scope + "/crosslens\","
-	dep := "    \"" + scope + "/crosslens-linux-x64\": \"0.1.0\","
+	dep := "    \"" + scope + "/crosslens-linux-x64\": \"0.1.1\","
+	install := "npm install -g " + scope + "/crosslens && crosslens version"
 	archive := scanOpts{archive: true, binary: true}
 	for _, tc := range []struct {
 		path, text string
@@ -46,13 +50,26 @@ func TestReleaseCredit(t *testing.T) {
 		{"NOTICE", line, scanOpts{raw: true}, true},
 		{"NOTICE", line, scanOpts{strict: true}, true},
 		{manifest, name + "\n" + author + "\n" + dep, scanOpts{}, false},
-		{manifest, strings.Replace(dep, "0.1.0", "latest", 1), scanOpts{}, true},
+		{manifest, strings.Replace(dep, "0.1.1", "0.1.0", 1), scanOpts{}, false},
+		{manifest, strings.Replace(dep, "0.1.1", "0.1.2", 1), scanOpts{}, true},
+		{manifest, strings.Replace(dep, "0.1.1", "latest", 1), scanOpts{}, true},
 		{manifest, strings.Replace(name, "/crosslens", "/other", 1), scanOpts{}, true},
 		{"npm/other/package.json", author, scanOpts{}, true},
 		{"npm/platforms/linux-x64/package.json", name, scanOpts{}, true},
 		{"package/package.json", name, archive, false},
 		{"package/package.json", name, scanOpts{}, true},
 		{"tools/leakcheck/credit.go", line, scanOpts{}, true},
+		{"README.md", install, scanOpts{}, false},
+		{"npm/crosslens/README.md", install, scanOpts{}, false},
+		{"npm/crosslens/README.md", install, archive, true},
+		{"package/README.md", install, archive, true},
+		{"package/README.md", install, scanOpts{}, true},
+		{"README.md", install + " now", scanOpts{}, true},
+		{"README.md", strings.TrimSuffix(install, " && crosslens version"), scanOpts{}, true},
+		{"README.md", "Run " + install, scanOpts{}, true},
+		{"README.md", install + "\n" + brand, scanOpts{}, true},
+		{"npm/crosslens/README.md", line, scanOpts{}, true},
+		{"npm/platforms/linux-x64/README.md", install, scanOpts{}, true},
 	} {
 		hits := s.ScanItem(tc.path, []byte(tc.text), tc.opts)
 		if hasClass(hits, "denylist") != tc.block {
@@ -83,6 +100,71 @@ func TestReleaseCredit(t *testing.T) {
 	}
 }
 
+// TestInstallLineByArchive runs real archives through the archive source: the install command is
+// accepted in the launcher tarball and the release archives, and in no other shipped file.
+func TestInstallLineByArchive(t *testing.T) {
+	deny, err := parseDenylist([]byte(strings.Fields(publicBrand)[0] + "\n" + publicBrand + "\n" + term))
+	if err != nil {
+		t.Fatal(err)
+	}
+	s, err := newScanner(deny)
+	if err != nil {
+		t.Fatal(err)
+	}
+	npm := "npm/" + publicScope[1:] + "-crosslens"
+	type row struct {
+		outer, member string
+		block         bool
+	}
+	rows := []row{
+		{npm + "-0.1.1.tgz", "package/README.md", false},
+		{npm + "-0.1.1.tgz", "package/other/README.md", true},
+		{npm + "-0.1.1.tgz", "README.md", true},
+		{npm + "-0.1.0.tgz", "package/README.md", true},
+		{npm + "-extra-0.1.1.tgz", "package/README.md", true},
+		{strings.TrimPrefix(npm, "npm/") + "-0.1.1.tgz", "package/README.md", true},
+		{"npm/unknown.tgz", "package/README.md", true},
+		{"unknown.tar.gz", "README.md", true},
+		{"crosslens-0.1.0-linux-x64.tar.gz", "README.md", true},
+		{"crosslens-0.1.1-linux-x64.tar.gz", "package/README.md", true},
+		{"crosslens-0.1.1-linux-x64.tar.gz", "README.md", false},
+	}
+	for _, target := range releasedTargets {
+		rows = append(rows, row{npm + "-" + target + "-0.1.1.tgz", "package/README.md", true})
+	}
+	for _, tc := range rows {
+		dir := t.TempDir()
+		var b bytes.Buffer
+		zw := gzip.NewWriter(&b)
+		tw := tar.NewWriter(zw)
+		if err := tw.WriteHeader(&tar.Header{Name: tc.member, Mode: 0o644, Size: int64(len(installLine))}); err != nil {
+			t.Fatal(err)
+		}
+		tw.Write([]byte(installLine))
+		tw.Close()
+		zw.Close()
+		file := filepath.Join(dir, tc.outer)
+		if err := os.MkdirAll(filepath.Dir(file), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(file, b.Bytes(), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		seen, blocked := false, false
+		if err := archiveItems(dir, func(it item) {
+			if it.path == tc.member {
+				seen = true
+				blocked = hasClass(s.ScanItem(it.path, it.data, scanOpts{archive: true, binary: true, outer: it.outer}), "denylist")
+			}
+		}); err != nil {
+			t.Fatal(err)
+		}
+		if !seen || blocked != tc.block {
+			t.Errorf("%s in %s: seen=%t blocked=%t, want blocked=%t", tc.member, tc.outer, seen, blocked, tc.block)
+		}
+	}
+}
+
 func TestScopedTarballNames(t *testing.T) {
 	first := strings.Fields(publicBrand)[0]
 	deny, err := parseDenylist([]byte(first + "\n" + publicBrand + "\n" + term))
@@ -94,7 +176,7 @@ func TestScopedTarballNames(t *testing.T) {
 		t.Fatal(err)
 	}
 	raw := scanOpts{archive: true, binary: true, raw: true, container: true}
-	name := "npm/" + publicScope[1:] + "-crosslens-0.1.0.tgz"
+	name := "npm/" + publicScope[1:] + "-crosslens-0.1.1.tgz"
 	for _, file := range []string{name, strings.Replace(name, "crosslens", "crosslens-win32-x64", 1)} {
 		if got := s.ScanItem(file, []byte("padding"), raw); len(got) != 0 {
 			t.Errorf("approved container name blocked: %v", got)
@@ -106,7 +188,7 @@ func TestScopedTarballNames(t *testing.T) {
 		}
 	}
 	for _, file := range []string{name + ".tmp", "other/" + name, strings.TrimPrefix(name, "npm/"),
-		strings.Replace(name, "0.1.0", "0.1.1", 1), strings.Replace(name, "crosslens", "crosslens-extra", 1)} {
+		strings.Replace(name, "0.1.1", "0.1.2", 1), strings.Replace(name, "0.1.1", "0.1.0", 1), strings.Replace(name, "crosslens", "crosslens-extra", 1)} {
 		if got := s.ScanItem(file, []byte("padding"), raw); !hasClass(got, "denylist") {
 			t.Error("unexpected container name allowed")
 		}

@@ -3,9 +3,8 @@
 > **Start here:** [1. Global constraints](#1-global-constraints), [3. Repository layout](#3-repository-layout), [5. Milestones](#5-milestones).
 
 Spec: `spec.md` in this repository. Written 2026-10-09. Revised the same day after an independent
-review of the first draft, and again after the first independent re-check. Status: draft for
-re-review.
-No product code is written until this plan is approved.
+review of the first draft, and again after the first independent re-check. Status: built and
+released. The first public version is 0.1.0, of 2026-12-22.
 
 ## Coverage and preview contract
 
@@ -19,8 +18,8 @@ closed wrapper shape and never raw source or pass canaries.
 Copied from the spec so this file stands alone.
 
 - Apache-2.0, one licence for code and prose.
-- The repository is private until the licence holder flips it. No package name is registered and
-  nothing is published before that word is given.
+- The repository stayed private until the licence holder flipped it: `EmminiX/crosslens-cli` is
+  public since v0.1.0, 2026-12-22. Every further release still needs that word.
 - Audit only. No code fixing, no repair orchestration. The lock on one run's own state directory
   is state integrity, not repair machinery.
 - Target repository content is hostile input. crosslens runs no target code and writes nothing
@@ -902,6 +901,9 @@ The threat model was written in M0 and is updated here against what was built.
 
 ### M10: release packaging, still private
 
+**Done.** The packaging was built in private as described here and v0.1.0 was released from it on
+2026-12-22. What follows is the milestone as it was planned.
+
 - **Builds:** builds for the five targets of section 2.3 in a clean container, checksums, signed
   provenance, the npm launcher and platform packages built but not published.
 - **Gate `acceptance/m10.sh` (`# uses: BIN LEAKCHECK MKFIXTURE SCORE`) asserts:**
@@ -1197,6 +1199,11 @@ a public push, run `bash tools/release/prepublish.sh` inside that exact reposito
 a push would send, not the files in the folder: it copies the commit and every ref, refuses anything
 but a single commit and refs that are that commit itself, and runs this gate's tree, lessons and history scopes on the copy. Any hit
 stops the publication. Push only the commit named on its PASS line.
+
+That is the check for a first release. For a follow-up release add `--after <full id of the published
+commit>`: the new commit must be exactly one commit, by the public identity, on top of the commit that
+`main` of the public repository holds at that moment, and every ref must be the new commit or one of
+its ancestors. The same three scopes then run on the new commit and the whole reachable history.
 
 The script runs under Bash, as every gate does (section 4.4, rule 9). `lib.sh` sets
 `set -euo pipefail` and refuses zsh, where `$WANT` would not split into scopes. It is proven like

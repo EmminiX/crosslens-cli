@@ -8,9 +8,42 @@ import "strings"
 const publicBrand = "MayArt Labs"
 
 var publicScope = "@" + strings.ReplaceAll(strings.ToLower(publicBrand), " ", "-")
+
+// Every released version stays here: the public history keeps the manifests of each of them.
+// The last one is the version being released, the only one an archive may carry in its name.
+var releasedVersions = []string{"0.1.0", "0.1.1"}
+var installLine = "npm install -g " + publicScope + "/crosslens && crosslens version"
 var releasedTargets = []string{"darwin-arm64", "darwin-x64", "linux-arm64", "linux-x64", "win32-x64"}
 
-func approvedCredit(file, line string, archive bool) string {
+// installLineAllowed names the only homes of the install command: the two source files, the readme
+// in the launcher's own tarball and the readme in the five release archives. No other shipped file
+// may carry it, a platform tarball included.
+func installLineAllowed(file, outer string, archive bool) bool {
+	version := releasedVersions[len(releasedVersions)-1]
+	switch file {
+	case "npm/crosslens/README.md":
+		return !archive
+	case "package/README.md":
+		return archive && outer == "npm/"+publicScope[1:]+"-crosslens-"+version+".tgz"
+	case "README.md":
+		for _, target := range releasedTargets {
+			extension := ".tar.gz"
+			if target == "win32-x64" {
+				extension = ".zip"
+			}
+			if outer == "crosslens-"+version+"-"+target+extension {
+				return archive
+			}
+		}
+		return !archive
+	}
+	return false
+}
+
+func approvedCredit(file, outer, line string, archive bool) string {
+	if line == installLine && installLineAllowed(file, outer, archive) {
+		return publicScope
+	}
 	switch file {
 	case "tools/leakcheck/credit.go":
 		if !archive && line == "const publicBrand = \""+publicBrand+"\"" {
@@ -46,12 +79,14 @@ func approvedCredit(file, line string, archive bool) string {
 			if (packed || platform) && line == "  \"name\": \""+name+"\"," {
 				return publicScope
 			}
-			dep := "    \"" + name + "\": \"0.1.0\""
-			if target != "win32-x64" {
-				dep += ","
-			}
-			if (packed || launcher) && line == dep {
-				return publicScope
+			for _, version := range releasedVersions {
+				dep := "    \"" + name + "\": \"" + version + "\""
+				if target != "win32-x64" {
+					dep += ","
+				}
+				if (packed || launcher) && line == dep {
+					return publicScope
+				}
 			}
 		}
 		if manifest && line == "  \"author\": \""+publicBrand+"\"," {
@@ -71,7 +106,7 @@ func (s *Scanner) scanReleaseText(file, text string, o scanOpts) []Hit {
 	lines := strings.Split(text, "\n")
 	changed := false
 	for i, line := range lines {
-		if approved := approvedCredit(file, line, o.archive); approved != "" {
+		if approved := approvedCredit(file, o.outer, line, o.archive); approved != "" {
 			lines[i] = strings.Replace(line, approved, "", 1)
 			changed = true
 		}
@@ -87,7 +122,7 @@ func (s *Scanner) scanReleaseText(file, text string, o scanOpts) []Hit {
 func (s *Scanner) scanReleaseName(name string, o scanOpts) []Hit {
 	if o.archive && o.container && o.raw {
 		stem := "npm/" + publicScope[1:] + "-crosslens"
-		const suffix = "-0.1.0.tgz"
+		suffix := "-" + releasedVersions[len(releasedVersions)-1] + ".tgz"
 		if name == stem+suffix {
 			return s.scanMaskedCredit(name, name, "npm/-crosslens"+suffix, o)
 		}

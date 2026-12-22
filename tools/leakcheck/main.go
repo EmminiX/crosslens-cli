@@ -176,6 +176,7 @@ func runScan(s *Scanner, scope, dir string, publicOnly, asJSON bool, stdout, std
 		o := opts
 		o.binaryMember = it.container
 		o.container = it.container
+		o.outer = it.outer
 		o.attribution = allow.isAttribution(it.path)
 		o.owner = allow.isOwner(it.path) || it.releaseAuthor
 		// N17: a staged policy exemption that did not exist in HEAD must not

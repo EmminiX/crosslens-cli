@@ -59,12 +59,14 @@ const (
 	pubPrivate  = "private-name.txt"
 )
 
-// An argument once skipped the clean environment. There is nothing a caller can switch on.
-func TestPrepublishTakesNoArguments(t *testing.T) {
-	for _, arg := range []string{"--clean-environment", "--help", ""} {
-		out, err := exec.Command("bash", filepath.Join("..", "release", "prepublish.sh"), arg).CombinedOutput()
-		if err == nil || string(out) != "PREPUBLISH REFUSED: this script takes no arguments\n" {
-			t.Errorf("%q: %v\n%s", arg, err, out)
+// An argument once skipped the clean environment. The one option takes a full commit id and nothing else.
+func TestPrepublishRefusesOtherArguments(t *testing.T) {
+	id := strings.Repeat("a", 40)
+	for _, args := range [][]string{{"--clean-environment"}, {"--help"}, {""}, {id}, {"--after"}, {"--after", ""}, {"--after", "HEAD"},
+		{"--after", id[:12]}, {"--after", strings.ToUpper(id)}, {"--after", id + "\n"}, {"--after=" + id}, {"--before", id}, {"--after", id, "x"}} {
+		out, err := exec.Command("bash", append([]string{filepath.Join("..", "release", "prepublish.sh")}, args...)...).CombinedOutput()
+		if err == nil || !strings.HasPrefix(string(out), "PREPUBLISH REFUSED: usage: ") {
+			t.Errorf("%q: %v\n%s", args, err, out)
 		}
 	}
 }
@@ -230,6 +232,11 @@ func TestPrepublish(t *testing.T) {
 			if err != nil || !strings.Contains(out, "scopes run: tree lessons history\n") ||
 				!strings.Contains(out, "PASS prepublish "+pubGit(t, dir, "rev-parse", "HEAD")) {
 				t.Errorf("%v\n%s", err, out)
+			}
+			again := exec.Command("bash", "tools/release/prepublish.sh")
+			again.Dir, again.Env = dir, append(cmd.Env, "CROSSLENS_PUBLIC_URL=x")
+			if b, err := again.CombinedOutput(); err != nil || strings.Contains(string(b), "PASS") || !strings.Contains(string(b), "\nOVERRIDE prepublish ") {
+				t.Errorf("with another address: %v\n%s", err, b)
 			}
 		})
 	}

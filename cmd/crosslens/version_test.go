@@ -35,7 +35,7 @@ func TestReleaseVersions(t *testing.T) {
 // - npm/crosslens/crosslens.js (line 60: 'It must exit 0 and print exactly "crosslens ${own.version}", the version of this launcher. Nothing was run.')
 // - npm/crosslens/crosslens.js (line 56: 'probe.stdout !== `crosslens ${own.version}\n`')
 // - cmd/crosslens/main.go (line 82: 'fmt.Fprintln(stdout, "crosslens", version); return exitOK')
-// - docs/release-notes/v0.1.0-draft.md
+// - docs/release-notes/v0.1.1.md
 // - spec.md (section 7.1: 'Supporting commands: ... version and --help on every command.')
 func TestVersionOutputFormat(t *testing.T) {
 	// ponytail: smallest check holding version output to the documented format and contract.

@@ -58,3 +58,12 @@ test('templates: the launcher declares the script and packed trust manifest', ()
   const shipped = fs.readdirSync(launcherDir).filter((f) => !['package.json', 'README.md'].includes(f));
   assert.deepEqual(shipped, ['crosslens.js']);
 });
+
+test('templates: every package page says how it is installed', () => {
+  const readme = fs.readFileSync(path.join(launcherDir, 'README.md'), 'utf8');
+  assert.ok(readme.includes(`\nnpm install -g ${launcher} && crosslens version\n`));
+  assert.ok(readme.includes(`Node.js ${launcherPkg.engines.node.replace('>=', '')} or later`));
+  for (const d of fs.readdirSync(platformsDir)) {
+    assert.match(fs.readFileSync(path.join(platformsDir, d, 'README.md'), 'utf8'), /installed by the main crosslens package/);
+  }
+});

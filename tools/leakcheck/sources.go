@@ -32,6 +32,7 @@ type item struct {
 	raw bool
 	// container bytes are scanned once for deny-list entries before parsing.
 	container bool
+	outer     string // the file in the scanned directory that this archive member came out of
 }
 
 // git never follows refs/replace: the scan must read what a push sends, not a local replacement.
@@ -266,6 +267,10 @@ func archiveItems(dir string, fn func(item)) error {
 		rel, err := filepath.Rel(dir, p)
 		if err != nil {
 			return err
+		}
+		x.fn = func(it item) {
+			it.outer = rel
+			fn(it)
 		}
 		if d.Type()&fs.ModeSymlink != 0 {
 			x.fn(item{path: rel, refuse: "symlink"})

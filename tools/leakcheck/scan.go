@@ -49,6 +49,8 @@ type scanOpts struct {
 	container    bool // raw container bytes: deny-list only, with entry-level owner exceptions left to parsed entries
 	exec         bool // set by ScanItem only for executable magic: the two executable-specific rules apply
 	raw          bool // with binary: an archive's own bytes, never refused for having no readable run
+
+	outer string // with archive: the shipped file that the member came out of
 }
 
 type pattern struct {
