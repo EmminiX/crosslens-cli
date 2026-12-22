@@ -1,0 +1,215 @@
+{
+  "schema": "crosslens.report/1",
+  "run": "run-0001",
+  "requested_tier": "T1",
+  "reached_tier": "T1",
+  "tier_sentence": "Single reviewer with a recorded re-read of its own findings.",
+  "tier_note": null,
+  "run_status": "complete",
+  "partial_reasons": [],
+  "limit_reached": false,
+  "threshold_exceeded": true,
+  "manifest": {
+    "tool_version": "0.1.0",
+    "snapshot": "sha256:16a0eeb0791b6c92451fd284dd9f599e0a7dbe7f6ebea6e2d2d06c7f74aec112",
+    "resolved_sha": "9505cacb7c710ed17125fcc6cb3669e8ddca6c8c",
+    "policy_digest": "sha256:823412d1eacb67956220e532959f0104603057c88704863ca38e7cd188fda812",
+    "requested_tier": "T1",
+    "declared_passes": [
+      "A"
+    ],
+    "lenses": {
+      "A": "contract",
+      "B": null
+    },
+    "budget": {
+      "max_tokens": null,
+      "max_usd": null,
+      "max_minutes": null
+    },
+    "inventory": [
+      {
+        "path": "api/export.py",
+        "size": 1204,
+        "sha256": "d46aee08cc49f6d1eb41800c1d6bab4506c960c700cff0efffe490d7cb1de5e3"
+      },
+      {
+        "path": "api/middleware.py",
+        "size": 3150,
+        "sha256": "fd7f274babdbe7e35bccaf7ab6d2389fbcaaf6798b357f3b2b83ccc992b40860"
+      }
+    ],
+    "exclusions": [
+      {
+        "path": ".env",
+        "class": "policy",
+        "reason": "secret-path",
+        "size": 88
+      }
+    ]
+  },
+  "passes": [
+    {
+      "pass": "A",
+      "state": "sealed",
+      "lens": "contract",
+      "reviewer": {
+        "kind": "harness",
+        "name": "example-harness",
+        "model": "example-model"
+      },
+      "returned_model": null
+    }
+  ],
+  "scope": {
+    "selected": {
+      "files": 2,
+      "bytes": 4354
+    },
+    "excluded_by_operator": {
+      "files": 0,
+      "bytes": 0
+    },
+    "excluded_by_policy": {
+      "files": 1,
+      "bytes": 88
+    },
+    "not_captured": {
+      "files": 0,
+      "bytes": 0
+    }
+  },
+  "coverage": [
+    {
+      "path": "api/export.py",
+      "declared": [
+        {
+          "pass": "A",
+          "state": "read",
+          "reason": null
+        }
+      ],
+      "observed": [
+        {
+          "pass": "A",
+          "state": "not-observable"
+        }
+      ]
+    },
+    {
+      "path": "api/middleware.py",
+      "declared": [
+        {
+          "pass": "A",
+          "state": "read",
+          "reason": null
+        }
+      ],
+      "observed": [
+        {
+          "pass": "A",
+          "state": "served"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "A-0007",
+      "title": "Export route accepts another tenant's object id",
+      "claim": "The export route reads an object by id with no ownership check, so any authenticated user can export another tenant's data.",
+      "bucket": "BLOCKER",
+      "severity": "P1",
+      "control_family": "authorization",
+      "source_spans": [
+        {
+          "path": "api/export.py",
+          "start_line": 41,
+          "end_line": 58,
+          "anchor": "Export.objects.get(id=object_id)",
+          "role": "sink"
+        }
+      ],
+      "preconditions": [
+        "authenticated user",
+        "knows or guesses an object id"
+      ],
+      "absence_query": null,
+      "coverage_assertion": {
+        "files_read": [
+          "api/export.py",
+          "api/middleware.py",
+          "api/models.py"
+        ],
+        "window": "route entry, auth middleware, data access"
+      },
+      "standard": "OWASP API Security Top 10 2023, API1",
+      "evidence_digest": "ee8250fb76e094b34b471f13a73dbbe51d1ae142e9df59d7c0d31ec20f0a0a8e",
+      "fingerprint": "44863b03e9909b7100e05b02526909a346fd7455183f6619e0fe6198c89981e0",
+      "group": null,
+      "policy_severity": "P1",
+      "proof_receipts": [
+        "R-0031"
+      ],
+      "status": "confirmed",
+      "adjustments": null
+    }
+  ],
+  "receipts": [
+    {
+      "schema": "crosslens.receipt/1",
+      "id": "R-0031",
+      "run": "run-0001",
+      "snapshot": "sha256:16a0eeb0791b6c92451fd284dd9f599e0a7dbe7f6ebea6e2d2d06c7f74aec112",
+      "issued_to": "critique",
+      "finding": "A-0007",
+      "kind": "window",
+      "served_spans": [
+        {
+          "path": "api/middleware.py",
+          "start_line": 1,
+          "end_line": 80,
+          "sha256": "fd7f274babdbe7e35bccaf7ab6d2389fbcaaf6798b357f3b2b83ccc992b40860",
+          "redactions": 0
+        }
+      ],
+      "query": null,
+      "result_count": null,
+      "created_at": "2026-10-09T13:05:00Z"
+    }
+  ],
+  "assessments": [
+    {
+      "schema": "crosslens.assessment/1",
+      "finding": "A-0007",
+      "decision": "keep",
+      "reason": "The tenant filter is applied in list views only. The export route bypasses it.",
+      "receipts": [
+        "R-0031"
+      ],
+      "new_bucket": null,
+      "new_severity": null,
+      "merge_into": null,
+      "search_adequacy": null,
+      "authority": "declared",
+      "reviewer": {
+        "kind": "harness",
+        "name": "example-harness",
+        "model": "example-model"
+      }
+    }
+  ],
+  "groups": [],
+  "conflicts": [],
+  "run_notes": [],
+  "spend": {
+    "measured": false,
+    "tokens": null,
+    "usd": null,
+    "prices_recorded_on": null,
+    "statement": "spend not measured and not bounded by crosslens"
+  },
+  "summary": {
+    "findings": 1
+  }
+}

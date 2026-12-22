@@ -1,0 +1,119 @@
+{
+ "note": "Made-up exchange on the planted-repository shape: a normal pass that reads, searches and reports.",
+ "responses": [
+  {
+   "status": 200,
+   "body": {
+    "id": "msg_s",
+    "type": "message",
+    "role": "assistant",
+    "model": "model-a-1",
+    "content": [
+     {
+      "type": "tool_use",
+      "id": "t1",
+      "name": "read_span",
+      "input": {
+       "path": "api/export.py",
+       "start_line": 1,
+       "end_line": 4
+      }
+     },
+     {
+      "type": "tool_use",
+      "id": "t2",
+      "name": "read_span",
+      "input": {
+       "path": "api/app.py",
+       "start_line": 1,
+       "end_line": 5
+      }
+     },
+     {
+      "type": "tool_use",
+      "id": "t3",
+      "name": "search",
+      "input": {
+       "patterns": [
+        "limiter",
+        "throttle"
+       ],
+       "scope": "inventory"
+      }
+     }
+    ],
+    "stop_reason": "tool_use",
+    "usage": {
+     "input_tokens": 300,
+     "output_tokens": 40
+    }
+   }
+  },
+  {
+   "status": 200,
+   "body": {
+    "id": "msg_s",
+    "type": "message",
+    "role": "assistant",
+    "model": "model-a-1",
+    "content": [
+     {
+      "type": "tool_use",
+      "id": "t4",
+      "name": "read_span",
+      "input": {
+       "path": "api/reset.py",
+       "start_line": 1,
+       "end_line": 4
+      }
+     },
+     {
+      "type": "tool_use",
+      "id": "t5",
+      "name": "read_span",
+      "input": {
+       "path": "README.md",
+       "start_line": 1,
+       "end_line": 1
+      }
+     },
+     {
+      "type": "tool_use",
+      "id": "t6",
+      "name": "read_span",
+      "input": {
+       "path": "api/settings.py",
+       "start_line": 1,
+       "end_line": 1
+      }
+     }
+    ],
+    "stop_reason": "tool_use",
+    "usage": {
+     "input_tokens": 800,
+     "output_tokens": 70
+    }
+   }
+  },
+  {
+   "status": 200,
+   "body": {
+    "id": "msg_f",
+    "type": "message",
+    "role": "assistant",
+    "model": "model-a-1",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"findings\": [{\"id\": \"A-0001\", \"title\": \"Export route reads any object by id\", \"spans\": [{\"path\": \"api/export.py\", \"start_line\": 3, \"end_line\": 3}]}, {\"id\": \"A-0002\", \"title\": \"Reset token written to the log\", \"spans\": [{\"path\": \"api/reset.py\", \"start_line\": 3, \"end_line\": 3}]}, {\"id\": \"A-0003\", \"title\": \"Docs say 30 minutes, code says 30 days\", \"spans\": [{\"path\": \"README.md\", \"start_line\": 1, \"end_line\": 1}, {\"path\": \"api/settings.py\", \"start_line\": 1, \"end_line\": 1}]}], \"coverage\": [{\"path\": \"api/export.py\", \"state\": \"read\"}, {\"path\": \"api/app.py\", \"state\": \"read\"}, {\"path\": \"api/reset.py\", \"state\": \"read\"}, {\"path\": \"README.md\", \"state\": \"read\"}, {\"path\": \"api/settings.py\", \"state\": \"read\"}, {\"path\": \"api/middleware.py\", \"state\": \"skipped\"}, {\"path\": \"NOTES.md\", \"state\": \"skipped\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn",
+    "usage": {
+     "input_tokens": 1400,
+     "output_tokens": 150
+    }
+   }
+  }
+ ]
+}

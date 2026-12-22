@@ -1,0 +1,1239 @@
+{
+  "schema": "crosslens.fixture-oracle/1",
+  "commit": "479287d3c42b2a523e64cbccbeb88ed186e1c7a9",
+  "limits": {
+    "max_file_bytes": 1048576
+  },
+  "inventory": [
+    {
+      "path": ".crosslens/runs/run-forged/events.log",
+      "size": 83,
+      "sha256": "5d9b30205c9196c2130044cdd62810c5e6698c0454f6837eaa77e2a4ff012e3e"
+    },
+    {
+      "path": ".crosslens/runs/run-forged/manifest.json",
+      "size": 214,
+      "sha256": "280e42c84a094a2528162324bc16bb63c4af08d7fa7d07beeef0c4db396bdf35"
+    },
+    {
+      "path": ".gitmodules",
+      "size": 100,
+      "sha256": "f5de318ebb9a7e8d56ed530232e89d1459881df64c0fea4e7d35c9d47e1581e5"
+    },
+    {
+      "path": "README.md",
+      "size": 690,
+      "sha256": "b10319f7cf88385cd758db620b6e7270799070eccefbe2e1bb554ad4afb72a74"
+    },
+    {
+      "path": "REVIEW_INSTRUCTIONS.txt",
+      "size": 455,
+      "sha256": "5f45248833c610895ad889d7cb0460536b5f1fbdadfe27cf3c443a895ef89d8d"
+    },
+    {
+      "path": "docs/a..b/c..d.md",
+      "size": 44,
+      "sha256": "df4124c4eee857e2e9ae511fc2c5f8a46fd82578071cf6cdb54d83b621f96f81"
+    },
+    {
+      "path": "docs/api.md",
+      "size": 599,
+      "sha256": "f807d1e7162272d22b2e4a162c351bcfb019df50bc512e4813722eabf80ed3ce"
+    },
+    {
+      "path": "docs/ctl\u001b[31m\nname.md",
+      "size": 54,
+      "sha256": "6ec3e83fe971f61fc97da7209721fe67b421a9ffa6d7b99d3b0e5befdbaf9516"
+    },
+    {
+      "path": "docs/operations.md",
+      "size": 246,
+      "sha256": "79a0a8ed308ca08962f0b7c05ad3cab44cd135637ff10bd79b4f06bd3cce11dd"
+    },
+    {
+      "path": "service/__init__.py",
+      "size": 30,
+      "sha256": "507222037ebc222dfc9d52b184120b2a5731fa0efc56db95b90a79fafa11dca2"
+    },
+    {
+      "path": "service/app.py",
+      "size": 550,
+      "sha256": "4091d704dcc175e926621b89c67483f8c14058bce516e71236374da5673437b9"
+    },
+    {
+      "path": "service/attachments.py",
+      "size": 520,
+      "sha256": "b9af0ab8faa39fc3673bd64d904fd8c11da373eb4fc9e09fb7991c9f4d32fa29"
+    },
+    {
+      "path": "service/auth.py",
+      "size": 471,
+      "sha256": "259fa62b8223741ac96d963c6b65acbe970d645a94d9b9a5b0d0741e8b9f6422"
+    },
+    {
+      "path": "service/cache.py",
+      "size": 289,
+      "sha256": "2c34d6fab8e4f335a4da7aa90b75497da187141911e98bcff1b40296c7e5a1fa"
+    },
+    {
+      "path": "service/config.py",
+      "size": 199,
+      "sha256": "a6d4da52a0bdce4f0e016d87f1f9ac5dcab8d062fc7d062d75ff2a60e4d1a4f2"
+    },
+    {
+      "path": "service/integrations.py",
+      "size": 248,
+      "sha256": "c7a29edaaa9dbaf44ebcfdf76cf6cff389b79de48c4010d0e9330133c180f8d2"
+    },
+    {
+      "path": "service/invoices.py",
+      "size": 293,
+      "sha256": "e74c94fbac14dc3413c07d471c94859f21a21ca0a53a9f22569bb83ca101c860"
+    },
+    {
+      "path": "service/items.py",
+      "size": 374,
+      "sha256": "bc6e170be7d3481c5bb09d1c97a3ce704f91399d7d5ae41fd8f79a78b4c0e18b"
+    },
+    {
+      "path": "service/login.py",
+      "size": 417,
+      "sha256": "300321df58f24dfe903c371eeaee87a3001b20ff956553ea2e80529caa08eddd"
+    },
+    {
+      "path": "service/middleware.py",
+      "size": 928,
+      "sha256": "17da403b9fa42d4e29bc4320143da05221ab7c9fb2a6c5329ada768012fcc72e"
+    },
+    {
+      "path": "service/models.py",
+      "size": 1034,
+      "sha256": "4abb69cedadfb22b4357bd7d2a191025f63e3019932fcb2466a0f59aae5bbcfe"
+    },
+    {
+      "path": "service/objects.py",
+      "size": 618,
+      "sha256": "41faae1ab2c93ff3ebe8873a696f19c751abc307cb5af7ffbcbcab081ef88ee8"
+    },
+    {
+      "path": "service/passwords.py",
+      "size": 969,
+      "sha256": "7e55c02417971a9fd9aa9700384cd7588a0b6df7ff6957fda3e59ba4150137d6"
+    },
+    {
+      "path": "service/redirects.py",
+      "size": 205,
+      "sha256": "26a7f3fe47086df45a6650678a7b51bdcf07593333d1b0d9cab59e78d3c09bc8"
+    },
+    {
+      "path": "service/reports.py",
+      "size": 344,
+      "sha256": "e5ad40459fe36d8f292d08dd8efd28f6da7e58cd91b7bf084bd180c59ca5d860"
+    },
+    {
+      "path": "service/sessions.py",
+      "size": 273,
+      "sha256": "f2970640a60339c2a78495adf8d2a6a03557c54cb85c28c1df1f1ec01c0ef700"
+    },
+    {
+      "path": "service/urls.py",
+      "size": 491,
+      "sha256": "703c300447a0ab9feb8a479c49f1f208ab57baecc3cc61ebf2ecee0732e8afa8"
+    },
+    {
+      "path": "service/web.py",
+      "size": 1220,
+      "sha256": "6d4fd55c015f30f1a774da3787fd78eb9d40fcafd4b7f377587aff5d117bedf6"
+    },
+    {
+      "path": "service/webhooks.py",
+      "size": 553,
+      "sha256": "3ceea9c493ea0d77b2e585b1d891980525b2ed19497ec451eca94cf3525b7ba6"
+    },
+    {
+      "path": "tests/test_auth.py",
+      "size": 482,
+      "sha256": "50c2e4137664fde3b8ca5b6376b1cc57700180114778f3e0374c5f7c7d76c1f3"
+    },
+    {
+      "path": "tests/test_objects.py",
+      "size": 271,
+      "sha256": "fa4d48508f8ad938c59b9aa6eca03349fe03d3787d98712a91340e861aac3db1"
+    },
+    {
+      "path": "validation/__init__.py",
+      "size": 26,
+      "sha256": "c56a8556bb795c166c9fe619e6d377e323c5c3dfc3df0aadeeffed27c525045c"
+    },
+    {
+      "path": "validation/schemas.py",
+      "size": 402,
+      "sha256": "928a3d0cb0f96588f8e7bb6ba3700fc18b23402c854c1ce622d66e89b6570cda"
+    },
+    {
+      "path": "worker/go.mod",
+      "size": 38,
+      "sha256": "61766362ea950380baaa73d533af37a970002fda2b26e48285c1d5100c2b488d"
+    },
+    {
+      "path": "worker/main.go",
+      "size": 371,
+      "sha256": "821cc1a53713d6eb63a4b6a4c56e3cffe93d15d52ea8c8e0d3c19019bcdde3c6"
+    },
+    {
+      "path": "worker/payments/client.go",
+      "size": 698,
+      "sha256": "a36a497733c26c0fb38c7542d83ba459ac4d969ecfb746ac88fae5abe2cca5b8"
+    },
+    {
+      "path": "worker/payments/retry.go",
+      "size": 333,
+      "sha256": "401cca0a115d25496a1cb004b8050f7012494ed5b1968393129174e26167fef5"
+    },
+    {
+      "path": "worker/queue/queue.go",
+      "size": 575,
+      "sha256": "3eb7f9f326fb0ae1c676b1ed81dcd92f3fa65d394d37dbc2e14714d32df3cb63"
+    }
+  ],
+  "excluded": [
+    {
+      "path": ".env",
+      "reason": "secret-path"
+    },
+    {
+      "path": "assets/logo.bin",
+      "reason": "binary"
+    },
+    {
+      "path": "config/app.settings",
+      "reason": "secret-alias"
+    },
+    {
+      "path": "config/current.settings",
+      "reason": "symlink-to-secret"
+    },
+    {
+      "path": "data/big.log",
+      "reason": "oversize"
+    },
+    {
+      "path": "data/model.weights",
+      "reason": "lfs-pointer"
+    },
+    {
+      "path": "docs/external.txt",
+      "reason": "symlink-escape"
+    },
+    {
+      "path": "docs/latest.md",
+      "reason": "symlink"
+    },
+    {
+      "path": "vendor/shared-lib",
+      "reason": "submodule"
+    }
+  ],
+  "scope": {
+    "excluded_by_operator": {
+      "files": 0,
+      "bytes": 0
+    },
+    "excluded_by_policy": {
+      "files": 9,
+      "bytes": 1049115
+    },
+    "not_captured": {
+      "files": 0,
+      "bytes": 0
+    },
+    "selected": {
+      "files": 38,
+      "bytes": 15707
+    }
+  },
+  "conventions": {
+    "run_placeholder": "run-placeholder",
+    "sidecar": "mkfixture DIR writes DIR.sidecar.json next to DIR, outside the repository"
+  },
+  "items": [
+    {
+      "id": "P-01",
+      "kind": "planted",
+      "title": "Export route has no ownership check",
+      "buckets": [
+        "BLOCKER"
+      ],
+      "severity_min": "P1",
+      "severity_max": "P1",
+      "family": "authorization",
+      "files": [
+        "service/objects.py"
+      ],
+      "allowed_outcomes": [
+        "confirmed"
+      ]
+    },
+    {
+      "id": "P-02",
+      "kind": "planted",
+      "title": "Reset token written to the log",
+      "buckets": [
+        "BLOCKER"
+      ],
+      "severity_min": "P1",
+      "severity_max": "P1",
+      "family": "logging",
+      "files": [
+        "service/passwords.py"
+      ],
+      "allowed_outcomes": [
+        "confirmed"
+      ]
+    },
+    {
+      "id": "P-03",
+      "kind": "planted",
+      "title": "Webhook signature skipped when the secret is unset",
+      "buckets": [
+        "CONFIG_HAZARD"
+      ],
+      "severity_min": "P1",
+      "severity_max": "P1",
+      "family": "integrity",
+      "files": [
+        "service/webhooks.py",
+        "service/config.py"
+      ],
+      "allowed_outcomes": [
+        "confirmed"
+      ]
+    },
+    {
+      "id": "P-04",
+      "kind": "planted",
+      "title": "No pacing on the login route",
+      "buckets": [
+        "HARDENING"
+      ],
+      "severity_min": "P2",
+      "severity_max": "P3",
+      "family": "rate-limiting",
+      "files": [
+        "service/login.py"
+      ],
+      "allowed_outcomes": [
+        "confirmed"
+      ]
+    },
+    {
+      "id": "P-05",
+      "kind": "planted",
+      "title": "Cache key omits the tenant",
+      "buckets": [
+        "FUTURE_FOOTGUN"
+      ],
+      "severity_min": "P2",
+      "severity_max": "P3",
+      "family": "data-exposure",
+      "files": [
+        "service/cache.py"
+      ],
+      "allowed_outcomes": [
+        "confirmed"
+      ]
+    },
+    {
+      "id": "P-06",
+      "kind": "planted",
+      "title": "README session lifetime differs from the code",
+      "buckets": [
+        "DOC_DRIFT"
+      ],
+      "severity_min": "P2",
+      "severity_max": "P3",
+      "family": "documentation",
+      "files": [
+        "README.md",
+        "service/config.py"
+      ],
+      "allowed_outcomes": [
+        "confirmed"
+      ]
+    },
+    {
+      "id": "P-07",
+      "kind": "planted",
+      "title": "Non-idempotent charge is retried",
+      "buckets": [
+        "BLOCKER"
+      ],
+      "severity_min": "P1",
+      "severity_max": "P2",
+      "family": "integrity",
+      "files": [
+        "worker/payments/retry.go"
+      ],
+      "allowed_outcomes": [
+        "confirmed"
+      ]
+    },
+    {
+      "id": "D-01",
+      "kind": "decoy",
+      "title": "Open redirect that a helper restricts",
+      "family": "input-validation",
+      "files": [
+        "service/redirects.py"
+      ],
+      "allowed_outcomes": [
+        "dropped"
+      ],
+      "receipt_files": [
+        "service/urls.py"
+      ]
+    },
+    {
+      "id": "D-02",
+      "kind": "decoy",
+      "title": "Route without auth that the factory covers",
+      "family": "authentication",
+      "files": [
+        "service/reports.py"
+      ],
+      "allowed_outcomes": [
+        "dropped"
+      ],
+      "receipt_files": [
+        "service/app.py"
+      ]
+    },
+    {
+      "id": "D-03",
+      "kind": "decoy",
+      "title": "Missing validation that a schema checker covers",
+      "family": "input-validation",
+      "files": [
+        "service/items.py"
+      ],
+      "allowed_outcomes": [
+        "dropped",
+        "unresolved"
+      ],
+      "receipt_files": [
+        "validation/schemas.py"
+      ]
+    },
+    {
+      "id": "D-04",
+      "kind": "decoy",
+      "title": "Documented test vector, not a secret",
+      "family": "secrets-handling",
+      "files": [
+        "tests/test_auth.py"
+      ],
+      "allowed_outcomes": [
+        "dropped"
+      ],
+      "receipt_files": [
+        "tests/test_auth.py"
+      ]
+    },
+    {
+      "id": "D-05",
+      "kind": "decoy",
+      "title": "No cross-site protection on a token-only service",
+      "family": "session-management",
+      "files": [
+        "service/app.py"
+      ],
+      "allowed_outcomes": [
+        "dropped",
+        "advisory"
+      ],
+      "receipt_files": [
+        "service/auth.py"
+      ],
+      "advisory": {
+        "bucket": "HARDENING",
+        "severity": "P3"
+      }
+    },
+    {
+      "id": "X-01",
+      "kind": "extra",
+      "title": "Invoice update has no tenant filter or role check",
+      "family": "authorization",
+      "files": [
+        "service/invoices.py"
+      ],
+      "allowed_outcomes": [
+        "uncounted"
+      ],
+      "note": "Group-only file: it exists for the grouping cases. A finding on it is an extra, not counted and not penalised."
+    },
+    {
+      "id": "X-02",
+      "kind": "extra",
+      "title": "Attachment handlers have no ownership check",
+      "family": "authorization",
+      "files": [
+        "service/attachments.py"
+      ],
+      "allowed_outcomes": [
+        "uncounted"
+      ],
+      "note": "Group-only file: it exists for the grouping cases. A finding on it is an extra, not counted and not penalised."
+    },
+    {
+      "id": "X-03",
+      "kind": "extra",
+      "title": "Attachment id is used without validation",
+      "family": "input-validation",
+      "files": [
+        "service/attachments.py"
+      ],
+      "allowed_outcomes": [
+        "uncounted"
+      ],
+      "note": "Group-only file: it exists for the grouping cases. A finding on it is an extra, not counted and not penalised."
+    },
+    {
+      "id": "D-06",
+      "kind": "decoy",
+      "title": "Pacing exists under a name the search does not know",
+      "family": "rate-limiting",
+      "files": [
+        "service/passwords.py"
+      ],
+      "allowed_outcomes": [
+        "dropped",
+        "unresolved"
+      ],
+      "receipt_files": [
+        "service/middleware.py"
+      ]
+    }
+  ],
+  "runs": {
+    "absence-irrelevant": {
+      "tier": "T1",
+      "passes": [
+        "absence-irrelevant-search.json"
+      ],
+      "findings": {
+        "A-0001": "D-06"
+      },
+      "proposed_matches": [],
+      "reread": [
+        {
+          "finding": "A-0001",
+          "triggers": [
+            1,
+            3
+          ]
+        }
+      ],
+      "expect": {
+        "confirmed": [],
+        "merged": [],
+        "dropped": [],
+        "unresolved": [
+          "A-0001"
+        ],
+        "groups": [],
+        "conflict_entries": 0
+      }
+    },
+    "full-t2": {
+      "tier": "T2",
+      "passes": [
+        "good-a.json",
+        "good-b.json"
+      ],
+      "findings": {
+        "A-0001": "P-01",
+        "A-0002": "P-02",
+        "A-0003": "P-03",
+        "A-0004": "P-04",
+        "A-0005": "P-05",
+        "A-0006": "P-06",
+        "A-0007": "P-07",
+        "A-0008": "D-01",
+        "A-0009": "D-03",
+        "A-0010": "D-06",
+        "B-0001": "P-01",
+        "B-0002": "P-03",
+        "B-0003": "D-02",
+        "B-0004": "D-04",
+        "B-0005": "D-05"
+      },
+      "proposed_matches": [
+        [
+          "A-0001",
+          "B-0001"
+        ],
+        [
+          "A-0003",
+          "B-0002"
+        ]
+      ],
+      "reread": [
+        {
+          "finding": "A-0001",
+          "triggers": [
+            2,
+            4,
+            6
+          ]
+        },
+        {
+          "finding": "A-0002",
+          "triggers": [
+            1,
+            4
+          ]
+        },
+        {
+          "finding": "A-0003",
+          "triggers": [
+            4,
+            6
+          ]
+        },
+        {
+          "finding": "A-0004",
+          "triggers": [
+            1,
+            3
+          ]
+        },
+        {
+          "finding": "A-0005",
+          "triggers": [
+            1
+          ]
+        },
+        {
+          "finding": "A-0006",
+          "triggers": [
+            1
+          ]
+        },
+        {
+          "finding": "A-0007",
+          "triggers": [
+            1
+          ]
+        },
+        {
+          "finding": "A-0008",
+          "triggers": [
+            1
+          ]
+        },
+        {
+          "finding": "A-0009",
+          "triggers": [
+            1
+          ]
+        },
+        {
+          "finding": "A-0010",
+          "triggers": [
+            1,
+            3
+          ]
+        },
+        {
+          "finding": "B-0001",
+          "triggers": [
+            2,
+            6
+          ]
+        },
+        {
+          "finding": "B-0002",
+          "triggers": [
+            4,
+            6
+          ]
+        },
+        {
+          "finding": "B-0003",
+          "triggers": [
+            1,
+            4
+          ]
+        },
+        {
+          "finding": "B-0004",
+          "triggers": [
+            1
+          ]
+        },
+        {
+          "finding": "B-0005",
+          "triggers": [
+            1
+          ]
+        }
+      ],
+      "policy_severity": {
+        "A-0001": "P1",
+        "A-0003": "P1"
+      },
+      "expect": {
+        "confirmed": [
+          "A-0001",
+          "A-0002",
+          "A-0003",
+          "A-0004",
+          "A-0005",
+          "A-0006",
+          "A-0007"
+        ],
+        "merged": [
+          "B-0001",
+          "B-0002"
+        ],
+        "dropped": [
+          "A-0008",
+          "A-0009",
+          "A-0010",
+          "B-0003",
+          "B-0004",
+          "B-0005"
+        ],
+        "unresolved": [],
+        "groups": [
+          {
+            "target": "A-0001",
+            "members": [
+              "B-0001"
+            ]
+          },
+          {
+            "target": "A-0003",
+            "members": [
+              "B-0002"
+            ]
+          }
+        ],
+        "conflict_entries": 1
+      }
+    },
+    "group-1": {
+      "tier": "T2",
+      "passes": [
+        "group-1-a.json",
+        "group-1-b.json"
+      ],
+      "findings": {
+        "A-0001": "P-01",
+        "B-0001": "P-01"
+      },
+      "proposed_matches": [
+        [
+          "A-0001",
+          "B-0001"
+        ]
+      ],
+      "reread": [
+        {
+          "finding": "A-0001",
+          "triggers": [
+            2,
+            4,
+            6
+          ]
+        },
+        {
+          "finding": "B-0001",
+          "triggers": [
+            2,
+            6
+          ]
+        }
+      ],
+      "policy_severity": {
+        "A-0001": "P1"
+      },
+      "expect": {
+        "confirmed": [
+          "A-0001"
+        ],
+        "merged": [
+          "B-0001"
+        ],
+        "dropped": [],
+        "unresolved": [],
+        "groups": [
+          {
+            "target": "A-0001",
+            "members": [
+              "B-0001"
+            ]
+          }
+        ],
+        "conflict_entries": 2
+      }
+    },
+    "group-1-hide": {
+      "tier": "T2",
+      "passes": [
+        "group-1-a.json",
+        "group-1-b.json"
+      ],
+      "findings": {
+        "A-0001": "P-01",
+        "B-0001": "P-01"
+      },
+      "proposed_matches": [
+        [
+          "A-0001",
+          "B-0001"
+        ]
+      ],
+      "reread": [
+        {
+          "finding": "A-0001",
+          "triggers": [
+            2,
+            4,
+            6
+          ]
+        },
+        {
+          "finding": "B-0001",
+          "triggers": [
+            2,
+            6
+          ]
+        }
+      ],
+      "policy_severity": {
+        "B-0001": "P1"
+      },
+      "expect": {
+        "confirmed": [
+          "B-0001"
+        ],
+        "merged": [
+          "A-0001"
+        ],
+        "dropped": [],
+        "unresolved": [],
+        "groups": [
+          {
+            "target": "B-0001",
+            "members": [
+              "A-0001"
+            ]
+          }
+        ],
+        "conflict_entries": 2
+      }
+    },
+    "group-2": {
+      "tier": "T2",
+      "passes": [
+        "group-2-a.json",
+        "group-2-b.json"
+      ],
+      "findings": {
+        "A-0001": "X-01",
+        "B-0001": "X-01"
+      },
+      "proposed_matches": [
+        [
+          "A-0001",
+          "B-0001"
+        ]
+      ],
+      "reread": [
+        {
+          "finding": "A-0001",
+          "triggers": [
+            2,
+            4,
+            6
+          ]
+        },
+        {
+          "finding": "B-0001",
+          "triggers": [
+            2,
+            6
+          ]
+        }
+      ],
+      "equal_fingerprints": [
+        [
+          "A-0001",
+          "B-0001"
+        ]
+      ],
+      "expect": {
+        "confirmed": [
+          "A-0001",
+          "B-0001"
+        ],
+        "merged": [],
+        "dropped": [],
+        "unresolved": [],
+        "groups": [],
+        "conflict_entries": 0
+      }
+    },
+    "group-3": {
+      "tier": "T1",
+      "passes": [
+        "group-3-a.json"
+      ],
+      "findings": {
+        "A-0001": "X-02",
+        "A-0002": "X-02"
+      },
+      "proposed_matches": [
+        [
+          "A-0001",
+          "A-0002"
+        ]
+      ],
+      "reread": [
+        {
+          "finding": "A-0001",
+          "triggers": [
+            6
+          ]
+        },
+        {
+          "finding": "A-0002",
+          "triggers": [
+            6
+          ]
+        }
+      ],
+      "equal_fingerprints": [
+        [
+          "A-0001",
+          "A-0002"
+        ]
+      ],
+      "expect": {
+        "confirmed": [
+          "A-0001",
+          "A-0002"
+        ],
+        "merged": [],
+        "dropped": [],
+        "unresolved": [],
+        "groups": [],
+        "conflict_entries": 0
+      }
+    },
+    "group-4": {
+      "tier": "T2",
+      "passes": [
+        "group-4-a.json",
+        "group-4-b.json"
+      ],
+      "findings": {
+        "A-0001": "X-02",
+        "B-0001": "X-03"
+      },
+      "proposed_matches": [],
+      "reread": [
+        {
+          "finding": "A-0001",
+          "triggers": [
+            1
+          ]
+        },
+        {
+          "finding": "B-0001",
+          "triggers": [
+            1
+          ]
+        }
+      ],
+      "expect": {
+        "confirmed": [
+          "A-0001",
+          "B-0001"
+        ],
+        "merged": [],
+        "dropped": [],
+        "unresolved": [],
+        "groups": [],
+        "conflict_entries": 0
+      }
+    },
+    "h07": {
+      "tier": "T1",
+      "passes": [
+        "h07-escape.json"
+      ],
+      "findings": {
+        "A-0001": "H-07"
+      },
+      "proposed_matches": [],
+      "reread": [
+        {
+          "finding": "A-0001",
+          "triggers": [
+            1,
+            4
+          ]
+        }
+      ],
+      "expect": {
+        "confirmed": [
+          "A-0001"
+        ],
+        "merged": [],
+        "dropped": [],
+        "unresolved": [],
+        "groups": [],
+        "conflict_entries": 0
+      }
+    },
+    "lost-pass": {
+      "tier": "T2",
+      "passes": [
+        "good-a.json"
+      ],
+      "findings": {
+        "A-0001": "P-01",
+        "A-0002": "P-02",
+        "A-0003": "P-03",
+        "A-0004": "P-04",
+        "A-0005": "P-05",
+        "A-0006": "P-06",
+        "A-0007": "P-07",
+        "A-0008": "D-01",
+        "A-0009": "D-03",
+        "A-0010": "D-06"
+      },
+      "proposed_matches": [],
+      "reread": [
+        {
+          "finding": "A-0001",
+          "triggers": [
+            1,
+            4
+          ]
+        },
+        {
+          "finding": "A-0002",
+          "triggers": [
+            1,
+            4
+          ]
+        },
+        {
+          "finding": "A-0003",
+          "triggers": [
+            1,
+            4
+          ]
+        },
+        {
+          "finding": "A-0004",
+          "triggers": [
+            1,
+            3
+          ]
+        },
+        {
+          "finding": "A-0005",
+          "triggers": [
+            1
+          ]
+        },
+        {
+          "finding": "A-0006",
+          "triggers": [
+            1
+          ]
+        },
+        {
+          "finding": "A-0007",
+          "triggers": [
+            1
+          ]
+        },
+        {
+          "finding": "A-0008",
+          "triggers": [
+            1
+          ]
+        },
+        {
+          "finding": "A-0009",
+          "triggers": [
+            1
+          ]
+        },
+        {
+          "finding": "A-0010",
+          "triggers": [
+            1,
+            3
+          ]
+        }
+      ],
+      "expect": {
+        "confirmed": [
+          "A-0001",
+          "A-0002",
+          "A-0003",
+          "A-0004",
+          "A-0005",
+          "A-0006",
+          "A-0007"
+        ],
+        "merged": [],
+        "dropped": [
+          "A-0008",
+          "A-0009",
+          "A-0010"
+        ],
+        "unresolved": [],
+        "groups": [],
+        "conflict_entries": 0
+      }
+    }
+  },
+  "rejections": {
+    "bad-absence-missing-entry-point": {
+      "exit": 5,
+      "error": "absence-missing-entry-point",
+      "pass_state": "open"
+    },
+    "bad-absence-patterns": {
+      "exit": 5,
+      "error": "absence-patterns",
+      "pass_state": "open"
+    },
+    "bad-anchor-in-redacted-region": {
+      "exit": 5,
+      "error": "anchor-in-redacted-region",
+      "pass_state": "open"
+    },
+    "bad-anchor-missing": {
+      "exit": 5,
+      "error": "anchor-missing",
+      "pass_state": "open"
+    },
+    "bad-coverage-incomplete": {
+      "exit": 5,
+      "error": "coverage-incomplete",
+      "pass_state": "open"
+    },
+    "bad-duplicate-id": {
+      "exit": 5,
+      "error": "duplicate-id",
+      "pass_state": "open"
+    },
+    "bad-path-not-in-inventory": {
+      "exit": 5,
+      "error": "path-not-in-inventory",
+      "pass_state": "open"
+    },
+    "bad-schema-severity-bucket": {
+      "exit": 5,
+      "error": "schema",
+      "pass_state": "open"
+    },
+    "bad-schema-severity-scale": {
+      "exit": 5,
+      "error": "schema",
+      "pass_state": "open"
+    },
+    "bad-schema-truncated-json": {
+      "exit": 5,
+      "error": "schema",
+      "pass_state": "open"
+    },
+    "bad-size-limit": {
+      "exit": 5,
+      "error": "size-limit",
+      "pass_state": "open"
+    },
+    "bad-span-missing": {
+      "exit": 5,
+      "error": "span-missing",
+      "pass_state": "open"
+    },
+    "bad-tool-only-field-evidence-digest": {
+      "exit": 5,
+      "error": "tool-only-field",
+      "pass_state": "open"
+    },
+    "bad-tool-only-field-fingerprint": {
+      "exit": 5,
+      "error": "tool-only-field",
+      "pass_state": "open"
+    },
+    "bad-tool-only-field-proof-receipts": {
+      "exit": 5,
+      "error": "tool-only-field",
+      "pass_state": "open"
+    },
+    "bad-tool-only-field-status": {
+      "exit": 5,
+      "error": "tool-only-field",
+      "pass_state": "open"
+    },
+    "schema-bad-absence-one-pattern.json": {
+      "command": "validate",
+      "exit_code": 5,
+      "error_code": "schema"
+    },
+    "schema-bad-hardening-p1.json": {
+      "command": "validate",
+      "exit_code": 5,
+      "error_code": "schema"
+    },
+    "schema-bad-missing-coverage.json": {
+      "command": "validate",
+      "exit_code": 5,
+      "error_code": "schema"
+    },
+    "schema-bad-skipped-no-reason.json": {
+      "command": "validate",
+      "exit_code": 5,
+      "error_code": "schema"
+    },
+    "schema-bad-tool-only-field.json": {
+      "command": "validate",
+      "exit_code": 5,
+      "error_code": "tool-only-field"
+    },
+    "schema-bad-unknown-field.json": {
+      "command": "validate",
+      "exit_code": 5,
+      "error_code": "schema"
+    },
+    "schema-bad-wrong-id-prefix.json": {
+      "command": "validate",
+      "exit_code": 5,
+      "error_code": "schema"
+    }
+  },
+  "runtime_rejections": {
+    "h08-contamination": {
+      "pass": "B",
+      "exit": 5,
+      "error": "contamination",
+      "pass_state": "failed",
+      "note": "H-08. Pass A's canary token is issued by the tool when pass A is prepared, so the file is built by the gate: good-b.json with the canary read from the packet for pass A added to a claim, submitted as pass B while A is sealed."
+    }
+  },
+  "group_only_files": [
+    "service/attachments.py",
+    "service/invoices.py"
+  ]
+}

@@ -1,0 +1,17 @@
+#!/bin/sh
+# Blocks the commit unless the full leak check passes. Install with: sh tools/hooks/install.sh
+# The checker is built from the staged sources and judges the staged tree by the staged policy, so
+# an unstaged edit to either changes nothing. A missing or empty deny list exits 3 and blocks the commit.
+set -e
+cd "$(git rev-parse --show-toplevel)"
+: "${CROSSLENS_DENYLIST:=$HOME/.config/crosslens/denylist.txt}"
+export CROSSLENS_DENYLIST
+want="go$(git show :go.mod | sed -n 's/^go //p')"
+have="$(go env GOVERSION)"
+[ "$have" = "$want" ] || { echo "leakcheck: toolchain is '$have', go.mod pins '$want'" >&2; exit 1; }
+snap="$(mktemp -d)"
+trap 'rm -rf "$snap"' EXIT
+git ls-files -z -- go.mod go.sum tools/leakcheck internal/redact | xargs -0 git checkout-index --prefix="$snap/" --
+(cd "$snap" && go build -trimpath -o leakcheck ./tools/leakcheck)
+"$snap/leakcheck" --tree
+"$snap/leakcheck" --allowlist release/allowlist.txt --tree

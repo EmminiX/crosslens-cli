@@ -1,0 +1,61 @@
+{
+  "schema": "crosslens.pass/1",
+  "run": "run-0001",
+  "pass": "A",
+  "lens": "contract",
+  "reviewer": {
+    "kind": "harness",
+    "name": "example-harness",
+    "model": "example-model"
+  },
+  "findings": [
+    {
+      "id": "A-0007",
+      "title": "Export route accepts another tenant's object id",
+      "claim": "The export route reads an object by id with no ownership check, so any authenticated user can export another tenant's data.",
+      "bucket": "BLOCKER",
+      "severity": "P1",
+      "control_family": "authorization",
+      "source_spans": [
+        {
+          "path": "api/export.py",
+          "start_line": 41,
+          "end_line": 58,
+          "anchor": "Export.objects.get(id=object_id)",
+          "role": "sink"
+        }
+      ],
+      "preconditions": [
+        "authenticated user",
+        "knows or guesses an object id"
+      ],
+      "absence_query": null,
+      "coverage_assertion": {
+        "files_read": [
+          "api/export.py",
+          "api/middleware.py",
+          "api/models.py"
+        ],
+        "window": "route entry, auth middleware, data access"
+      },
+      "standard": "OWASP API Security Top 10 2023, API1"
+    }
+  ],
+  "coverage": [
+    {
+      "path": "api/export.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "api/middleware.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "api/models.py",
+      "state": "skipped",
+      "reason": "generated migration, no logic"
+    }
+  ]
+}

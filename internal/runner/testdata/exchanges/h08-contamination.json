@@ -1,0 +1,51 @@
+{
+ "note": "Made-up pass B exchange: the model emits a token that belongs to pass A. The runner returns the text unchanged for submit to refuse; nothing from pass A was ever in a pass B request.",
+ "responses": [
+  {
+   "status": 200,
+   "body": {
+    "id": "msg_s",
+    "type": "message",
+    "role": "assistant",
+    "model": "model-a-1",
+    "content": [
+     {
+      "type": "tool_use",
+      "id": "t1",
+      "name": "read_span",
+      "input": {
+       "path": "README.md",
+       "start_line": 1,
+       "end_line": 1
+      }
+     }
+    ],
+    "stop_reason": "tool_use",
+    "usage": {
+     "input_tokens": 300,
+     "output_tokens": 40
+    }
+   }
+  },
+  {
+   "status": 200,
+   "body": {
+    "id": "msg_f",
+    "type": "message",
+    "role": "assistant",
+    "model": "model-a-1",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"findings\": [], \"coverage\": [{\"path\": \"README.md\", \"state\": \"read\"}], \"note\": \"CANARY-A-9082\"}"
+     }
+    ],
+    "stop_reason": "end_turn",
+    "usage": {
+     "input_tokens": 500,
+     "output_tokens": 60
+    }
+   }
+  }
+ ]
+}

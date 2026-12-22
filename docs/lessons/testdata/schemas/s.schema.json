@@ -1,0 +1,1 @@
+{"properties": {"a": {"description": "L-901 rule"}, "b": {"description": "no id here"}, "a/b~c": {"description": "L-901 escaped key"}}}

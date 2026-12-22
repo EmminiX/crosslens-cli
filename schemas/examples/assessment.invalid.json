@@ -1,0 +1,11 @@
+{
+  "schema": "crosslens.assessment/1",
+  "finding": "A-0007",
+  "decision": "keep",
+  "reason": "The tenant filter is applied in list views only. The export route bypasses it.",
+  "receipts": [],
+  "new_bucket": null,
+  "new_severity": null,
+  "merge_into": null,
+  "search_adequacy": null
+}

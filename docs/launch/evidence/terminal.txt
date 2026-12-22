@@ -1,0 +1,6 @@
+$ crosslens converge --run "$RUN"
+{"conflicts":1,"findings":{"confirmed":7,"dropped":6,"merged":2},"groups":2,"limit_reached":false,"partial_reasons":[],"reached_tier":"T2","run":"run-524e9a3ba5c5","run_status":"complete"}
+
+$ go run ./tools/score --report report.json \
+    --expected fixtures/expected.json --json
+{"planted":7,"planted_total":7,"planted_p1":3,"planted_p1_total":3,"planted_unadjudicated":0,"decoys_confirmed":0,"decoy_advisories":0,"tier":"T2","run_status":"complete","problems":[]}

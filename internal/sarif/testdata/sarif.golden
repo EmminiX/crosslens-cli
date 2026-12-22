@@ -1,0 +1,84 @@
+{
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "crosslens",
+          "semanticVersion": "0.1.0",
+          "rules": [
+            {
+              "id": "BLOCKER/logging",
+              "shortDescription": {
+                "text": "BLOCKER logging"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "BLOCKER/logging",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "\u0026#91;click here\u0026#93;(https://example.org/x) \u0026lt;b\u0026gt;bold\u0026lt;/b\u0026gt; \u0026lt;img src=x onerror=alert(1)\u0026gt; \\u{001b}\u0026#91;31mred\\u{001b}\u0026#91;0m: See \u0026#91;the report\u0026#93;(https://example.org/report) or \u0026lt;script\u0026gt;alert(1)\u0026lt;/script\u0026gt; or \\u{001b}\u0026#93;0;title\\u{0007} or \\u{001b}\u0026#91;2J. The reset token is logged: `log.info`."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "service/passwords.py"
+                },
+                "region": {
+                  "startLine": 24,
+                  "endLine": 29
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "crosslensFingerprint/v1": "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "properties": {
+            "bucket": "BLOCKER",
+            "control_family": "logging",
+            "finding": "A-0001",
+            "policy_severity": "P1",
+            "proof_receipts": [],
+            "severity": "P1",
+            "status": "confirmed"
+          }
+        }
+      ],
+      "properties": {
+        "limit_reached": false,
+        "partial_reasons": [],
+        "reached_tier": "T2",
+        "requested_tier": "T2",
+        "run": "run-0001",
+        "run_status": "complete",
+        "scope": {
+          "excluded_by_operator": {
+            "files": 0,
+            "bytes": 0
+          },
+          "excluded_by_policy": {
+            "files": 0,
+            "bytes": 0
+          },
+          "not_captured": {
+            "files": 0,
+            "bytes": 0
+          },
+          "selected": {
+            "files": 30,
+            "bytes": 40000
+          }
+        },
+        "threshold_exceeded": false,
+        "tier_sentence": "Two passes, declared separate by the operator. Separation was not enforced by crosslens."
+      }
+    }
+  ]
+}

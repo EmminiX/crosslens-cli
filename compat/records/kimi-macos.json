@@ -1,0 +1,44 @@
+{
+  "schema": "crosslens.compat.harness/1",
+  "surface": "kimi",
+  "platform": "macos",
+  "surface_version": "2.1.1",
+  "crosslens_version": "0.1.0-dev",
+  "date": "2026-10-11",
+  "run": "install-only",
+  "install_root": ".kimi-code/skills/crosslens",
+  "invocation": "crosslens install --harness kimi",
+  "submitted_by": "operator",
+  "author_role": "implementer",
+  "evidence_reviewer_role": "independent-reviewer",
+  "bundle_digest": "sha256:ae7439cf0d8079f3a2e0d3bf599cc35db163856f8f10e398b6103948f1ecbafb",
+  "vendor_default_skills": [],
+  "evidence": [
+    {
+      "path": "compat/evidence/kimi-macos/doctor.json",
+      "kind": "doctor",
+      "sha256": "46b3e184bb551106327b6663ee59b54b6cf21cd1479a94bf085db210048c274e"
+    }
+  ],
+  "notes": [
+    "Install check only (W1), real Kimi Code 2.1.1 on the licence holder's Mac, 11-10-26 11:00. No live session.",
+    "Submitted by the licence holder.",
+    "Evidence verified by the independent review of pull request 16."
+  ],
+  "checks": {
+    "W1": {
+      "passed": true
+    },
+    "W2": {
+      "passed": false
+    },
+    "W3": {
+      "passed": false
+    },
+    "W4": {
+      "passed": false,
+      "planted_p1": 0,
+      "decoys_confirmed": 0
+    }
+  }
+}

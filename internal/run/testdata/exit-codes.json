@@ -1,0 +1,32 @@
+{
+  "source": "spec.md section 7.2",
+  "codes": [
+    {"code": 0, "name": "success", "meaning": "Success"},
+    {"code": 1, "name": "internal", "meaning": "Internal error. A bug in crosslens"},
+    {"code": 2, "name": "usage", "meaning": "Usage error: unknown flag, missing argument, missing --run, run on a run with no budget"},
+    {"code": 3, "name": "invalid-input", "meaning": "Invalid input or environment: not a repository, unresolvable ref, empty selection, missing key, unpriced model under --max-usd, unreadable file, a state directory or --out path inside the target"},
+    {"code": 4, "name": "state", "meaning": "State error: wrong stage order, run not found, pass not open, lock not obtained, snapshot bytes no longer match the manifest"},
+    {"code": 5, "name": "validation", "meaning": "Validation failed: the submitted file breaks the schema or an evidence rule"},
+    {"code": 6, "name": "limit", "meaning": "Limit reached by this command: cost, tokens, time, round, retry or submission cap"},
+    {"code": 7, "name": "incomplete", "meaning": "Run did not end complete: it is partial or failed"},
+    {"code": 8, "name": "policy", "meaning": "Policy threshold: a counted finding is at or above --fail-on"},
+    {"code": 9, "name": "safety", "meaning": "Safety refusal: a path escapes the root, a secret path or its alias was requested, a symlink was requested"}
+  ],
+  "precedence": {
+    "source": "spec.md section 7.2, Precedence",
+    "contested_codes": [6, 7, 8],
+    "rule": "lowest number wins",
+    "cases": [
+      {"applies": [6, 7], "result": 6},
+      {"applies": [6, 8], "result": 6},
+      {"applies": [7, 8], "result": 7},
+      {"applies": [6, 7, 8], "result": 6}
+    ]
+  },
+  "usage_cases": [
+    {"command": "validate", "args": [], "exit_code": 2, "why": "missing argument"},
+    {"command": "preview", "args": [], "exit_code": 2, "why": "missing --run"},
+    {"command": "prepare", "args": ["--worktree"], "exit_code": 2, "why": "unknown flag, worktree mode is out of the first release"},
+    {"command": "run", "args": ["--run", "RUN"], "exit_code": 2, "why": "run on a run prepared with no token or cost budget"}
+  ]
+}

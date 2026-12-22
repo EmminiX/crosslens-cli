@@ -1,0 +1,40 @@
+{
+  "models": [
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
+      "input_micro_usd_per_mtok": 500000,
+      "output_micro_usd_per_mtok": 2500000,
+      "recorded_on": "2026-10-10",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "note": "Base input and output rows of the model pricing table, read 2026-10-10. The page prices this model by prompt length: 0.10 and 0.50 USD per million tokens up to 100000 prompt tokens, 0.50 and 2.50 above. One row cannot hold both, so the higher tier is recorded and a reservation never under-counts. Cache and batch prices are not used."
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "input_micro_usd_per_mtok": 2000000,
+      "output_micro_usd_per_mtok": 10000000,
+      "recorded_on": "2026-10-13",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "note": "Base input and output rows of the model pricing table, read 2026-10-13: 2 and 10 USD per million tokens, one price at every prompt length. Cache, batch and fast-mode prices are not used."
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-opus-5-5",
+      "input_micro_usd_per_mtok": 4000000,
+      "output_micro_usd_per_mtok": 20000000,
+      "recorded_on": "2026-10-13",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "note": "Base input and output rows of the model pricing table, read 2026-10-13: 4 and 20 USD per million tokens, one price at every prompt length. Cache, batch and fast-mode prices are not used."
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.4-nano",
+      "input_micro_usd_per_mtok": 200000,
+      "output_micro_usd_per_mtok": 1250000,
+      "recorded_on": "2026-10-10",
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "note": "Standard tier row (input 0.20, output 1.25 USD per million tokens), read 2026-10-10. The provider may return a dated id for this alias; the price is keyed by the configured id. Cached-input and batch prices are not used."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+# Third-Party Notices
+
+This file lists the modules linked into the built crosslens binary and credits adapted guidance.
+
+## Direct Dependencies
+
+- github.com/santhosh-tekuri/jsonschema/v6 (v6.0.3)
+- golang.org/x/text (v0.43.0)
+
+## Indirect Dependencies
+
+
+## Licence Texts
+
+Licence texts for these dependencies are stored in the third_party/ directory.
+See THIRD_PARTY.md for the complete provenance record.
+
+## Adapted Guidance
+
+The security lens adapts Cloudflare's security-audit-skill (MIT).
+The licence is included at third_party/cloudflare/security-audit-skill/LICENSE.

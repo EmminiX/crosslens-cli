@@ -1,0 +1,13 @@
+> /crosslens audit the fixture repository at tier T2
+crosslens skill loaded
+$ crosslens prepare /work/fixture --ref HEAD --tier T2
+run-393616543923
+$ crosslens submit --run run-393616543923 --pass A pass-a.json
+{"error":"span-missing","errors":[{"code":"span-missing","path":"/findings/0/source_spans/0","rule":"lines-exist"}],"pass":"A","pass_state":"open","rejections":1}
+crosslens submit: span-missing
+$ crosslens submit --run run-393616543923 --pass A pass-a.json
+{"envelope_sha256":"1caa2adba9d8f5880280332bfea0d3b138a051a05b575a98563df6c6c0d45b1e","findings":10,"pass":"A","pass_state":"sealed","receipts":12}
+$ crosslens submit --run run-393616543923 --pass B pass-b.json
+{"envelope_sha256":"64661ee56cff44593561c49a52a4f06d16221075be3075ff98771255ef924784","findings":5,"pass":"B","pass_state":"sealed","receipts":5}
+$ crosslens converge --run run-393616543923
+{"run":"run-393616543923","reached_tier":"T2","run_status":"complete"}

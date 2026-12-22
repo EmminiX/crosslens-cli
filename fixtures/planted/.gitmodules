@@ -1,0 +1,3 @@
+[submodule "vendor/shared-lib"]
+	path = vendor/shared-lib
+	url = https://example.org/shared-lib.git

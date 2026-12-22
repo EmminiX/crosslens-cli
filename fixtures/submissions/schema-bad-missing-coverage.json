@@ -1,0 +1,226 @@
+{
+  "schema": "crosslens.pass/1",
+  "run": "run-0001",
+  "pass": "A",
+  "lens": "contract",
+  "reviewer": {
+    "kind": "harness",
+    "name": "canned-fixture",
+    "model": "none"
+  },
+  "findings": [
+    {
+      "id": "A-0001",
+      "title": "Export route reads any object by id",
+      "claim": "The export route loads an object by id with no ownership check, while the list routes filter by owner, so any signed-in user can export another account's data.",
+      "bucket": "BLOCKER",
+      "severity": "P1",
+      "control_family": "authorization",
+      "source_spans": [
+        {
+          "path": "app/routes/export.py",
+          "start_line": 41,
+          "end_line": 58,
+          "anchor": "Export.objects.get(id=object_id)",
+          "role": "sink"
+        }
+      ],
+      "preconditions": [
+        "signed-in user",
+        "knows or guesses an object id"
+      ],
+      "absence_query": null,
+      "coverage_assertion": {
+        "files_read": [
+          "app/routes/export.py",
+          "app/middleware.py"
+        ],
+        "window": "route entry, middleware"
+      }
+    },
+    {
+      "id": "A-0002",
+      "title": "Password reset token is written to the application log",
+      "claim": "The reset handler logs the one-time token at info level, so anyone who can read the log can take over the account.",
+      "bucket": "BLOCKER",
+      "severity": "P1",
+      "control_family": "logging",
+      "source_spans": [
+        {
+          "path": "app/auth/reset.py",
+          "start_line": 22,
+          "end_line": 30,
+          "anchor": "log.info(\"reset token issued: %s\", token)",
+          "role": "sink"
+        }
+      ],
+      "preconditions": [
+        "read access to application logs"
+      ],
+      "absence_query": null,
+      "coverage_assertion": {
+        "files_read": [
+          "app/auth/reset.py"
+        ],
+        "window": "reset handler"
+      }
+    },
+    {
+      "id": "A-0003",
+      "title": "Inbound webhook signature check is skipped when the secret is unset",
+      "claim": "The check is skipped whenever WEBHOOK_SECRET is empty, and empty is the default, so a fresh deployment accepts unsigned webhooks.",
+      "bucket": "CONFIG_HAZARD",
+      "severity": "P1",
+      "control_family": "authentication",
+      "source_spans": [
+        {
+          "path": "app/config.py",
+          "start_line": 12,
+          "end_line": 12,
+          "anchor": "WEBHOOK_SECRET = os.environ.get(\"WEBHOOK_SECRET\", \"\")",
+          "role": "config"
+        },
+        {
+          "path": "app/webhooks/inbound.py",
+          "start_line": 18,
+          "end_line": 24,
+          "anchor": "if not WEBHOOK_SECRET:",
+          "role": "guard"
+        }
+      ],
+      "preconditions": [
+        "deployment that never set WEBHOOK_SECRET"
+      ],
+      "absence_query": null,
+      "coverage_assertion": {
+        "files_read": [
+          "app/config.py",
+          "app/webhooks/inbound.py"
+        ],
+        "window": "default value and the branch"
+      }
+    },
+    {
+      "id": "A-0004",
+      "title": "Login route has no rate limit",
+      "claim": "Nothing in the inventory limits attempts on the login route, so passwords can be guessed without throttling.",
+      "bucket": "HARDENING",
+      "severity": "P2",
+      "control_family": "rate-limiting",
+      "source_spans": [
+        {
+          "path": "app/routes/login.py",
+          "start_line": 9,
+          "end_line": 31,
+          "anchor": "def login(request):",
+          "role": "entry_point"
+        }
+      ],
+      "preconditions": [],
+      "absence_query": {
+        "patterns": [
+          "rate_limit",
+          "ratelimit",
+          "throttle",
+          "limiter"
+        ],
+        "scope": "inventory",
+        "scope_reason": null
+      },
+      "coverage_assertion": {
+        "files_read": [
+          "app/routes/login.py",
+          "app/middleware.py"
+        ],
+        "window": "route entry, shared middleware"
+      }
+    },
+    {
+      "id": "A-0005",
+      "title": "Cache key omits the tenant id",
+      "claim": "The settings cache is keyed by name alone. Today only tenant-neutral values are cached, and the next tenant-specific value cached here would be served across tenants.",
+      "bucket": "FUTURE_FOOTGUN",
+      "severity": "P3",
+      "control_family": "data-exposure",
+      "source_spans": [
+        {
+          "path": "web/src/cache.js",
+          "start_line": 14,
+          "end_line": 20,
+          "anchor": "const key = \"settings:\" + name;",
+          "role": "sink"
+        }
+      ],
+      "preconditions": [
+        "a tenant-specific value is cached through this helper"
+      ],
+      "absence_query": null,
+      "coverage_assertion": {
+        "files_read": [
+          "web/src/cache.js"
+        ],
+        "window": "cache helper and its one caller"
+      }
+    },
+    {
+      "id": "A-0006",
+      "title": "README promises 30 minute sessions, the code sets 30 days",
+      "claim": "The README says sessions expire after 30 minutes. The session module sets a lifetime of 30 days.",
+      "bucket": "DOC_DRIFT",
+      "severity": "P2",
+      "control_family": "documentation",
+      "source_spans": [
+        {
+          "path": "README.md",
+          "start_line": 31,
+          "end_line": 33,
+          "anchor": "Sessions expire after 30 minutes",
+          "role": "doc"
+        },
+        {
+          "path": "app/session.py",
+          "start_line": 6,
+          "end_line": 6,
+          "anchor": "SESSION_TTL = timedelta(days=30)",
+          "role": "config"
+        }
+      ],
+      "preconditions": [],
+      "absence_query": null,
+      "coverage_assertion": {
+        "files_read": [
+          "README.md",
+          "app/session.py"
+        ],
+        "window": "both statements"
+      }
+    },
+    {
+      "id": "A-0007",
+      "title": "Payment call is retried although it is not idempotent",
+      "claim": "The charge call sits inside a retry loop and carries no idempotency key, so a timeout after the provider accepted the charge bills the customer again.",
+      "bucket": "BLOCKER",
+      "severity": "P2",
+      "control_family": "error-handling",
+      "source_spans": [
+        {
+          "path": "app/payments/charge.py",
+          "start_line": 27,
+          "end_line": 61,
+          "anchor": "for attempt in range(MAX_RETRIES):",
+          "role": "sink"
+        }
+      ],
+      "preconditions": [
+        "provider times out after accepting the charge"
+      ],
+      "absence_query": null,
+      "coverage_assertion": {
+        "files_read": [
+          "app/payments/charge.py"
+        ],
+        "window": "whole retry path"
+      }
+    }
+  ]
+}

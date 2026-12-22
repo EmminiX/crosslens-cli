@@ -1,0 +1,723 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/EmminiX/crosslens-cli/schemas/report.schema.json",
+  "title": "crosslens report",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "crosslens.report/1"
+    },
+    "run": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+    },
+    "requested_tier": {
+      "enum": [
+        "T0",
+        "T1",
+        "T2",
+        "T3"
+      ]
+    },
+    "reached_tier": {
+      "enum": [
+        "T0",
+        "T1",
+        "T2",
+        "T3"
+      ]
+    },
+    "tier_sentence": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "tier_note": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      ]
+    },
+    "run_status": {
+      "enum": [
+        "complete",
+        "partial",
+        "failed",
+        "abandoned"
+      ]
+    },
+    "partial_reasons": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      }
+    },
+    "limit_reached": {
+      "type": "boolean"
+    },
+    "threshold_exceeded": {
+      "type": "boolean"
+    },
+    "manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tool_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+([-+][0-9A-Za-z.-]+)?$"
+        },
+        "snapshot": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "resolved_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40,64}$"
+        },
+        "policy_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "requested_tier": {
+          "enum": [
+            "T0",
+            "T1",
+            "T2",
+            "T3"
+          ]
+        },
+        "declared_passes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "items": {
+            "enum": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        "lenses": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "A": {
+              "enum": [
+                "contract",
+                "control-flow",
+                "chain",
+                "security"
+              ]
+            },
+            "B": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "enum": [
+                    "contract",
+                    "control-flow",
+                    "chain",
+                    "security"
+                  ]
+                }
+              ]
+            }
+          },
+          "required": [
+            "A",
+            "B"
+          ]
+        },
+        "budget": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "max_tokens": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              ]
+            },
+            "max_usd": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              ]
+            },
+            "max_minutes": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              ]
+            }
+          },
+          "required": [
+            "max_tokens",
+            "max_usd",
+            "max_minutes"
+          ]
+        },
+        "inventory": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1024,
+                "pattern": "^[^/]",
+                "not": {
+                  "pattern": "(^|/)\\.\\.(/|$)"
+                }
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "required": [
+              "path",
+              "size",
+              "sha256"
+            ]
+          }
+        },
+        "exclusions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1024,
+                "pattern": "^[^/]",
+                "not": {
+                  "pattern": "(^|/)\\.\\.(/|$)"
+                }
+              },
+              "class": {
+                "enum": [
+                  "operator",
+                  "policy",
+                  "not-captured"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "^[a-z0-9][a-z0-9-]*$"
+              },
+              "size": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                ]
+              }
+            },
+            "required": [
+              "path",
+              "class",
+              "reason",
+              "size"
+            ]
+          }
+        }
+      },
+      "required": [
+        "tool_version",
+        "snapshot",
+        "resolved_sha",
+        "policy_digest",
+        "requested_tier",
+        "declared_passes",
+        "lenses",
+        "budget",
+        "inventory",
+        "exclusions"
+      ]
+    },
+    "passes": {
+      "type": "array",
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "pass": {
+            "enum": [
+              "A",
+              "B"
+            ]
+          },
+          "state": {
+            "enum": [
+              "open",
+              "sealed",
+              "failed",
+              "abandoned"
+            ]
+          },
+          "lens": {
+            "enum": [
+              "contract",
+              "control-flow",
+              "chain",
+              "security"
+            ]
+          },
+          "reviewer": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "enum": [
+                  "harness",
+                  "provider"
+                ]
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "model": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              }
+            },
+            "required": [
+              "kind",
+              "name",
+              "model"
+            ]
+          },
+          "returned_model": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              }
+            ]
+          }
+        },
+        "required": [
+          "pass",
+          "state",
+          "lens",
+          "reviewer",
+          "returned_model"
+        ]
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "selected": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "files": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "files",
+            "bytes"
+          ]
+        },
+        "excluded_by_operator": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "files": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "files",
+            "bytes"
+          ]
+        },
+        "excluded_by_policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "files": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "files",
+            "bytes"
+          ]
+        },
+        "not_captured": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "files": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "files",
+            "bytes"
+          ]
+        }
+      },
+      "required": [
+        "selected",
+        "excluded_by_operator",
+        "excluded_by_policy",
+        "not_captured"
+      ]
+    },
+    "coverage": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "pattern": "^[^/]",
+            "not": {
+              "pattern": "(^|/)\\.\\.(/|$)"
+            }
+          },
+          "declared": {
+            "type": "array",
+            "maxItems": 2,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "pass": {
+                  "enum": [
+                    "A",
+                    "B"
+                  ]
+                },
+                "state": {
+                  "enum": [
+                    "read",
+                    "skipped",
+                    "failed"
+                  ]
+                },
+                "reason": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "pass",
+                "state",
+                "reason"
+              ]
+            }
+          },
+          "observed": {
+            "type": "array",
+            "maxItems": 2,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "pass": {
+                  "enum": [
+                    "A",
+                    "B"
+                  ]
+                },
+                "state": {
+                  "enum": [
+                    "served",
+                    "not-served",
+                    "not-observable"
+                  ]
+                }
+              },
+              "required": [
+                "pass",
+                "state"
+              ]
+            }
+          }
+        },
+        "required": [
+          "path",
+          "declared",
+          "observed"
+        ]
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "finding.schema.json#/$defs/stored_finding"
+      }
+    },
+    "receipts": {
+      "type": "array",
+      "items": {
+        "$ref": "receipt.schema.json"
+      }
+    },
+    "assessments": {
+      "type": "array",
+      "items": {
+        "$ref": "assessment.schema.json#/$defs/stored_assessment"
+      }
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "target": {
+            "type": "string",
+            "pattern": "^[AB]-[0-9]{4}$"
+          },
+          "members": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "pattern": "^[AB]-[0-9]{4}$"
+            }
+          }
+        },
+        "required": [
+          "target",
+          "members"
+        ]
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "target": {
+            "type": "string",
+            "pattern": "^[AB]-[0-9]{4}$"
+          },
+          "field": {
+            "enum": [
+              "bucket",
+              "severity"
+            ]
+          },
+          "values": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "finding": {
+                  "type": "string",
+                  "pattern": "^[AB]-[0-9]{4}$"
+                },
+                "value": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 40
+                }
+              },
+              "required": [
+                "finding",
+                "value"
+              ]
+            }
+          },
+          "resolution_rule": {
+            "enum": [
+              "agreement-adjudicated",
+              "more-evidence-wins",
+              "singleton-survives",
+              "conservative-severity",
+              "unresolved-visible"
+            ]
+          },
+          "shown_value": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          }
+        },
+        "required": [
+          "target",
+          "field",
+          "values",
+          "resolution_rule",
+          "shown_value"
+        ]
+      }
+    },
+    "run_notes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+      }
+    },
+    "spend": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "measured": {
+          "type": "boolean"
+        },
+        "tokens": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "integer",
+              "minimum": 0
+            }
+          ]
+        },
+        "usd": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "minimum": 0
+            }
+          ]
+        },
+        "prices_recorded_on": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+            }
+          ]
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        }
+      },
+      "required": [
+        "measured",
+        "tokens",
+        "usd",
+        "prices_recorded_on",
+        "statement"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "run",
+    "requested_tier",
+    "reached_tier",
+    "tier_sentence",
+    "tier_note",
+    "run_status",
+    "partial_reasons",
+    "limit_reached",
+    "threshold_exceeded",
+    "manifest",
+    "passes",
+    "scope",
+    "coverage",
+    "findings",
+    "receipts",
+    "assessments",
+    "groups",
+    "conflicts",
+    "run_notes",
+    "spend"
+  ]
+}

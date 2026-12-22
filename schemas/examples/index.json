@@ -1,0 +1,88 @@
+{
+  "cases": [
+    {
+      "schema": "finding.schema.json",
+      "example": "finding.valid.json",
+      "valid": true,
+      "violation": null
+    },
+    {
+      "schema": "finding.schema.json",
+      "example": "finding.invalid.json",
+      "valid": false,
+      "violation": "A reviewer supplied the tool-only field fingerprint"
+    },
+    {
+      "schema": "receipt.schema.json",
+      "example": "receipt.valid.json",
+      "valid": true,
+      "violation": null
+    },
+    {
+      "schema": "receipt.schema.json",
+      "example": "receipt.invalid.json",
+      "valid": false,
+      "violation": "A receipt carries a reason, but a receipt holds no judgment"
+    },
+    {
+      "schema": "assessment.schema.json",
+      "example": "assessment.valid.json",
+      "valid": true,
+      "violation": null
+    },
+    {
+      "schema": "assessment.schema.json",
+      "example": "assessment.invalid.json",
+      "valid": false,
+      "violation": "A keep decision with no receipt"
+    },
+    {
+      "schema": "envelope.schema.json",
+      "example": "envelope.valid.json",
+      "valid": true,
+      "violation": null
+    },
+    {
+      "schema": "envelope.schema.json",
+      "example": "envelope.invalid.json",
+      "valid": false,
+      "violation": "Pass A contains a finding whose id belongs to pass B"
+    },
+    {
+      "schema": "report.schema.json",
+      "example": "report.valid.json",
+      "valid": true,
+      "violation": null
+    },
+    {
+      "schema": "report.schema.json",
+      "example": "report.invalid.json",
+      "valid": false,
+      "violation": "The report stores summary counts, which must be computed at render time"
+    },
+    {
+      "schema": "compat-harness.schema.json",
+      "example": "compat-harness.valid.json",
+      "valid": true,
+      "violation": null
+    },
+    {
+      "schema": "compat-harness.schema.json",
+      "example": "compat-harness.invalid.json",
+      "valid": false,
+      "violation": "The record stores a status, which is always derived"
+    },
+    {
+      "schema": "compat-api.schema.json",
+      "example": "compat-api.valid.json",
+      "valid": true,
+      "violation": null
+    },
+    {
+      "schema": "compat-api.schema.json",
+      "example": "compat-api.invalid.json",
+      "valid": false,
+      "violation": "A third provider adapter, which the first release does not certify"
+    }
+  ]
+}

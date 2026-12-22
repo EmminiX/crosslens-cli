@@ -1,0 +1,1 @@
+{"id":"cmpl-x2","object":"chat.completion","model":"model-a-1-2026-01-01","choices":[{"index":0,"message":{"role":"assistant","content":"A partial sentence that stops mid"},"finish_reason":"length"}],"usage":{"prompt_tokens":50,"completion_tokens":16}}

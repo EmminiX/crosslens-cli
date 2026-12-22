@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/EmminiX/crosslens-cli/schemas/receipt.schema.json",
+  "title": "crosslens receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "crosslens.receipt/1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^R-[0-9]{4,}$"
+    },
+    "run": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+    },
+    "snapshot": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "issued_to": {
+      "enum": [
+        "A",
+        "B",
+        "critique"
+      ]
+    },
+    "finding": {
+      "type": "string",
+      "pattern": "^[AB]-[0-9]{4}$"
+    },
+    "kind": {
+      "enum": [
+        "span",
+        "window",
+        "search"
+      ]
+    },
+    "served_spans": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "pattern": "^[^/]",
+            "not": {
+              "pattern": "(^|/)\\.\\.(/|$)"
+            }
+          },
+          "start_line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "end_line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "redactions": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "path",
+          "start_line",
+          "end_line",
+          "sha256",
+          "redactions"
+        ]
+      }
+    },
+    "query": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "patterns": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "items": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 200
+              }
+            },
+            "scope": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024
+            }
+          },
+          "required": [
+            "patterns",
+            "scope"
+          ]
+        }
+      ]
+    },
+    "result_count": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "integer",
+          "minimum": 0
+        }
+      ]
+    },
+    "matches": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "pattern": "^[^/]",
+            "not": {
+              "pattern": "(^|/)\\.\\.(/|$)"
+            }
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "path",
+          "line"
+        ]
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "run",
+    "snapshot",
+    "issued_to",
+    "finding",
+    "kind",
+    "served_spans",
+    "query",
+    "result_count",
+    "created_at"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "search"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "query": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "result_count": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "matches"
+        ]
+      },
+      "else": {
+        "properties": {
+          "query": {
+            "type": "null"
+          },
+          "result_count": {
+            "type": "null"
+          },
+          "served_spans": {
+            "minItems": 1
+          }
+        },
+        "not": {
+          "required": [
+            "matches"
+          ]
+        }
+      }
+    }
+  ]
+}

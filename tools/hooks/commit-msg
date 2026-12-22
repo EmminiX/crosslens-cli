@@ -1,0 +1,16 @@
+#!/bin/sh
+# Scans the commit message with the same checker, built from the staged sources.
+# Install with: sh tools/hooks/install.sh
+set -e
+msg="$1"
+cd "$(git rev-parse --show-toplevel)"
+: "${CROSSLENS_DENYLIST:=$HOME/.config/crosslens/denylist.txt}"
+export CROSSLENS_DENYLIST
+want="go$(git show :go.mod | sed -n 's/^go //p')"
+have="$(go env GOVERSION)"
+[ "$have" = "$want" ] || { echo "leakcheck: toolchain is '$have', go.mod pins '$want'" >&2; exit 1; }
+snap="$(mktemp -d)"
+trap 'rm -rf "$snap"' EXIT
+git ls-files -z -- go.mod go.sum tools/leakcheck internal/redact | xargs -0 git checkout-index --prefix="$snap/" --
+(cd "$snap" && go build -trimpath -o leakcheck ./tools/leakcheck)
+"$snap/leakcheck" --message "$msg"

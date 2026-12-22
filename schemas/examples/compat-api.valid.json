@@ -1,0 +1,62 @@
+{
+  "schema": "crosslens.compat.api/1",
+  "surface": "plain-api",
+  "platform": "linux",
+  "provider": "anthropic",
+  "protocol_version": "example-protocol-1",
+  "endpoint_host": "api.example.test",
+  "model_configured": "example-model",
+  "model_returned": "example-model",
+  "crosslens_version": "0.1.0",
+  "date": "2026-10-09",
+  "run": "run-0001",
+  "invocation": "crosslens run --run run-0001 --pass A --provider anthropic --model example-model",
+  "submitted_by": "model",
+  "author_role": "implementer",
+  "evidence_reviewer_role": "reviewer",
+  "budget": {
+    "max_tokens": 2000000,
+    "max_usd": 20,
+    "tokens_charged": 410000,
+    "usd_computed": 4.1
+  },
+  "evidence": [
+    {
+      "path": "compat/evidence/example/transcript.txt",
+      "kind": "transcript",
+      "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8"
+    },
+    {
+      "path": "compat/evidence/example/report.json",
+      "kind": "report",
+      "sha256": "454349e422f05297191ead13e21d3db520e5abef52055e4964b82fb213f593a1"
+    },
+    {
+      "path": "compat/evidence/example/score.json",
+      "kind": "scorer-output",
+      "sha256": "e0b9a8799f32453a478c9122f8b83cee68e16db18f493ac81bc1d474594b5df4"
+    },
+    {
+      "path": "compat/evidence/example/broker.log",
+      "kind": "broker-log",
+      "sha256": "3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d"
+    }
+  ],
+  "notes": [],
+  "checks": {
+    "A1": {
+      "passed": true
+    },
+    "A2": {
+      "passed": true
+    },
+    "A3": {
+      "passed": true
+    },
+    "A4": {
+      "passed": true,
+      "planted_p1": 3,
+      "decoys_confirmed": 0
+    }
+  }
+}

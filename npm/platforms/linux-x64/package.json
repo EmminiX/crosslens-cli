@@ -1,0 +1,23 @@
+{
+  "name": "@mayart-labs/crosslens-linux-x64",
+  "private": true,
+  "version": "0.1.0",
+  "description": "The crosslens binary for linux on x64. Installed through the crosslens package, not on its own.",
+  "author": "MayArt Labs",
+  "license": "Apache-2.0",
+  "repository": "github:EmminiX/crosslens-cli",
+  "os": [
+    "linux"
+  ],
+  "cpu": [
+    "x64"
+  ],
+  "files": [
+    "bin/",
+    "LICENSE",
+    "NOTICE",
+    "THIRD_PARTY.md",
+    "THIRD_PARTY_NOTICES",
+    "third_party/"
+  ]
+}

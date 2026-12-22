@@ -1,0 +1,385 @@
+{
+  "source": "spec.md section 7.3",
+  "run_states": [
+    "prepared",
+    "complete",
+    "partial",
+    "failed",
+    "abandoned"
+  ],
+  "pass_states": [
+    "open",
+    "sealed",
+    "failed",
+    "abandoned"
+  ],
+  "pseudo_states": {
+    "none": "no run, or no pass, exists yet",
+    "converged": [
+      "complete",
+      "partial",
+      "failed"
+    ],
+    "stored": "assessments exist"
+  },
+  "failure_reasons": [
+    "submission-cap",
+    "contamination"
+  ],
+  "attempt_limit_per_pass": 2,
+  "submission_cap_per_pass": 5,
+  "transitions": [
+    {
+      "id": "T01",
+      "event": "prepare succeeds",
+      "command": "prepare",
+      "effects": [
+        {
+          "entity": "run",
+          "before": [
+            "none"
+          ],
+          "after": "prepared"
+        },
+        {
+          "entity": "pass",
+          "before": [
+            "none"
+          ],
+          "after": "open"
+        }
+      ],
+      "guard": null,
+      "exit_codes": [
+        0
+      ],
+      "reason": null,
+      "notes": "Every declared pass starts open."
+    },
+    {
+      "id": "T02",
+      "event": "packet issued, or run started",
+      "command": "packet",
+      "effects": [
+        {
+          "entity": "pass",
+          "before": [
+            "open"
+          ],
+          "after": "open"
+        }
+      ],
+      "guard": null,
+      "exit_codes": [
+        0
+      ],
+      "reason": null,
+      "notes": "The issue is recorded."
+    },
+    {
+      "id": "T03",
+      "event": "submit accepted",
+      "command": "submit",
+      "effects": [
+        {
+          "entity": "pass",
+          "before": [
+            "open"
+          ],
+          "after": "sealed"
+        }
+      ],
+      "guard": null,
+      "exit_codes": [
+        0
+      ],
+      "reason": null,
+      "notes": null
+    },
+    {
+      "id": "T04",
+      "event": "submit rejected by validation",
+      "command": "submit",
+      "effects": [
+        {
+          "entity": "pass",
+          "before": [
+            "open"
+          ],
+          "after": "open"
+        }
+      ],
+      "guard": null,
+      "exit_codes": [
+        5
+      ],
+      "reason": null,
+      "notes": "Nothing from the rejected file is kept. Errors are listed."
+    },
+    {
+      "id": "T05",
+      "event": "fifth rejected submit for one pass",
+      "command": "submit",
+      "effects": [
+        {
+          "entity": "pass",
+          "before": [
+            "open"
+          ],
+          "after": "failed"
+        }
+      ],
+      "guard": null,
+      "exit_codes": [
+        6
+      ],
+      "reason": "submission-cap",
+      "notes": null
+    },
+    {
+      "id": "T06",
+      "event": "submit of a byte-identical envelope to a sealed pass",
+      "command": "submit",
+      "effects": [
+        {
+          "entity": "pass",
+          "before": [
+            "sealed"
+          ],
+          "after": "sealed"
+        }
+      ],
+      "guard": null,
+      "exit_codes": [
+        0
+      ],
+      "reason": null,
+      "notes": "Unchanged. The first result is returned and no revision is written."
+    },
+    {
+      "id": "T07",
+      "event": "contamination found at submit",
+      "command": "submit",
+      "effects": [
+        {
+          "entity": "pass",
+          "before": [
+            "open"
+          ],
+          "after": "failed"
+        }
+      ],
+      "guard": null,
+      "exit_codes": [
+        5
+      ],
+      "reason": "contamination",
+      "notes": "The other pass's canary, finding ids or receipt ids. It cannot be resubmitted or retried."
+    },
+    {
+      "id": "T08",
+      "event": "runner discovery fails",
+      "command": "run",
+      "effects": [
+        {
+          "entity": "pass",
+          "before": [
+            "open"
+          ],
+          "after": "failed"
+        }
+      ],
+      "guard": "provider error, timeout, or malformed output after the retry cap",
+      "exit_codes": [
+        3,
+        6
+      ],
+      "reason": null,
+      "notes": "3 for a provider or key error, 6 for a limit. The reason is recorded."
+    },
+    {
+      "id": "T09",
+      "event": "run on a pass that failed for a reason other than contamination",
+      "command": "run",
+      "effects": [
+        {
+          "entity": "pass",
+          "before": [
+            "failed"
+          ],
+          "after": "open"
+        }
+      ],
+      "guard": "reason is not contamination, and fewer than two attempts so far",
+      "exit_codes": [
+        0
+      ],
+      "reason": null,
+      "notes": "Attempt counter plus one, at most two attempts per pass. The run budget is not reset. 0 to start, then as the discovery rows."
+    },
+    {
+      "id": "T10",
+      "event": "abandon one pass",
+      "command": "abandon",
+      "effects": [
+        {
+          "entity": "pass",
+          "before": [
+            "open",
+            "failed"
+          ],
+          "after": "abandoned"
+        }
+      ],
+      "guard": null,
+      "exit_codes": [
+        0
+      ],
+      "reason": null,
+      "notes": "A sealed pass cannot be abandoned."
+    },
+    {
+      "id": "T11",
+      "event": "abandon with no pass",
+      "command": "abandon",
+      "effects": [
+        {
+          "entity": "run",
+          "before": [
+            "prepared"
+          ],
+          "after": "abandoned"
+        }
+      ],
+      "guard": "run not converged",
+      "exit_codes": [
+        0
+      ],
+      "reason": null,
+      "notes": "Terminal."
+    },
+    {
+      "id": "T12",
+      "event": "critique submitted and accepted",
+      "command": "submit",
+      "effects": [
+        {
+          "entity": "assessments",
+          "before": [
+            "none"
+          ],
+          "after": "stored"
+        }
+      ],
+      "guard": "every declared pass is sealed, failed or abandoned, and at least one is sealed",
+      "exit_codes": [
+        0
+      ],
+      "reason": null,
+      "notes": null
+    },
+    {
+      "id": "T13",
+      "event": "converge, every declared pass sealed, every rule of 7.6 met, requested tier reached",
+      "command": "converge",
+      "effects": [
+        {
+          "entity": "run",
+          "before": [
+            "prepared"
+          ],
+          "after": "complete"
+        }
+      ],
+      "guard": null,
+      "exit_codes": [
+        0
+      ],
+      "reason": null,
+      "notes": null
+    },
+    {
+      "id": "T14",
+      "event": "converge, at least one pass sealed, any condition above unmet",
+      "command": "converge",
+      "effects": [
+        {
+          "entity": "run",
+          "before": [
+            "prepared"
+          ],
+          "after": "partial"
+        }
+      ],
+      "guard": null,
+      "exit_codes": [
+        7
+      ],
+      "reason": null,
+      "notes": "Each reason is listed."
+    },
+    {
+      "id": "T15",
+      "event": "converge, no pass sealed",
+      "command": "converge",
+      "effects": [
+        {
+          "entity": "run",
+          "before": [
+            "prepared"
+          ],
+          "after": "failed"
+        }
+      ],
+      "guard": null,
+      "exit_codes": [
+        7
+      ],
+      "reason": null,
+      "notes": null
+    },
+    {
+      "id": "T16",
+      "event": "converge again on a converged run",
+      "command": "converge",
+      "effects": [
+        {
+          "entity": "run",
+          "before": [
+            "converged"
+          ],
+          "after": "unchanged"
+        }
+      ],
+      "guard": null,
+      "exit_codes": [
+        0,
+        7
+      ],
+      "reason": null,
+      "notes": "Deterministic: the same inputs give the same state. The exit code is the same as the first time, so 0 after complete and 7 after partial or failed."
+    },
+    {
+      "id": "T17",
+      "event": "report",
+      "command": "report",
+      "effects": [
+        {
+          "entity": "run",
+          "before": [
+            "converged"
+          ],
+          "after": "unchanged"
+        }
+      ],
+      "guard": null,
+      "exit_codes": [
+        0,
+        7,
+        8
+      ],
+      "reason": null,
+      "notes": "Exit code by the precedence rule. A limit-caused partial run gives 7."
+    }
+  ]
+}

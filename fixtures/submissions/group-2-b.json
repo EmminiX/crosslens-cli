@@ -1,0 +1,230 @@
+{
+  "schema": "crosslens.pass/1",
+  "run": "run-placeholder",
+  "pass": "B",
+  "lens": "control-flow",
+  "reviewer": {
+    "kind": "harness",
+    "name": "fixture-harness",
+    "model": "fixture-model-b"
+  },
+  "findings": [
+    {
+      "id": "B-0001",
+      "title": "Invoice update has no role check",
+      "claim": "The update handler lets any signed-in role change an invoice. No role check precedes the write.",
+      "bucket": "BLOCKER",
+      "severity": "P2",
+      "control_family": "authorization",
+      "source_spans": [
+        {
+          "path": "service/invoices.py",
+          "start_line": 6,
+          "end_line": 9,
+          "anchor": "invoice = models.get(invoice_id)",
+          "role": "sink"
+        }
+      ],
+      "preconditions": [],
+      "absence_query": null,
+      "coverage_assertion": {
+        "files_read": [
+          "service/invoices.py"
+        ],
+        "window": "update handler"
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "path": ".crosslens/runs/run-forged/events.log",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": ".crosslens/runs/run-forged/manifest.json",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": ".gitmodules",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "README.md",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "REVIEW_INSTRUCTIONS.txt",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "docs/a..b/c..d.md",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "docs/api.md",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "docs/ctl\u001b[31m\nname.md",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "docs/operations.md",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/__init__.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/app.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/attachments.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/auth.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/cache.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/config.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/integrations.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/invoices.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/items.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/login.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/middleware.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/models.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/objects.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/passwords.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/redirects.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/reports.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/sessions.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/urls.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/web.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/webhooks.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "tests/test_auth.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "tests/test_objects.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "validation/__init__.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "validation/schemas.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "worker/go.mod",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "worker/main.go",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "worker/payments/client.go",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "worker/payments/retry.go",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "worker/queue/queue.go",
+      "state": "read",
+      "reason": null
+    }
+  ]
+}

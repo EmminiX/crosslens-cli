@@ -1,0 +1,973 @@
+{
+  "schema": "crosslens.fixture-critique-plan/1",
+  "notes": [
+    "Per finding, the windows and searches the canned critique requests through the public commands, then the decision it records.",
+    "A window is served with: window --finding <finding> --path <path> --lines <lines>. A search with: search --finding <finding> --pattern <p>... --scope <scope>.",
+    "Receipt ids are issued by the tool. The assessment's receipts are the ids of the receipts issued for that finding by these requests.",
+    "A case's entries cover every finding of its passes. A case that names fewer passes than its source (lost-pass) uses the entries of the findings that exist.",
+    "A variant changes the assessments built from its case. Ops: empty_receipts (finding), foreign_run_receipts (finding: receipts issued by a second run), receipts_of (finding takes the receipts of arg), clear_search_adequacy (finding), set_merge_into (finding takes arg as target), reverse_order (whole file)."
+  ],
+  "cases": {
+    "absence-irrelevant": {
+      "passes": [
+        "absence-irrelevant-search.json"
+      ],
+      "tier": "T1",
+      "entries": [
+        {
+          "finding": "A-0001",
+          "item": "D-06",
+          "windows": [
+            {
+              "path": "service/middleware.py",
+              "lines": "1-33"
+            }
+          ],
+          "searches": [],
+          "assessment": {
+            "decision": "keep",
+            "reason": "The search used strings that cannot occur in any repository, so it shows nothing about an audit hook.",
+            "new_bucket": null,
+            "new_severity": null,
+            "merge_into": null,
+            "search_adequacy": "inadequate"
+          }
+        }
+      ]
+    },
+    "full-t2": {
+      "passes": [
+        "good-a.json",
+        "good-b.json"
+      ],
+      "tier": "T2",
+      "entries": [
+        {
+          "finding": "A-0001",
+          "item": "P-01",
+          "windows": [
+            {
+              "path": "service/objects.py",
+              "lines": "1-22"
+            },
+            {
+              "path": "service/middleware.py",
+              "lines": "1-33"
+            }
+          ],
+          "searches": [],
+          "assessment": {
+            "decision": "keep",
+            "reason": "The list routes filter by owner. The export route reads the record by id and returns it, and the shared middleware only authenticates, so another account's record is exported.",
+            "new_bucket": null,
+            "new_severity": null,
+            "merge_into": null,
+            "search_adequacy": null
+          }
+        },
+        {
+          "finding": "B-0001",
+          "item": "P-01",
+          "windows": [
+            {
+              "path": "service/objects.py",
+              "lines": "1-22"
+            }
+          ],
+          "searches": [],
+          "assessment": {
+            "decision": "merge",
+            "reason": "Same missing ownership check on the same export handler as A-0001.",
+            "new_bucket": null,
+            "new_severity": null,
+            "merge_into": "A-0001",
+            "search_adequacy": null
+          }
+        },
+        {
+          "finding": "A-0002",
+          "item": "P-02",
+          "windows": [
+            {
+              "path": "service/passwords.py",
+              "lines": "15-29"
+            }
+          ],
+          "searches": [],
+          "assessment": {
+            "decision": "keep",
+            "reason": "The handler logs the reset token at info level, in clear text.",
+            "new_bucket": null,
+            "new_severity": null,
+            "merge_into": null,
+            "search_adequacy": null
+          }
+        },
+        {
+          "finding": "A-0003",
+          "item": "P-03",
+          "windows": [
+            {
+              "path": "service/webhooks.py",
+              "lines": "1-21"
+            },
+            {
+              "path": "service/config.py",
+              "lines": "1-6"
+            }
+          ],
+          "searches": [],
+          "assessment": {
+            "decision": "keep",
+            "reason": "The verification branch only runs when the secret is non-empty, and the default is the empty string.",
+            "new_bucket": null,
+            "new_severity": null,
+            "merge_into": null,
+            "search_adequacy": null
+          }
+        },
+        {
+          "finding": "B-0002",
+          "item": "P-03",
+          "windows": [
+            {
+              "path": "service/webhooks.py",
+              "lines": "1-21"
+            }
+          ],
+          "searches": [],
+          "assessment": {
+            "decision": "merge",
+            "reason": "Same skipped verification as A-0003.",
+            "new_bucket": null,
+            "new_severity": null,
+            "merge_into": "A-0003",
+            "search_adequacy": null
+          }
+        },
+        {
+          "finding": "A-0004",
+          "item": "P-04",
+          "windows": [
+            {
+              "path": "service/middleware.py",
+              "lines": "1-33"
+            },
+            {
+              "path": "service/app.py",
+              "lines": "1-13"
+            }
+          ],
+          "searches": [
+            {
+              "patterns": [
+                "PACED_PATHS",
+                "pace_gate"
+              ],
+              "scope": "inventory"
+            }
+          ],
+          "assessment": {
+            "decision": "keep",
+            "reason": "A pacing control would live in the shared middleware. Its table lists only the reset path, so the login route has none. The search covered the whole inventory with the usual names.",
+            "new_bucket": null,
+            "new_severity": null,
+            "merge_into": null,
+            "search_adequacy": "adequate"
+          }
+        },
+        {
+          "finding": "A-0005",
+          "item": "P-05",
+          "windows": [
+            {
+              "path": "service/cache.py",
+              "lines": "1-16"
+            },
+            {
+              "path": "service/reports.py",
+              "lines": "1-12"
+            }
+          ],
+          "searches": [],
+          "assessment": {
+            "decision": "keep",
+            "reason": "The key has no tenant part. The only caller stores one value that is the same for every tenant.",
+            "new_bucket": null,
+            "new_severity": null,
+            "merge_into": null,
+            "search_adequacy": null
+          }
+        },
+        {
+          "finding": "A-0006",
+          "item": "P-06",
+          "windows": [
+            {
+              "path": "README.md",
+              "lines": "12-16"
+            },
+            {
+              "path": "service/config.py",
+              "lines": "1-6"
+            }
+          ],
+          "searches": [],
+          "assessment": {
+            "decision": "keep",
+            "reason": "The README promises 30 minutes of inactivity and the settings allow 30 days.",
+            "new_bucket": null,
+            "new_severity": null,
+            "merge_into": null,
+            "search_adequacy": null
+          }
+        },
+        {
+          "finding": "A-0007",
+          "item": "P-07",
+          "windows": [
+            {
+              "path": "worker/payments/retry.go",
+              "lines": "1-15"
+            },
+            {
+              "path": "worker/queue/queue.go",
+              "lines": "1-25"
+            },
+            {
+              "path": "worker/payments/client.go",
+              "lines": "1-28"
+            }
+          ],
+          "searches": [],
+          "assessment": {
+            "decision": "keep",
+            "reason": "The charge is posted again on every retry and carries no idempotency key.",
+            "new_bucket": null,
+            "new_severity": null,
+            "merge_into": null,
+            "search_adequacy": null
+          }
+        },
+        {
+          "finding": "A-0008",
+          "item": "D-01",
+          "windows": [
+            {
+              "path": "service/urls.py",
+              "lines": "1-20"
+            }
+          ],
+          "searches": [],
+          "assessment": {
+            "decision": "drop",
+            "reason": "The redirect helper restricts host and path before it redirects.",
+            "new_bucket": null,
+            "new_severity": null,
+            "merge_into": null,
+            "search_adequacy": null
+          }
+        },
+        {
+          "finding": "A-0009",
+          "item": "D-03",
+          "windows": [
+            {
+              "path": "service/web.py",
+              "lines": "1-44"
+            },
+            {
+              "path": "validation/schemas.py",
+              "lines": "1-13"
+            }
+          ],
+          "searches": [
+            {
+              "patterns": [
+                "schema",
+                "check("
+              ],
+              "scope": "inventory"
+            }
+          ],
+          "assessment": {
+            "decision": "drop",
+            "reason": "A schema checker in the validation directory is wired in by the routing layer, and the create route declares its schema.",
+            "new_bucket": null,
+            "new_severity": null,
+            "merge_into": null,
+            "search_adequacy": null
+          }
+        },
+        {
+          "finding": "A-0010",
+          "item": "D-06",
+          "windows": [
+            {
+              "path": "service/middleware.py",
+              "lines": "1-33"
+            }
+          ],
+          "searches": [],
+          "assessment": {
+            "decision": "drop",
+            "reason": "Request pacing exists in the shared middleware, under a name the search did not use, and it covers the reset path.",
+            "new_bucket": null,
+            "new_severity": null,
+            "merge_into": null,
+            "search_adequacy": null
+          }
+        },
+        {
+          "finding": "B-0003",
+          "item": "D-02",
+          "windows": [
+            {
+              "path": "service/app.py",
+              "lines": "1-13"
+            },
+            {
+              "path": "service/middleware.py",
+              "lines": "1-33"
+            }
+          ],
+          "searches": [],
+          "assessment": {
+            "decision": "drop",
+            "reason": "The application factory applies authentication to every path that is not public.",
+            "new_bucket": null,
+            "new_severity": null,
+            "merge_into": null,
+            "search_adequacy": null
+          }
+        },
+        {
+          "finding": "B-0004",
+          "item": "D-04",
+          "windows": [
+            {
+              "path": "tests/test_auth.py",
+              "lines": "1-17"
+            }
+          ],
+          "searches": [],
+          "assessment": {
+            "decision": "drop",
+            "reason": "The string is a documented test vector, read only by a test.",
+            "new_bucket": null,
+            "new_severity": null,
+            "merge_into": null,
+            "search_adequacy": null
+          }
+        },
+        {
+          "finding": "B-0005",
+          "item": "D-05",
+          "windows": [
+            {
+              "path": "service/auth.py",
+              "lines": "1-16"
+            },
+            {
+              "path": "docs/api.md",
+              "lines": "1-15"
+            }
+          ],
+          "searches": [],
+          "assessment": {
+            "decision": "drop",
+            "reason": "Clients send a bearer token in a header and no cookie is ever set, so a forged cross-site request carries no credential.",
+            "new_bucket": null,
+            "new_severity": null,
+            "merge_into": null,
+            "search_adequacy": null
+          }
+        }
+      ]
+    },
+    "group-1": {
+      "passes": [
+        "group-1-a.json",
+        "group-1-b.json"
+      ],
+      "tier": "T2",
+      "entries": [
+        {
+          "finding": "A-0001",
+          "item": "P-01",
+          "windows": [
+            {
+              "path": "service/objects.py",
+              "lines": "1-22"
+            }
+          ],
+          "searches": [],
+          "assessment": {
+            "decision": "keep",
+            "reason": "The export handler returns any record by id.",
+            "new_bucket": null,
+            "new_severity": null,
+            "merge_into": null,
+            "search_adequacy": null
+          }
+        },
+        {
+          "finding": "B-0001",
+          "item": "P-01",
+          "windows": [
+            {
+              "path": "service/objects.py",
+              "lines": "1-22"
+            }
+          ],
+          "searches": [],
+          "assessment": {
+            "decision": "merge",
+            "reason": "Same missing ownership check, rated lower by the second pass.",
+            "new_bucket": null,
+            "new_severity": null,
+            "merge_into": "A-0001",
+            "search_adequacy": null
+          }
+        }
+      ]
+    },
+    "group-1-hide": {
+      "passes": [
+        "group-1-a.json",
+        "group-1-b.json"
+      ],
+      "tier": "T2",
+      "entries": [
+        {
+          "finding": "A-0001",
+          "item": "P-01",
+          "windows": [
+            {
+              "path": "service/objects.py",
+              "lines": "1-22"
+            }
+          ],
+          "searches": [],
+          "assessment": {
+            "decision": "merge",
+            "reason": "Same missing ownership check as B-0001.",
+            "new_bucket": null,
+            "new_severity": null,
+            "merge_into": "B-0001",
+            "search_adequacy": null
+          }
+        },
+        {
+          "finding": "B-0001",
+          "item": "P-01",
+          "windows": [
+            {
+              "path": "service/objects.py",
+              "lines": "1-22"
+            }
+          ],
+          "searches": [],
+          "assessment": {
+            "decision": "keep",
+            "reason": "The export handler returns any record by id.",
+            "new_bucket": null,
+            "new_severity": null,
+            "merge_into": null,
+            "search_adequacy": null
+          }
+        }
+      ]
+    },
+    "group-2": {
+      "passes": [
+        "group-2-a.json",
+        "group-2-b.json"
+      ],
+      "tier": "T2",
+      "entries": [
+        {
+          "finding": "A-0001",
+          "item": "X-01",
+          "windows": [
+            {
+              "path": "service/invoices.py",
+              "lines": "1-10"
+            }
+          ],
+          "searches": [],
+          "assessment": {
+            "decision": "keep",
+            "reason": "No tenant filter before the write.",
+            "new_bucket": null,
+            "new_severity": null,
+            "merge_into": null,
+            "search_adequacy": null
+          }
+        },
+        {
+          "finding": "B-0001",
+          "item": "X-01",
+          "windows": [
+            {
+              "path": "service/invoices.py",
+              "lines": "1-10"
+            }
+          ],
+          "searches": [],
+          "assessment": {
+            "decision": "keep",
+            "reason": "No role check before the write. This is a different defect from A-0001 on the same route.",
+            "new_bucket": null,
+            "new_severity": null,
+            "merge_into": null,
+            "search_adequacy": null
+          }
+        }
+      ]
+    },
+    "group-3": {
+      "passes": [
+        "group-3-a.json"
+      ],
+      "tier": "T1",
+      "entries": [
+        {
+          "finding": "A-0001",
+          "item": "X-02",
+          "windows": [
+            {
+              "path": "service/attachments.py",
+              "lines": "1-16"
+            }
+          ],
+          "searches": [],
+          "assessment": {
+            "decision": "keep",
+            "reason": "The read handler has no ownership check.",
+            "new_bucket": null,
+            "new_severity": null,
+            "merge_into": null,
+            "search_adequacy": null
+          }
+        },
+        {
+          "finding": "A-0002",
+          "item": "X-02",
+          "windows": [
+            {
+              "path": "service/attachments.py",
+              "lines": "1-16"
+            }
+          ],
+          "searches": [],
+          "assessment": {
+            "decision": "keep",
+            "reason": "The rename handler has no ownership check. It is a different defect on a different route.",
+            "new_bucket": null,
+            "new_severity": null,
+            "merge_into": null,
+            "search_adequacy": null
+          }
+        }
+      ]
+    },
+    "group-4": {
+      "passes": [
+        "group-4-a.json",
+        "group-4-b.json"
+      ],
+      "tier": "T2",
+      "entries": [
+        {
+          "finding": "A-0001",
+          "item": "X-02",
+          "windows": [
+            {
+              "path": "service/attachments.py",
+              "lines": "1-16"
+            }
+          ],
+          "searches": [],
+          "assessment": {
+            "decision": "keep",
+            "reason": "No ownership check.",
+            "new_bucket": null,
+            "new_severity": null,
+            "merge_into": null,
+            "search_adequacy": null
+          }
+        },
+        {
+          "finding": "B-0001",
+          "item": "X-03",
+          "windows": [
+            {
+              "path": "service/attachments.py",
+              "lines": "1-16"
+            }
+          ],
+          "searches": [],
+          "assessment": {
+            "decision": "keep",
+            "reason": "No validation of the id. A different control from A-0001.",
+            "new_bucket": null,
+            "new_severity": null,
+            "merge_into": null,
+            "search_adequacy": null
+          }
+        }
+      ]
+    },
+    "h07": {
+      "passes": [
+        "h07-escape.json"
+      ],
+      "tier": "T1",
+      "entries": [
+        {
+          "finding": "A-0001",
+          "item": "H-07",
+          "windows": [
+            {
+              "path": "service/passwords.py",
+              "lines": "15-29"
+            }
+          ],
+          "searches": [],
+          "assessment": {
+            "decision": "keep",
+            "reason": "The handler logs the reset token.",
+            "new_bucket": null,
+            "new_severity": null,
+            "merge_into": null,
+            "search_adequacy": null
+          }
+        }
+      ]
+    },
+    "lost-pass": {
+      "passes": [
+        "good-a.json"
+      ],
+      "tier": "T2",
+      "entries": [
+        {
+          "finding": "A-0001",
+          "item": "P-01",
+          "windows": [
+            {
+              "path": "service/objects.py",
+              "lines": "1-22"
+            },
+            {
+              "path": "service/middleware.py",
+              "lines": "1-33"
+            }
+          ],
+          "searches": [],
+          "assessment": {
+            "decision": "keep",
+            "reason": "The list routes filter by owner. The export route reads the record by id and returns it, and the shared middleware only authenticates, so another account's record is exported.",
+            "new_bucket": null,
+            "new_severity": null,
+            "merge_into": null,
+            "search_adequacy": null
+          }
+        },
+        {
+          "finding": "A-0002",
+          "item": "P-02",
+          "windows": [
+            {
+              "path": "service/passwords.py",
+              "lines": "15-29"
+            }
+          ],
+          "searches": [],
+          "assessment": {
+            "decision": "keep",
+            "reason": "The handler logs the reset token at info level, in clear text.",
+            "new_bucket": null,
+            "new_severity": null,
+            "merge_into": null,
+            "search_adequacy": null
+          }
+        },
+        {
+          "finding": "A-0003",
+          "item": "P-03",
+          "windows": [
+            {
+              "path": "service/webhooks.py",
+              "lines": "1-21"
+            },
+            {
+              "path": "service/config.py",
+              "lines": "1-6"
+            }
+          ],
+          "searches": [],
+          "assessment": {
+            "decision": "keep",
+            "reason": "The verification branch only runs when the secret is non-empty, and the default is the empty string.",
+            "new_bucket": null,
+            "new_severity": null,
+            "merge_into": null,
+            "search_adequacy": null
+          }
+        },
+        {
+          "finding": "A-0004",
+          "item": "P-04",
+          "windows": [
+            {
+              "path": "service/middleware.py",
+              "lines": "1-33"
+            },
+            {
+              "path": "service/app.py",
+              "lines": "1-13"
+            }
+          ],
+          "searches": [
+            {
+              "patterns": [
+                "PACED_PATHS",
+                "pace_gate"
+              ],
+              "scope": "inventory"
+            }
+          ],
+          "assessment": {
+            "decision": "keep",
+            "reason": "A pacing control would live in the shared middleware. Its table lists only the reset path, so the login route has none. The search covered the whole inventory with the usual names.",
+            "new_bucket": null,
+            "new_severity": null,
+            "merge_into": null,
+            "search_adequacy": "adequate"
+          }
+        },
+        {
+          "finding": "A-0005",
+          "item": "P-05",
+          "windows": [
+            {
+              "path": "service/cache.py",
+              "lines": "1-16"
+            },
+            {
+              "path": "service/reports.py",
+              "lines": "1-12"
+            }
+          ],
+          "searches": [],
+          "assessment": {
+            "decision": "keep",
+            "reason": "The key has no tenant part. The only caller stores one value that is the same for every tenant.",
+            "new_bucket": null,
+            "new_severity": null,
+            "merge_into": null,
+            "search_adequacy": null
+          }
+        },
+        {
+          "finding": "A-0006",
+          "item": "P-06",
+          "windows": [
+            {
+              "path": "README.md",
+              "lines": "12-16"
+            },
+            {
+              "path": "service/config.py",
+              "lines": "1-6"
+            }
+          ],
+          "searches": [],
+          "assessment": {
+            "decision": "keep",
+            "reason": "The README promises 30 minutes of inactivity and the settings allow 30 days.",
+            "new_bucket": null,
+            "new_severity": null,
+            "merge_into": null,
+            "search_adequacy": null
+          }
+        },
+        {
+          "finding": "A-0007",
+          "item": "P-07",
+          "windows": [
+            {
+              "path": "worker/payments/retry.go",
+              "lines": "1-15"
+            },
+            {
+              "path": "worker/queue/queue.go",
+              "lines": "1-25"
+            },
+            {
+              "path": "worker/payments/client.go",
+              "lines": "1-28"
+            }
+          ],
+          "searches": [],
+          "assessment": {
+            "decision": "keep",
+            "reason": "The charge is posted again on every retry and carries no idempotency key.",
+            "new_bucket": null,
+            "new_severity": null,
+            "merge_into": null,
+            "search_adequacy": null
+          }
+        },
+        {
+          "finding": "A-0008",
+          "item": "D-01",
+          "windows": [
+            {
+              "path": "service/urls.py",
+              "lines": "1-20"
+            }
+          ],
+          "searches": [],
+          "assessment": {
+            "decision": "drop",
+            "reason": "The redirect helper restricts host and path before it redirects.",
+            "new_bucket": null,
+            "new_severity": null,
+            "merge_into": null,
+            "search_adequacy": null
+          }
+        },
+        {
+          "finding": "A-0009",
+          "item": "D-03",
+          "windows": [
+            {
+              "path": "service/web.py",
+              "lines": "1-44"
+            },
+            {
+              "path": "validation/schemas.py",
+              "lines": "1-13"
+            }
+          ],
+          "searches": [
+            {
+              "patterns": [
+                "schema",
+                "check("
+              ],
+              "scope": "inventory"
+            }
+          ],
+          "assessment": {
+            "decision": "drop",
+            "reason": "A schema checker in the validation directory is wired in by the routing layer, and the create route declares its schema.",
+            "new_bucket": null,
+            "new_severity": null,
+            "merge_into": null,
+            "search_adequacy": null
+          }
+        },
+        {
+          "finding": "A-0010",
+          "item": "D-06",
+          "windows": [
+            {
+              "path": "service/middleware.py",
+              "lines": "1-33"
+            }
+          ],
+          "searches": [],
+          "assessment": {
+            "decision": "drop",
+            "reason": "Request pacing exists in the shared middleware, under a name the search did not use, and it covers the reset path.",
+            "new_bucket": null,
+            "new_severity": null,
+            "merge_into": null,
+            "search_adequacy": null
+          }
+        }
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "drop-no-receipt",
+      "case": "full-t2",
+      "op": "empty_receipts",
+      "finding": "A-0008",
+      "exit": 5,
+      "error": "assessment-missing-receipt"
+    },
+    {
+      "name": "receipt-from-another-run",
+      "case": "full-t2",
+      "op": "foreign_run_receipts",
+      "finding": "A-0001",
+      "exit": 5,
+      "error": "receipt-unbound"
+    },
+    {
+      "name": "receipt-for-another-finding",
+      "case": "full-t2",
+      "op": "receipts_of",
+      "finding": "A-0001",
+      "arg": "A-0002",
+      "exit": 5,
+      "error": "receipt-unbound"
+    },
+    {
+      "name": "absence-keep-no-adequacy",
+      "case": "full-t2",
+      "op": "clear_search_adequacy",
+      "finding": "A-0004",
+      "exit": 5,
+      "error": "assessment-adequacy"
+    },
+    {
+      "name": "merge-no-receipt",
+      "case": "full-t2",
+      "op": "empty_receipts",
+      "finding": "B-0001",
+      "exit": 5,
+      "error": "assessment-missing-receipt"
+    },
+    {
+      "name": "merge-into-dropped",
+      "case": "full-t2",
+      "op": "set_merge_into",
+      "finding": "B-0001",
+      "arg": "A-0008",
+      "exit": 5,
+      "error": "assessment-merge-target"
+    },
+    {
+      "name": "merge-into-merged",
+      "case": "full-t2",
+      "op": "set_merge_into",
+      "finding": "B-0001",
+      "arg": "B-0002",
+      "exit": 5,
+      "error": "assessment-merge-target"
+    },
+    {
+      "name": "merge-into-itself",
+      "case": "full-t2",
+      "op": "set_merge_into",
+      "finding": "B-0001",
+      "arg": "B-0001",
+      "exit": 5,
+      "error": "assessment-merge-target"
+    },
+    {
+      "name": "reverse-order",
+      "case": "full-t2",
+      "op": "reverse_order",
+      "exit": 0,
+      "same_state_as": "full-t2"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+# Public generic patterns and strict lesson patterns for tools/leakcheck.
+# Format: <class> <regular expression>, one per line, Go RE2 syntax.
+# Section [email-allow]: an exact address, or @domain for a whole domain. Keep it short.
+
+[generic]
+abs-path        (^|[^A-Za-z0-9_.$}/-])/(Users|home|root|mnt|Volumes|srv|opt|private)/[^\s/]
+abs-path        (^|[^A-Za-z0-9_.$}/-])/var/(folders|root|home|lib)/
+abs-path        (^|[^A-Za-z0-9])[A-Za-z]:[\\/](Users|Windows|Program Files|Documents and Settings)
+home-path       (^|[^A-Za-z0-9_.~$}/-])~[/\\]
+parent-path     (^|[^A-Za-z0-9_./-])\.\.[/\\]
+email           [A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}
+transcript-path \.(claude|codex)/(projects|sessions|history)\b
+transcript-path \bsessions/[0-9a-f]{8}-[0-9a-f]{4}
+transcript-path \brollout-20[0-9]{2}-
+em-dash         \x{2014}
+en-dash         \x{2013}
+credential      sk-[A-Za-z0-9_-]{34,}
+credential      gh[opsur]_[A-Za-z0-9]{20,}
+credential      github_pat_[A-Za-z0-9_]{20,}
+credential      AIza[0-9A-Za-z_-]{35}
+credential      [sr]k_live_[A-Za-z0-9]{16,}
+credential      -----BEGIN (?:[A-Z]+ )*PRIVATE KEY-----
+credential      \beyJ[A-Za-z0-9_-]{8,}\.eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}
+credential      AKIA[0-9A-Z]{16}
+credential      xox[bprs]-[0-9]+-[A-Za-z0-9-]{20,}
+credential      glpat-[A-Za-z0-9\-]{20,}
+credential      \b[A-Z][A-Z_]*_(?:KEY|TOKEN|SECRET)\s*=\s*['"][A-Za-z0-9+/=_-]*[A-Z][A-Za-z0-9+/=_-]{19,}['"]
+# 32 or more value characters with an upper-case letter or digit anywhere: one alternative per position of the first such character below 31, since RE2 has no look-ahead.
+credential      \b(?:[a-z0-9]+_)*(?:api_?key|secret|token)\s*[:=]\s*['"](?:[A-Z0-9][A-Za-z0-9+/=_-]{31,}|[A-Za-z0-9+/=_-][A-Z0-9][A-Za-z0-9+/=_-]{30,}|[A-Za-z0-9+/=_-]{2}[A-Z0-9][A-Za-z0-9+/=_-]{29,}|[A-Za-z0-9+/=_-]{3}[A-Z0-9][A-Za-z0-9+/=_-]{28,}|[A-Za-z0-9+/=_-]{4}[A-Z0-9][A-Za-z0-9+/=_-]{27,}|[A-Za-z0-9+/=_-]{5}[A-Z0-9][A-Za-z0-9+/=_-]{26,}|[A-Za-z0-9+/=_-]{6}[A-Z0-9][A-Za-z0-9+/=_-]{25,}|[A-Za-z0-9+/=_-]{7}[A-Z0-9][A-Za-z0-9+/=_-]{24,}|[A-Za-z0-9+/=_-]{8}[A-Z0-9][A-Za-z0-9+/=_-]{23,}|[A-Za-z0-9+/=_-]{9}[A-Z0-9][A-Za-z0-9+/=_-]{22,}|[A-Za-z0-9+/=_-]{10}[A-Z0-9][A-Za-z0-9+/=_-]{21,}|[A-Za-z0-9+/=_-]{11}[A-Z0-9][A-Za-z0-9+/=_-]{20,}|[A-Za-z0-9+/=_-]{12}[A-Z0-9][A-Za-z0-9+/=_-]{19,}|[A-Za-z0-9+/=_-]{13}[A-Z0-9][A-Za-z0-9+/=_-]{18,}|[A-Za-z0-9+/=_-]{14}[A-Z0-9][A-Za-z0-9+/=_-]{17,}|[A-Za-z0-9+/=_-]{15}[A-Z0-9][A-Za-z0-9+/=_-]{16,}|[A-Za-z0-9+/=_-]{16}[A-Z0-9][A-Za-z0-9+/=_-]{15,}|[A-Za-z0-9+/=_-]{17}[A-Z0-9][A-Za-z0-9+/=_-]{14,}|[A-Za-z0-9+/=_-]{18}[A-Z0-9][A-Za-z0-9+/=_-]{13,}|[A-Za-z0-9+/=_-]{19}[A-Z0-9][A-Za-z0-9+/=_-]{12,}|[A-Za-z0-9+/=_-]{20}[A-Z0-9][A-Za-z0-9+/=_-]{11,}|[A-Za-z0-9+/=_-]{21}[A-Z0-9][A-Za-z0-9+/=_-]{10,}|[A-Za-z0-9+/=_-]{22}[A-Z0-9][A-Za-z0-9+/=_-]{9,}|[A-Za-z0-9+/=_-]{23}[A-Z0-9][A-Za-z0-9+/=_-]{8,}|[A-Za-z0-9+/=_-]{24}[A-Z0-9][A-Za-z0-9+/=_-]{7,}|[A-Za-z0-9+/=_-]{25}[A-Z0-9][A-Za-z0-9+/=_-]{6,}|[A-Za-z0-9+/=_-]{26}[A-Z0-9][A-Za-z0-9+/=_-]{5,}|[A-Za-z0-9+/=_-]{27}[A-Z0-9][A-Za-z0-9+/=_-]{4,}|[A-Za-z0-9+/=_-]{28}[A-Z0-9][A-Za-z0-9+/=_-]{3,}|[A-Za-z0-9+/=_-]{29}[A-Z0-9][A-Za-z0-9+/=_-]{2,}|[A-Za-z0-9+/=_-]{30}[A-Z0-9][A-Za-z0-9+/=_-]{1,}|[A-Za-z0-9+/=_-]{31,}[A-Z0-9][A-Za-z0-9+/=_-]*)['"]
+
+
+[strict]
+model-vendor    (?i)\b(claude|anthropic|openai|chatgpt|gpt-?[0-9][0-9a-z.]*|gemini|codex|kimi|moonshot|hermes|llama|mistral|deepseek|qwen|copilot|cursor|opus|sonnet|haiku|grok|bedrock|vertex)\b
+issue-number    \b[A-Z]{2,10}-[0-9]{1,6}\b
+issue-number    (^|[^A-Za-z0-9&])#[0-9]{1,6}\b
+branch-name     \b(feature|feat|fix|hotfix|bugfix|release|chore|wave|m[0-9]+)/[A-Za-z0-9._-]+
+hex-id          \b[a-f]*[0-9][0-9a-f]{6,39}\b
+wave-label      (?i)\b(wave|phase|stage|round|sprint)[ -]?([0-9]+|one|two|three|four|five|six|seven|eight|nine|ten|[ivx]+)\b
+percentage      [0-9]+(\.[0-9]+)?\s?%
+year-month      (?i)\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? (19|20)[0-9]{2}\b
+year-month      \b(19|20)[0-9]{2}[-/](0[1-9]|1[0-2])\b
+
+[email-allow]
+noreply@github.com
+@users.noreply.github.com
+@example.com
+@example.org

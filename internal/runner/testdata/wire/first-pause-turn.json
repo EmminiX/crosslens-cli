@@ -1,0 +1,1 @@
+{"id":"msg_x6","type":"message","role":"assistant","model":"model-a-1","content":[{"type":"text","text":"working"}],"stop_reason":"pause_turn","usage":{"input_tokens":200,"output_tokens":5}}

@@ -1,0 +1,1630 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/EmminiX/crosslens-cli/schemas/finding.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[AB]-[0-9]{4}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "claim": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "bucket": {
+      "enum": [
+        "BLOCKER",
+        "CONFIG_HAZARD",
+        "HARDENING",
+        "FUTURE_FOOTGUN",
+        "DOC_DRIFT"
+      ]
+    },
+    "severity": {
+      "enum": [
+        "P0",
+        "P1",
+        "P2",
+        "P3"
+      ]
+    },
+    "control_family": {
+      "enum": [
+        "authentication",
+        "authorization",
+        "session-management",
+        "input-validation",
+        "output-encoding",
+        "injection",
+        "secrets-handling",
+        "cryptography",
+        "data-exposure",
+        "logging",
+        "configuration",
+        "rate-limiting",
+        "error-handling",
+        "concurrency",
+        "resource-management",
+        "integrity",
+        "dependency",
+        "documentation",
+        "other"
+      ]
+    },
+    "source_spans": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "pattern": "^[^/]",
+            "not": {
+              "pattern": "(^|/)\\.\\.(/|$)"
+            }
+          },
+          "start_line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "end_line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "anchor": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 200
+          },
+          "role": {
+            "enum": [
+              "sink",
+              "source",
+              "guard",
+              "entry_point",
+              "config",
+              "doc"
+            ]
+          }
+        },
+        "required": [
+          "path",
+          "start_line",
+          "end_line",
+          "anchor",
+          "role"
+        ]
+      }
+    },
+    "preconditions": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      }
+    },
+    "absence_query": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "patterns": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 8,
+              "items": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 200
+              }
+            },
+            "scope": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024
+            },
+            "scope_reason": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                }
+              ]
+            }
+          },
+          "required": [
+            "patterns",
+            "scope",
+            "scope_reason"
+          ],
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "scope": {
+                    "const": "inventory"
+                  }
+                },
+                "required": [
+                  "scope"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "scope_reason": {
+                    "type": "null"
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "scope_reason": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "coverage_assertion": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "files_read": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "pattern": "^[^/]",
+            "not": {
+              "pattern": "(^|/)\\.\\.(/|$)"
+            }
+          }
+        },
+        "window": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "files_read",
+        "window"
+      ]
+    },
+    "standard": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "security_evidence": {
+      "$ref": "#/$defs/security_evidence"
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "claim",
+    "bucket",
+    "control_family",
+    "source_spans",
+    "preconditions",
+    "absence_query",
+    "coverage_assertion"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "bucket": {
+            "enum": [
+              "HARDENING",
+              "FUTURE_FOOTGUN"
+            ]
+          }
+        },
+        "required": [
+          "bucket"
+        ]
+      },
+      "then": {
+        "properties": {
+          "severity": {
+            "enum": [
+              "P2",
+              "P3"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "security_evidence"
+        ]
+      },
+      "then": {
+        "not": {
+          "required": [
+            "severity"
+          ]
+        }
+      },
+      "else": {
+        "required": [
+          "severity"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "security_evidence"
+        ],
+        "properties": {
+          "bucket": {
+            "enum": [
+              "HARDENING",
+              "FUTURE_FOOTGUN"
+            ]
+          },
+          "security_evidence": {
+            "properties": {
+              "verdict": {
+                "const": "confirmed"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "security_evidence": {
+            "properties": {
+              "severity": {
+                "enum": [
+                  "medium",
+                  "low",
+                  "informational"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "title": "crosslens finding as submitted",
+  "$defs": {
+    "finding_a": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^A-[0-9]{4}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "claim": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "bucket": {
+          "enum": [
+            "BLOCKER",
+            "CONFIG_HAZARD",
+            "HARDENING",
+            "FUTURE_FOOTGUN",
+            "DOC_DRIFT"
+          ]
+        },
+        "severity": {
+          "enum": [
+            "P0",
+            "P1",
+            "P2",
+            "P3"
+          ]
+        },
+        "control_family": {
+          "enum": [
+            "authentication",
+            "authorization",
+            "session-management",
+            "input-validation",
+            "output-encoding",
+            "injection",
+            "secrets-handling",
+            "cryptography",
+            "data-exposure",
+            "logging",
+            "configuration",
+            "rate-limiting",
+            "error-handling",
+            "concurrency",
+            "resource-management",
+            "integrity",
+            "dependency",
+            "documentation",
+            "other"
+          ]
+        },
+        "source_spans": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1024,
+                "pattern": "^[^/]",
+                "not": {
+                  "pattern": "(^|/)\\.\\.(/|$)"
+                }
+              },
+              "start_line": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "end_line": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "anchor": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 200
+              },
+              "role": {
+                "enum": [
+                  "sink",
+                  "source",
+                  "guard",
+                  "entry_point",
+                  "config",
+                  "doc"
+                ]
+              }
+            },
+            "required": [
+              "path",
+              "start_line",
+              "end_line",
+              "anchor",
+              "role"
+            ]
+          }
+        },
+        "preconditions": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "absence_query": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "patterns": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 8,
+                  "items": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 200
+                  }
+                },
+                "scope": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "scope_reason": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "patterns",
+                "scope",
+                "scope_reason"
+              ],
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "scope": {
+                        "const": "inventory"
+                      }
+                    },
+                    "required": [
+                      "scope"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "scope_reason": {
+                        "type": "null"
+                      }
+                    }
+                  },
+                  "else": {
+                    "properties": {
+                      "scope_reason": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "coverage_assertion": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "files_read": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1024,
+                "pattern": "^[^/]",
+                "not": {
+                  "pattern": "(^|/)\\.\\.(/|$)"
+                }
+              }
+            },
+            "window": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          "required": [
+            "files_read",
+            "window"
+          ]
+        },
+        "standard": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "security_evidence": {
+          "$ref": "#/$defs/security_evidence"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "claim",
+        "bucket",
+        "control_family",
+        "source_spans",
+        "preconditions",
+        "absence_query",
+        "coverage_assertion"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "bucket": {
+                "enum": [
+                  "HARDENING",
+                  "FUTURE_FOOTGUN"
+                ]
+              }
+            },
+            "required": [
+              "bucket"
+            ]
+          },
+          "then": {
+            "properties": {
+              "severity": {
+                "enum": [
+                  "P2",
+                  "P3"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "security_evidence"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "severity"
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "severity"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "security_evidence"
+            ],
+            "properties": {
+              "bucket": {
+                "enum": [
+                  "HARDENING",
+                  "FUTURE_FOOTGUN"
+                ]
+              },
+              "security_evidence": {
+                "properties": {
+                  "verdict": {
+                    "const": "confirmed"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "security_evidence": {
+                "properties": {
+                  "severity": {
+                    "enum": [
+                      "medium",
+                      "low",
+                      "informational"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": "finding in pass A"
+    },
+    "finding_b": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^B-[0-9]{4}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "claim": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "bucket": {
+          "enum": [
+            "BLOCKER",
+            "CONFIG_HAZARD",
+            "HARDENING",
+            "FUTURE_FOOTGUN",
+            "DOC_DRIFT"
+          ]
+        },
+        "severity": {
+          "enum": [
+            "P0",
+            "P1",
+            "P2",
+            "P3"
+          ]
+        },
+        "control_family": {
+          "enum": [
+            "authentication",
+            "authorization",
+            "session-management",
+            "input-validation",
+            "output-encoding",
+            "injection",
+            "secrets-handling",
+            "cryptography",
+            "data-exposure",
+            "logging",
+            "configuration",
+            "rate-limiting",
+            "error-handling",
+            "concurrency",
+            "resource-management",
+            "integrity",
+            "dependency",
+            "documentation",
+            "other"
+          ]
+        },
+        "source_spans": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1024,
+                "pattern": "^[^/]",
+                "not": {
+                  "pattern": "(^|/)\\.\\.(/|$)"
+                }
+              },
+              "start_line": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "end_line": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "anchor": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 200
+              },
+              "role": {
+                "enum": [
+                  "sink",
+                  "source",
+                  "guard",
+                  "entry_point",
+                  "config",
+                  "doc"
+                ]
+              }
+            },
+            "required": [
+              "path",
+              "start_line",
+              "end_line",
+              "anchor",
+              "role"
+            ]
+          }
+        },
+        "preconditions": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "absence_query": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "patterns": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 8,
+                  "items": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 200
+                  }
+                },
+                "scope": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "scope_reason": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "patterns",
+                "scope",
+                "scope_reason"
+              ],
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "scope": {
+                        "const": "inventory"
+                      }
+                    },
+                    "required": [
+                      "scope"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "scope_reason": {
+                        "type": "null"
+                      }
+                    }
+                  },
+                  "else": {
+                    "properties": {
+                      "scope_reason": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "coverage_assertion": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "files_read": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1024,
+                "pattern": "^[^/]",
+                "not": {
+                  "pattern": "(^|/)\\.\\.(/|$)"
+                }
+              }
+            },
+            "window": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          "required": [
+            "files_read",
+            "window"
+          ]
+        },
+        "standard": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "security_evidence": {
+          "$ref": "#/$defs/security_evidence"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "claim",
+        "bucket",
+        "control_family",
+        "source_spans",
+        "preconditions",
+        "absence_query",
+        "coverage_assertion"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "bucket": {
+                "enum": [
+                  "HARDENING",
+                  "FUTURE_FOOTGUN"
+                ]
+              }
+            },
+            "required": [
+              "bucket"
+            ]
+          },
+          "then": {
+            "properties": {
+              "severity": {
+                "enum": [
+                  "P2",
+                  "P3"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "security_evidence"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "severity"
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "severity"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "security_evidence"
+            ],
+            "properties": {
+              "bucket": {
+                "enum": [
+                  "HARDENING",
+                  "FUTURE_FOOTGUN"
+                ]
+              },
+              "security_evidence": {
+                "properties": {
+                  "verdict": {
+                    "const": "confirmed"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "security_evidence": {
+                "properties": {
+                  "severity": {
+                    "enum": [
+                      "medium",
+                      "low",
+                      "informational"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": "finding in pass B"
+    },
+    "stored_finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[AB]-[0-9]{4}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "claim": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "bucket": {
+          "enum": [
+            "BLOCKER",
+            "CONFIG_HAZARD",
+            "HARDENING",
+            "FUTURE_FOOTGUN",
+            "DOC_DRIFT"
+          ]
+        },
+        "severity": {
+          "enum": [
+            "P0",
+            "P1",
+            "P2",
+            "P3"
+          ]
+        },
+        "control_family": {
+          "enum": [
+            "authentication",
+            "authorization",
+            "session-management",
+            "input-validation",
+            "output-encoding",
+            "injection",
+            "secrets-handling",
+            "cryptography",
+            "data-exposure",
+            "logging",
+            "configuration",
+            "rate-limiting",
+            "error-handling",
+            "concurrency",
+            "resource-management",
+            "integrity",
+            "dependency",
+            "documentation",
+            "other"
+          ]
+        },
+        "source_spans": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1024,
+                "pattern": "^[^/]",
+                "not": {
+                  "pattern": "(^|/)\\.\\.(/|$)"
+                }
+              },
+              "start_line": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "end_line": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "anchor": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 200
+              },
+              "role": {
+                "enum": [
+                  "sink",
+                  "source",
+                  "guard",
+                  "entry_point",
+                  "config",
+                  "doc"
+                ]
+              }
+            },
+            "required": [
+              "path",
+              "start_line",
+              "end_line",
+              "anchor",
+              "role"
+            ]
+          }
+        },
+        "preconditions": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "absence_query": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "patterns": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 8,
+                  "items": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 200
+                  }
+                },
+                "scope": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "scope_reason": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "patterns",
+                "scope",
+                "scope_reason"
+              ],
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "scope": {
+                        "const": "inventory"
+                      }
+                    },
+                    "required": [
+                      "scope"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "scope_reason": {
+                        "type": "null"
+                      }
+                    }
+                  },
+                  "else": {
+                    "properties": {
+                      "scope_reason": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "coverage_assertion": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "files_read": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1024,
+                "pattern": "^[^/]",
+                "not": {
+                  "pattern": "(^|/)\\.\\.(/|$)"
+                }
+              }
+            },
+            "window": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          "required": [
+            "files_read",
+            "window"
+          ]
+        },
+        "standard": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "evidence_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "fingerprint": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "group": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^[AB]-[0-9]{4}$"
+            }
+          ]
+        },
+        "policy_severity": {
+          "enum": [
+            "P0",
+            "P1",
+            "P2",
+            "P3"
+          ]
+        },
+        "proof_receipts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^R-[0-9]{4,}$"
+          }
+        },
+        "status": {
+          "enum": [
+            "candidate",
+            "unadjudicated",
+            "confirmed",
+            "merged",
+            "dropped",
+            "unresolved"
+          ]
+        },
+        "adjustments": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "original_bucket": {
+                  "enum": [
+                    "BLOCKER",
+                    "CONFIG_HAZARD",
+                    "HARDENING",
+                    "FUTURE_FOOTGUN",
+                    "DOC_DRIFT"
+                  ]
+                },
+                "original_severity": {
+                  "enum": [
+                    "P0",
+                    "P1",
+                    "P2",
+                    "P3"
+                  ]
+                },
+                "assessment": {
+                  "type": "string",
+                  "pattern": "^[AB]-[0-9]{4}$"
+                }
+              },
+              "required": [
+                "original_bucket",
+                "original_severity",
+                "assessment"
+              ]
+            }
+          ]
+        },
+        "security_evidence": {
+          "$ref": "#/$defs/security_evidence"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "claim",
+        "bucket",
+        "control_family",
+        "source_spans",
+        "preconditions",
+        "absence_query",
+        "coverage_assertion",
+        "evidence_digest",
+        "fingerprint",
+        "group",
+        "proof_receipts",
+        "status",
+        "adjustments"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "bucket": {
+                "enum": [
+                  "HARDENING",
+                  "FUTURE_FOOTGUN"
+                ]
+              }
+            },
+            "required": [
+              "bucket"
+            ]
+          },
+          "then": {
+            "properties": {
+              "severity": {
+                "enum": [
+                  "P2",
+                  "P3"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "security_evidence"
+            ]
+          },
+          "then": {
+            "if": {
+              "properties": {
+                "security_evidence": {
+                  "properties": {
+                    "verdict": {
+                      "const": "confirmed"
+                    }
+                  }
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "severity",
+                "policy_severity"
+              ]
+            },
+            "else": {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "severity"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "policy_severity"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "else": {
+            "required": [
+              "severity",
+              "policy_severity"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "security_evidence"
+            ],
+            "properties": {
+              "bucket": {
+                "enum": [
+                  "HARDENING",
+                  "FUTURE_FOOTGUN"
+                ]
+              },
+              "security_evidence": {
+                "properties": {
+                  "verdict": {
+                    "const": "confirmed"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "security_evidence": {
+                "properties": {
+                  "severity": {
+                    "enum": [
+                      "medium",
+                      "low",
+                      "informational"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": "finding as stored by the tool"
+    },
+    "security_evidence": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "verdict": {
+              "const": "confirmed"
+            },
+            "likelihood": {
+              "enum": [
+                "high",
+                "medium",
+                "low"
+              ]
+            },
+            "impact": {
+              "enum": [
+                "critical",
+                "high",
+                "medium",
+                "low",
+                "informational"
+              ]
+            },
+            "severity": {
+              "enum": [
+                "critical",
+                "high",
+                "medium",
+                "low",
+                "informational"
+              ]
+            },
+            "boundary": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "actor": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1000,
+                  "pattern": "\\S"
+                },
+                "input": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1000,
+                  "pattern": "\\S"
+                },
+                "control": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1000,
+                  "pattern": "\\S"
+                },
+                "boundary_crossed": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1000,
+                  "pattern": "\\S"
+                },
+                "affected_resource": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1000,
+                  "pattern": "\\S"
+                },
+                "result": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1000,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "actor",
+                "input",
+                "control",
+                "boundary_crossed",
+                "affected_resource",
+                "result"
+              ]
+            }
+          },
+          "required": [
+            "verdict",
+            "likelihood",
+            "impact",
+            "severity",
+            "boundary"
+          ],
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "impact": {
+                    "const": "high"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "severity": {
+                    "enum": [
+                      "high",
+                      "medium",
+                      "low",
+                      "informational"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "impact": {
+                    "const": "medium"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "severity": {
+                    "enum": [
+                      "medium",
+                      "low",
+                      "informational"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "impact": {
+                    "const": "low"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "severity": {
+                    "enum": [
+                      "low",
+                      "informational"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "impact": {
+                    "const": "informational"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "severity": {
+                    "enum": [
+                      "informational"
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "verdict": {
+              "const": "needs_validation"
+            },
+            "unseen_fact": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000,
+              "pattern": "\\S"
+            },
+            "owner_check": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "verdict",
+            "unseen_fact",
+            "owner_check"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "verdict": {
+              "const": "rejected"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "verdict",
+            "reason"
+          ]
+        }
+      ]
+    }
+  }
+}

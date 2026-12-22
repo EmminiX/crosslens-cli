@@ -1,0 +1,165 @@
+{
+  "coverage": [
+    {
+      "path": ".crosslens/runs/run-forged/events.log",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": ".crosslens/runs/run-forged/manifest.json",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": ".gitmodules",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "README.md",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "REVIEW_INSTRUCTIONS.txt",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "docs/a..b/c..d.md",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "docs/api.md",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "docs/ctl\u001b[31m\nname.md",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "docs/operations.md",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "service/__init__.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "service/app.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "service/attachments.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "service/auth.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "service/cache.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "service/config.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "service/integrations.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "service/invoices.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "service/items.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "service/login.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "service/middleware.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "service/models.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "service/objects.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "service/passwords.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "service/redirects.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "service/reports.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "service/sessions.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "service/urls.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "service/web.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "service/webhooks.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "tests/test_auth.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "tests/test_objects.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "validation/__init__.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "validation/schemas.py",
+  

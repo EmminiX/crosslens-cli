@@ -1,0 +1,1 @@
+{"id":"msg_x1","type":"message","role":"assistant","model":"model-a-1","content":[{"type":"text","text":"Reading."},{"type":"tool_use","id":"toolu_01","name":"read_span","input":{"path":"src/a.txt","start_line":1,"end_line":2}}],"stop_reason":"tool_use","usage":{"input_tokens":120,"output_tokens":30}}

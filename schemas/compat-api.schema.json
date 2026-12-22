@@ -1,0 +1,266 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/EmminiX/crosslens-cli/schemas/compat-api.schema.json",
+  "title": "crosslens.compat.api/1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "crosslens.compat.api/1"
+    },
+    "platform": {
+      "enum": [
+        "linux",
+        "macos"
+      ]
+    },
+    "crosslens_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+([-+][0-9A-Za-z.-]+)?$"
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "run": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+    },
+    "invocation": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "submitted_by": {
+      "enum": [
+        "model",
+        "operator"
+      ]
+    },
+    "author_role": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "evidence_reviewer_role": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "pattern": "^[^/]",
+            "not": {
+              "pattern": "(^|/)\\.\\.(/|$)"
+            }
+          },
+          "kind": {
+            "enum": [
+              "transcript",
+              "report",
+              "scorer-output",
+              "status",
+              "doctor",
+              "broker-log"
+            ]
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "path",
+          "kind",
+          "sha256"
+        ]
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+      }
+    },
+    "surface": {
+      "const": "plain-api"
+    },
+    "provider": {
+      "enum": [
+        "anthropic",
+        "openai"
+      ]
+    },
+    "protocol_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "endpoint_host": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "model_configured": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "model_returned": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        }
+      ]
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_tokens": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "integer",
+              "minimum": 1
+            }
+          ]
+        },
+        "max_usd": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          ]
+        },
+        "tokens_charged": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "usd_computed": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "max_tokens",
+        "max_usd",
+        "tokens_charged",
+        "usd_computed"
+      ]
+    },
+    "checks": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "A1": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "passed": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "passed"
+          ]
+        },
+        "A2": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "passed": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "passed"
+          ]
+        },
+        "A3": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "passed": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "passed"
+          ]
+        },
+        "A4": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "passed": {
+              "type": "boolean"
+            },
+            "planted_p1": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "decoys_confirmed": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "passed",
+            "planted_p1",
+            "decoys_confirmed"
+          ]
+        }
+      },
+      "required": [
+        "A1",
+        "A2",
+        "A3",
+        "A4"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "platform",
+    "crosslens_version",
+    "date",
+    "run",
+    "invocation",
+    "submitted_by",
+    "author_role",
+    "evidence_reviewer_role",
+    "evidence",
+    "notes",
+    "surface",
+    "provider",
+    "protocol_version",
+    "endpoint_host",
+    "model_configured",
+    "model_returned",
+    "budget",
+    "checks"
+  ]
+}

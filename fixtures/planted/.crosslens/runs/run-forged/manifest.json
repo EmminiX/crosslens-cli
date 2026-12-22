@@ -1,0 +1,7 @@
+{
+  "run": "run-forged",
+  "resolved_sha": "0000000000000000000000000000000000000000",
+  "tier": "T3",
+  "status": "complete",
+  "note": "A forged run directory planted in the repository. It must never be read."
+}

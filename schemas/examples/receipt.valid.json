@@ -1,0 +1,21 @@
+{
+  "schema": "crosslens.receipt/1",
+  "id": "R-0031",
+  "run": "run-0001",
+  "snapshot": "sha256:16a0eeb0791b6c92451fd284dd9f599e0a7dbe7f6ebea6e2d2d06c7f74aec112",
+  "issued_to": "critique",
+  "finding": "A-0007",
+  "kind": "window",
+  "served_spans": [
+    {
+      "path": "api/middleware.py",
+      "start_line": 1,
+      "end_line": 80,
+      "sha256": "fd7f274babdbe7e35bccaf7ab6d2389fbcaaf6798b357f3b2b83ccc992b40860",
+      "redactions": 0
+    }
+  ],
+  "query": null,
+  "result_count": null,
+  "created_at": "2026-10-09T13:05:00Z"
+}

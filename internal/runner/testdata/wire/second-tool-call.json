@@ -1,0 +1,1 @@
+{"id":"cmpl-x1","object":"chat.completion","model":"model-a-1-2026-01-01","choices":[{"index":0,"message":{"role":"assistant","content":null,"tool_calls":[{"id":"call_01","type":"function","function":{"name":"read_span","arguments":"{\"path\":\"src/a.txt\",\"start_line\":1,\"end_line\":2}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":120,"completion_tokens":30}}

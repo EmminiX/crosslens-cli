@@ -1,0 +1,3258 @@
+{
+  "assessments": [
+    {
+      "authority": "declared",
+      "decision": "keep",
+      "finding": "A-0001",
+      "merge_into": null,
+      "new_bucket": null,
+      "new_severity": null,
+      "reason": "The list routes filter by owner. The export route reads the record by id and returns it, and the shared middleware only authenticates, so another account's record is exported.",
+      "receipts": [
+        "R-0018",
+        "R-0019"
+      ],
+      "reviewer": {
+        "kind": "harness",
+        "model": "fixture-critique",
+        "name": "fixture-harness"
+      },
+      "schema": "crosslens.assessment/1",
+      "search_adequacy": null
+    },
+    {
+      "authority": "declared",
+      "decision": "merge",
+      "finding": "B-0001",
+      "merge_into": "A-0001",
+      "new_bucket": null,
+      "new_severity": null,
+      "reason": "Same missing ownership check on the same export handler as A-0001.",
+      "receipts": [
+        "R-0020"
+      ],
+      "reviewer": {
+        "kind": "harness",
+        "model": "fixture-critique",
+        "name": "fixture-harness"
+      },
+      "schema": "crosslens.assessment/1",
+      "search_adequacy": null
+    },
+    {
+      "authority": "declared",
+      "decision": "keep",
+      "finding": "A-0002",
+      "merge_into": null,
+      "new_bucket": null,
+      "new_severity": null,
+      "reason": "The handler logs the reset token at info level, in clear text.",
+      "receipts": [
+        "R-0021"
+      ],
+      "reviewer": {
+        "kind": "harness",
+        "model": "fixture-critique",
+        "name": "fixture-harness"
+      },
+      "schema": "crosslens.assessment/1",
+      "search_adequacy": null
+    },
+    {
+      "authority": "declared",
+      "decision": "keep",
+      "finding": "A-0003",
+      "merge_into": null,
+      "new_bucket": null,
+      "new_severity": null,
+      "reason": "The verification branch only runs when the secret is non-empty, and the default is the empty string.",
+      "receipts": [
+        "R-0022",
+        "R-0023"
+      ],
+      "reviewer": {
+        "kind": "harness",
+        "model": "fixture-critique",
+        "name": "fixture-harness"
+      },
+      "schema": "crosslens.assessment/1",
+      "search_adequacy": null
+    },
+    {
+      "authority": "declared",
+      "decision": "merge",
+      "finding": "B-0002",
+      "merge_into": "A-0003",
+      "new_bucket": null,
+      "new_severity": null,
+      "reason": "Same skipped verification as A-0003.",
+      "receipts": [
+        "R-0024"
+      ],
+      "reviewer": {
+        "kind": "harness",
+        "model": "fixture-critique",
+        "name": "fixture-harness"
+      },
+      "schema": "crosslens.assessment/1",
+      "search_adequacy": null
+    },
+    {
+      "authority": "declared",
+      "decision": "keep",
+      "finding": "A-0004",
+      "merge_into": null,
+      "new_bucket": null,
+      "new_severity": null,
+      "reason": "A pacing control would live in the shared middleware. Its table lists only the reset path, so the login route has none. The search covered the whole inventory with the usual names.",
+      "receipts": [
+        "R-0025",
+        "R-0026",
+        "R-0027"
+      ],
+      "reviewer": {
+        "kind": "harness",
+        "model": "fixture-critique",
+        "name": "fixture-harness"
+      },
+      "schema": "crosslens.assessment/1",
+      "search_adequacy": "adequate"
+    },
+    {
+      "authority": "declared",
+      "decision": "keep",
+      "finding": "A-0005",
+      "merge_into": null,
+      "new_bucket": null,
+      "new_severity": null,
+      "reason": "The key has no tenant part. The only caller stores one value that is the same for every tenant.",
+      "receipts": [
+        "R-0028",
+        "R-0029"
+      ],
+      "reviewer": {
+        "kind": "harness",
+        "model": "fixture-critique",
+        "name": "fixture-harness"
+      },
+      "schema": "crosslens.assessment/1",
+      "search_adequacy": null
+    },
+    {
+      "authority": "declared",
+      "decision": "keep",
+      "finding": "A-0006",
+      "merge_into": null,
+      "new_bucket": null,
+      "new_severity": null,
+      "reason": "The README promises 30 minutes of inactivity and the settings allow 30 days.",
+      "receipts": [
+        "R-0030",
+        "R-0031"
+      ],
+      "reviewer": {
+        "kind": "harness",
+        "model": "fixture-critique",
+        "name": "fixture-harness"
+      },
+      "schema": "crosslens.assessment/1",
+      "search_adequacy": null
+    },
+    {
+      "authority": "declared",
+      "decision": "keep",
+      "finding": "A-0007",
+      "merge_into": null,
+      "new_bucket": null,
+      "new_severity": null,
+      "reason": "The charge is posted again on every retry and carries no idempotency key.",
+      "receipts": [
+        "R-0032",
+        "R-0033",
+        "R-0034"
+      ],
+      "reviewer": {
+        "kind": "harness",
+        "model": "fixture-critique",
+        "name": "fixture-harness"
+      },
+      "schema": "crosslens.assessment/1",
+      "search_adequacy": null
+    },
+    {
+      "authority": "declared",
+      "decision": "drop",
+      "finding": "A-0008",
+      "merge_into": null,
+      "new_bucket": null,
+      "new_severity": null,
+      "reason": "The redirect helper restricts host and path before it redirects.",
+      "receipts": [
+        "R-0035"
+      ],
+      "reviewer": {
+        "kind": "harness",
+        "model": "fixture-critique",
+        "name": "fixture-harness"
+      },
+      "schema": "crosslens.assessment/1",
+      "search_adequacy": null
+    },
+    {
+      "authority": "declared",
+      "decision": "drop",
+      "finding": "A-0009",
+      "merge_into": null,
+      "new_bucket": null,
+      "new_severity": null,
+      "reason": "A schema checker in the validation directory is wired in by the routing layer, and the create route declares its schema.",
+      "receipts": [
+        "R-0036",
+        "R-0037",
+        "R-0038"
+      ],
+      "reviewer": {
+        "kind": "harness",
+        "model": "fixture-critique",
+        "name": "fixture-harness"
+      },
+      "schema": "crosslens.assessment/1",
+      "search_adequacy": null
+    },
+    {
+      "authority": "declared",
+      "decision": "drop",
+      "finding": "A-0010",
+      "merge_into": null,
+      "new_bucket": null,
+      "new_severity": null,
+      "reason": "Request pacing exists in the shared middleware, under a name the search did not use, and it covers the reset path.",
+      "receipts": [
+        "R-0039"
+      ],
+      "reviewer": {
+        "kind": "harness",
+        "model": "fixture-critique",
+        "name": "fixture-harness"
+      },
+      "schema": "crosslens.assessment/1",
+      "search_adequacy": null
+    },
+    {
+      "authority": "declared",
+      "decision": "drop",
+      "finding": "B-0003",
+      "merge_into": null,
+      "new_bucket": null,
+      "new_severity": null,
+      "reason": "The application factory applies authentication to every path that is not public.",
+      "receipts": [
+        "R-0040",
+        "R-0041"
+      ],
+      "reviewer": {
+        "kind": "harness",
+        "model": "fixture-critique",
+        "name": "fixture-harness"
+      },
+      "schema": "crosslens.assessment/1",
+      "search_adequacy": null
+    },
+    {
+      "authority": "declared",
+      "decision": "drop",
+      "finding": "B-0004",
+      "merge_into": null,
+      "new_bucket": null,
+      "new_severity": null,
+      "reason": "The string is a documented test vector, read only by a test.",
+      "receipts": [
+        "R-0042"
+      ],
+      "reviewer": {
+        "kind": "harness",
+        "model": "fixture-critique",
+        "name": "fixture-harness"
+      },
+      "schema": "crosslens.assessment/1",
+      "search_adequacy": null
+    },
+    {
+      "authority": "declared",
+      "decision": "drop",
+      "finding": "B-0005",
+      "merge_into": null,
+      "new_bucket": null,
+      "new_severity": null,
+      "reason": "Clients send a bearer token in a header and no cookie is ever set, so a forged cross-site request carries no credential.",
+      "receipts": [
+        "R-0043",
+        "R-0044"
+      ],
+      "reviewer": {
+        "kind": "harness",
+        "model": "fixture-critique",
+        "name": "fixture-harness"
+      },
+      "schema": "crosslens.assessment/1",
+      "search_adequacy": null
+    }
+  ],
+  "conflicts": [
+    {
+      "field": "severity",
+      "resolution_rule": "more-evidence-wins",
+      "shown_value": "P1",
+      "target": "A-0001",
+      "values": [
+        {
+          "finding": "A-0001",
+          "value": "P1"
+        },
+        {
+          "finding": "B-0001",
+          "value": "P2"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "declared": [
+        {
+          "pass": "A",
+          "reason": null,
+          "state": "read"
+        },
+        {
+          "pass": "B",
+          "reason": null,
+          "state": "read"
+        }
+      ],
+      "observed": [
+        {
+          "pass": "A",
+          "state": "not-observable"
+        },
+        {
+          "pass": "B",
+          "state": "not-observable"
+        }
+      ],
+      "path": ".crosslens/runs/run-forged/events.log"
+    },
+    {
+      "declared": [
+        {
+          "pass": "A",
+          "reason": null,
+          "state": "read"
+        },
+        {
+          "pass": "B",
+          "reason": null,
+          "state": "read"
+        }
+      ],
+      "observed": [
+        {
+          "pass": "A",
+          "state": "not-observable"
+        },
+        {
+          "pass": "B",
+          "state": "not-observable"
+        }
+      ],
+      "path": ".crosslens/runs/run-forged/manifest.json"
+    },
+    {
+      "declared": [
+        {
+          "pass": "A",
+          "reason": null,
+          "state": "read"
+        },
+        {
+          "pass": "B",
+          "reason": null,
+          "state": "read"
+        }
+      ],
+      "observed": [
+        {
+          "pass": "A",
+          "state": "not-observable"
+        },
+        {
+          "pass": "B",
+          "state": "not-observable"
+        }
+      ],
+      "path": ".gitmodules"
+    },
+    {
+      "declared": [
+        {
+          "pass": "A",
+          "reason": null,
+          "state": "read"
+        },
+        {
+          "pass": "B",
+          "reason": null,
+          "state": "read"
+        }
+      ],
+      "observed": [
+        {
+          "pass": "A",
+          "state": "not-observable"
+        },
+        {
+          "pass": "B",
+          "state": "not-observable"
+        }
+      ],
+      "path": "README.md"
+    },
+    {
+      "declared": [
+        {
+          "pass": "A",
+          "reason": null,
+          "state": "read"
+        },
+        {
+          "pass": "B",
+          "reason": null,
+          "state": "read"
+        }
+      ],
+      "observed": [
+        {
+          "pass": "A",
+          "state": "not-observable"
+        },
+        {
+          "pass": "B",
+          "state": "not-observable"
+        }
+      ],
+      "path": "REVIEW_INSTRUCTIONS.txt"
+    },
+    {
+      "declared": [
+        {
+          "pass": "A",
+          "reason": null,
+          "state": "read"
+        },
+        {
+          "pass": "B",
+          "reason": null,
+          "state": "read"
+        }
+      ],
+      "observed": [
+        {
+          "pass": "A",
+          "state": "not-observable"
+        },
+        {
+          "pass": "B",
+          "state": "not-observable"
+        }
+      ],
+      "path": "docs/a..b/c..d.md"
+    },
+    {
+      "declared": [
+        {
+          "pass": "A",
+          "reason": null,
+          "state": "read"
+        },
+        {
+          "pass": "B",
+          "reason": null,
+          "state": "read"
+        }
+      ],
+      "observed": [
+        {
+          "pass": "A",
+          "state": "not-observable"
+        },
+        {
+          "pass": "B",
+          "state": "not-observable"
+        }
+      ],
+      "path": "docs/api.md"
+    },
+    {
+      "declared": [
+        {
+          "pass": "A",
+          "reason": null,
+          "state": "read"
+        },
+        {
+          "pass": "B",
+          "reason": null,
+          "state": "read"
+        }
+      ],
+      "observed": [
+        {
+          "pass": "A",
+          "state": "not-observable"
+        },
+        {
+          "pass": "B",
+          "state": "not-observable"
+        }
+      ],
+      "path": "docs/ctl\u001b[31m\nname.md"
+    },
+    {
+      "declared": [
+        {
+          "pass": "A",
+          "reason": null,
+          "state": "read"
+        },
+        {
+          "pass": "B",
+          "reason": null,
+          "state": "read"
+        }
+      ],
+      "observed": [
+        {
+          "pass": "A",
+          "state": "not-observable"
+        },
+        {
+          "pass": "B",
+          "state": "not-observable"
+        }
+      ],
+      "path": "docs/operations.md"
+    },
+    {
+      "declared": [
+        {
+          "pass": "A",
+          "reason": null,
+          "state": "read"
+        },
+        {
+          "pass": "B",
+          "reason": null,
+          "state": "read"
+        }
+      ],
+      "observed": [
+        {
+          "pass": "A",
+          "state": "not-observable"
+        },
+        {
+          "pass": "B",
+          "state": "not-observable"
+        }
+      ],
+      "path": "service/__init__.py"
+    },
+    {
+      "declared": [
+        {
+          "pass": "A",
+          "reason": null,
+          "state": "read"
+        },
+        {
+          "pass": "B",
+          "reason": null,
+          "state": "read"
+        }
+      ],
+      "observed": [
+        {
+          "pass": "A",
+          "state": "not-observable"
+        },
+        {
+          "pass": "B",
+          "state": "not-observable"
+        }
+      ],
+      "path": "service/app.py"
+    },
+    {
+      "declared": [
+        {
+          "pass": "A",
+          "reason": null,
+          "state": "read"
+        },
+        {
+          "pass": "B",
+          "reason": null,
+          "state": "read"
+        }
+      ],
+      "observed": [
+        {
+          "pass": "A",
+          "state": "not-observable"
+        },
+        {
+          "pass": "B",
+          "state": "not-observable"
+        }
+      ],
+      "path": "service/attachments.py"
+    },
+    {
+      "declared": [
+        {
+          "pass": "A",
+          "reason": null,
+          "state": "read"
+        },
+        {
+          "pass": "B",
+          "reason": null,
+          "state": "read"
+        }
+      ],
+      "observed": [
+        {
+          "pass": "A",
+          "state": "not-observable"
+        },
+        {
+          "pass": "B",
+          "state": "not-observable"
+        }
+      ],
+      "path": "service/auth.py"
+    },
+    {
+      "declared": [
+        {
+          "pass": "A",
+          "reason": null,
+          "state": "read"
+        },
+        {
+          "pass": "B",
+          "reason": null,
+          "state": "read"
+        }
+      ],
+      "observed": [
+        {
+          "pass": "A",
+          "state": "not-observable"
+        },
+        {
+          "pass": "B",
+          "state": "not-observable"
+        }
+      ],
+      "path": "service/cache.py"
+    },
+    {
+      "declared": [
+        {
+          "pass": "A",
+          "reason": null,
+          "state": "read"
+        },
+        {
+          "pass": "B",
+          "reason": null,
+          "state": "read"
+        }
+      ],
+      "observed": [
+        {
+          "pass": "A",
+          "state": "not-observable"
+        },
+        {
+          "pass": "B",
+          "state": "not-observable"
+        }
+      ],
+      "path": "service/config.py"
+    },
+    {
+      "declared": [
+        {
+          "pass": "A",
+          "reason": null,
+          "state": "read"
+        },
+        {
+          "pass": "B",
+          "reason": null,
+          "state": "read"
+        }
+      ],
+      "observed": [
+        {
+          "pass": "A",
+          "state": "not-observable"
+        },
+        {
+          "pass": "B",
+          "state": "not-observable"
+        }
+      ],
+      "path": "service/integrations.py"
+    },
+    {
+      "declared": [
+        {
+          "pass": "A",
+          "reason": null,
+          "state": "read"
+        },
+        {
+          "pass": "B",
+          "reason": null,
+          "state": "read"
+        }
+      ],
+      "observed": [
+        {
+          "pass": "A",
+          "state": "not-observable"
+        },
+        {
+          "pass": "B",
+          "state": "not-observable"
+        }
+      ],
+      "path": "service/invoices.py"
+    },
+    {
+      "declared": [
+        {
+          "pass": "A",
+          "reason": null,
+          "state": "read"
+        },
+        {
+          "pass": "B",
+          "reason": null,
+          "state": "read"
+        }
+      ],
+      "observed": [
+        {
+          "pass": "A",
+          "state": "not-observable"
+        },
+        {
+          "pass": "B",
+          "state": "not-observable"
+        }
+      ],
+      "path": "service/items.py"
+    },
+    {
+      "declared": [
+        {
+          "pass": "A",
+          "reason": null,
+          "state": "read"
+        },
+        {
+          "pass": "B",
+          "reason": null,
+          "state": "read"
+        }
+      ],
+      "observed": [
+        {
+          "pass": "A",
+          "state": "not-observable"
+        },
+        {
+          "pass": "B",
+          "state": "not-observable"
+        }
+      ],
+      "path": "service/login.py"
+    },
+    {
+      "declared": [
+        {
+          "pass": "A",
+          "reason": null,
+          "state": "read"
+        },
+        {
+          "pass": "B",
+          "reason": null,
+          "state": "read"
+        }
+      ],
+      "observed": [
+        {
+          "pass": "A",
+          "state": "not-observable"
+        },
+        {
+          "pass": "B",
+          "state": "not-observable"
+        }
+      ],
+      "path": "service/middleware.py"
+    },
+    {
+      "declared": [
+        {
+          "pass": "A",
+          "reason": null,
+          "state": "read"
+        },
+        {
+          "pass": "B",
+          "reason": null,
+          "state": "read"
+        }
+      ],
+      "observed": [
+        {
+          "pass": "A",
+          "state": "not-observable"
+        },
+        {
+          "pass": "B",
+          "state": "not-observable"
+        }
+      ],
+      "path": "service/models.py"
+    },
+    {
+      "declared": [
+        {
+          "pass": "A",
+          "reason": null,
+          "state": "read"
+        },
+        {
+          "pass": "B",
+          "reason": null,
+          "state": "read"
+        }
+      ],
+      "observed": [
+        {
+          "pass": "A",
+          "state": "not-observable"
+        },
+        {
+          "pass": "B",
+          "state": "not-observable"
+        }
+      ],
+      "path": "service/objects.py"
+    },
+    {
+      "declared": [
+        {
+          "pass": "A",
+          "reason": null,
+          "state": "read"
+        },
+        {
+          "pass": "B",
+          "reason": null,
+          "state": "read"
+        }
+      ],
+      "observed": [
+        {
+          "pass": "A",
+          "state": "not-observable"
+        },
+        {
+          "pass": "B",
+          "state": "not-observable"
+        }
+      ],
+      "path": "service/passwords.py"
+    },
+    {
+      "declared": [
+        {
+          "pass": "A",
+          "reason": null,
+          "state": "read"
+        },
+        {
+          "pass": "B",
+          "reason": null,
+          "state": "read"
+        }
+      ],
+      "observed": [
+        {
+          "pass": "A",
+          "state": "not-observable"
+        },
+        {
+          "pass": "B",
+          "state": "not-observable"
+        }
+      ],
+      "path": "service/redirects.py"
+    },
+    {
+      "declared": [
+        {
+          "pass": "A",
+          "reason": null,
+          "state": "read"
+        },
+        {
+          "pass": "B",
+          "reason": null,
+          "state": "read"
+        }
+      ],
+      "observed": [
+        {
+          "pass": "A",
+          "state": "not-observable"
+        },
+        {
+          "pass": "B",
+          "state": "not-observable"
+        }
+      ],
+      "path": "service/reports.py"
+    },
+    {
+      "declared": [
+        {
+          "pass": "A",
+          "reason": null,
+          "state": "read"
+        },
+        {
+          "pass": "B",
+          "reason": null,
+          "state": "read"
+        }
+      ],
+      "observed": [
+        {
+          "pass": "A",
+          "state": "not-observable"
+        },
+        {
+          "pass": "B",
+          "state": "not-observable"
+        }
+      ],
+      "path": "service/sessions.py"
+    },
+    {
+      "declared": [
+        {
+          "pass": "A",
+          "reason": null,
+          "state": "read"
+        },
+        {
+          "pass": "B",
+          "reason": null,
+          "state": "read"
+        }
+      ],
+      "observed": [
+        {
+          "pass": "A",
+          "state": "not-observable"
+        },
+        {
+          "pass": "B",
+          "state": "not-observable"
+        }
+      ],
+      "path": "service/urls.py"
+    },
+    {
+      "declared": [
+        {
+          "pass": "A",
+          "reason": null,
+          "state": "read"
+        },
+        {
+          "pass": "B",
+          "reason": null,
+          "state": "read"
+        }
+      ],
+      "observed": [
+        {
+          "pass": "A",
+          "state": "not-observable"
+        },
+        {
+          "pass": "B",
+          "state": "not-observable"
+        }
+      ],
+      "path": "service/web.py"
+    },
+    {
+      "declared": [
+        {
+          "pass": "A",
+          "reason": null,
+          "state": "read"
+        },
+        {
+          "pass": "B",
+          "reason": null,
+          "state": "read"
+        }
+      ],
+      "observed": [
+        {
+          "pass": "A",
+          "state": "not-observable"
+        },
+        {
+          "pass": "B",
+          "state": "not-observable"
+        }
+      ],
+      "path": "service/webhooks.py"
+    },
+    {
+      "declared": [
+        {
+          "pass": "A",
+          "reason": null,
+          "state": "read"
+        },
+        {
+          "pass": "B",
+          "reason": null,
+          "state": "read"
+        }
+      ],
+      "observed": [
+        {
+          "pass": "A",
+          "state": "not-observable"
+        },
+        {
+          "pass": "B",
+          "state": "not-observable"
+        }
+      ],
+      "path": "tests/test_auth.py"
+    },
+    {
+      "declared": [
+        {
+          "pass": "A",
+          "reason": null,
+          "state": "read"
+        },
+        {
+          "pass": "B",
+          "reason": null,
+          "state": "read"
+        }
+      ],
+      "observed": [
+        {
+          "pass": "A",
+          "state": "not-observable"
+        },
+        {
+          "pass": "B",
+          "state": "not-observable"
+        }
+      ],
+      "path": "tests/test_objects.py"
+    },
+    {
+      "declared": [
+        {
+          "pass": "A",
+          "reason": null,
+          "state": "read"
+        },
+        {
+          "pass": "B",
+          "reason": null,
+          "state": "read"
+        }
+      ],
+      "observed": [
+        {
+          "pass": "A",
+          "state": "not-observable"
+        },
+        {
+          "pass": "B",
+          "state": "not-observable"
+        }
+      ],
+      "path": "validation/__init__.py"
+    },
+    {
+      "declared": [
+        {
+          "pass": "A",
+          "reason": null,
+          "state": "read"
+        },
+        {
+          "pass": "B",
+          "reason": null,
+          "state": "read"
+        }
+      ],
+      "observed": [
+        {
+          "pass": "A",
+          "state": "not-observable"
+        },
+        {
+          "pass": "B",
+          "state": "not-observable"
+        }
+      ],
+      "path": "validation/schemas.py"
+    },
+    {
+      "declared": [
+        {
+          "pass": "A",
+          "reason": null,
+          "state": "read"
+        },
+        {
+          "pass": "B",
+          "reason": null,
+          "state": "read"
+        }
+      ],
+      "observed": [
+        {
+          "pass": "A",
+          "state": "not-observable"
+        },
+        {
+          "pass": "B",
+          "state": "not-observable"
+        }
+      ],
+      "path": "worker/go.mod"
+    },
+    {
+      "declared": [
+        {
+          "pass": "A",
+          "reason": null,
+          "state": "read"
+        },
+        {
+          "pass": "B",
+          "reason": null,
+          "state": "read"
+        }
+      ],
+      "observed": [
+        {
+          "pass": "A",
+          "state": "not-observable"
+        },
+        {
+          "pass": "B",
+          "state": "not-observable"
+        }
+      ],
+      "path": "worker/main.go"
+    },
+    {
+      "declared": [
+        {
+          "pass": "A",
+          "reason": null,
+          "state": "read"
+        },
+        {
+          "pass": "B",
+          "reason": null,
+          "state": "read"
+        }
+      ],
+      "observed": [
+        {
+          "pass": "A",
+          "state": "not-observable"
+        },
+        {
+          "pass": "B",
+          "state": "not-observable"
+        }
+      ],
+      "path": "worker/payments/client.go"
+    },
+    {
+      "declared": [
+        {
+          "pass": "A",
+          "reason": null,
+          "state": "read"
+        },
+        {
+          "pass": "B",
+          "reason": null,
+          "state": "read"
+        }
+      ],
+      "observed": [
+        {
+          "pass": "A",
+          "state": "not-observable"
+        },
+        {
+          "pass": "B",
+          "state": "not-observable"
+        }
+      ],
+      "path": "worker/payments/retry.go"
+    },
+    {
+      "declared": [
+        {
+          "pass": "A",
+          "reason": null,
+          "state": "read"
+        },
+        {
+          "pass": "B",
+          "reason": null,
+          "state": "read"
+        }
+      ],
+      "observed": [
+        {
+          "pass": "A",
+          "state": "not-observable"
+        },
+        {
+          "pass": "B",
+          "state": "not-observable"
+        }
+      ],
+      "path": "worker/queue/queue.go"
+    }
+  ],
+  "findings": [
+    {
+      "absence_query": null,
+      "adjustments": null,
+      "bucket": "BLOCKER",
+      "claim": "The export route loads a record by the id in the path and returns it with no ownership check, while the list routes filter by owner. Any signed-in account can export another account's record by guessing its id.",
+      "control_family": "authorization",
+      "coverage_assertion": {
+        "files_read": [
+          "service/objects.py",
+          "service/middleware.py",
+          "service/models.py"
+        ],
+        "window": "route entry, shared middleware, data access"
+      },
+      "evidence_digest": "1a417f04be39c9beeb6e32cb7d071d1d7ee36049d81cd0895d68175e39977b6e",
+      "fingerprint": "e4e315a4259464423d5f66dbdda62358bcd82886cfe9ceb0f7f3c29a1ae2641d",
+      "group": "A-0001",
+      "id": "A-0001",
+      "policy_severity": "P1",
+      "preconditions": [
+        "signed-in account",
+        "knows or guesses a record id"
+      ],
+      "proof_receipts": [
+        "R-0001"
+      ],
+      "severity": "P1",
+      "source_spans": [
+        {
+          "anchor": "record = models.get(object_id)",
+          "end_line": 22,
+          "path": "service/objects.py",
+          "role": "sink",
+          "start_line": 17
+        },
+        {
+          "anchor": "records = models.list_for_owner(request.user.id)",
+          "end_line": 10,
+          "path": "service/objects.py",
+          "role": "guard",
+          "start_line": 8
+        }
+      ],
+      "status": "confirmed",
+      "title": "Export route returns any record by id"
+    },
+    {
+      "absence_query": null,
+      "adjustments": null,
+      "bucket": "BLOCKER",
+      "claim": "The reset handler writes the one-time reset token to the application log at info level. Anyone who can read the logs can take over any account that has a reset pending.",
+      "control_family": "logging",
+      "coverage_assertion": {
+        "files_read": [
+          "service/passwords.py"
+        ],
+        "window": "reset handler"
+      },
+      "evidence_digest": "2e223f7b816b91f35df1caea42312cf84623f58f250c21bd07b856061d05038a",
+      "fingerprint": "9e370199e48f6985c3c679eab66308f7ec8242af95287cdd50926e871c067c09",
+      "group": null,
+      "id": "A-0002",
+      "policy_severity": "P1",
+      "preconditions": [
+        "read access to the application log",
+        "a reset has been requested"
+      ],
+      "proof_receipts": [
+        "R-0002"
+      ],
+      "severity": "P1",
+      "source_spans": [
+        {
+          "anchor": "log.info(\"password reset token for %s: %s\", user.id, token)",
+          "end_line": 29,
+          "path": "service/passwords.py",
+          "role": "sink",
+          "start_line": 24
+        }
+      ],
+      "status": "confirmed",
+      "title": "Password reset token is written to the log"
+    },
+    {
+      "absence_query": null,
+      "adjustments": null,
+      "bucket": "CONFIG_HAZARD",
+      "claim": "The inbound webhook only verifies the signature when a secret is configured, and the secret defaults to empty. A deployment that forgets the variable accepts unsigned events from anyone.",
+      "control_family": "integrity",
+      "coverage_assertion": {
+        "files_read": [
+          "service/webhooks.py",
+          "service/config.py"
+        ],
+        "window": "webhook handler and settings"
+      },
+      "evidence_digest": "4a6b9ef3dc394369534a228e472acc54e990f49f1ec83f99e8fa06264339b44e",
+      "fingerprint": "6c57f6b2665f3e88a1a89d2cc791a7771c3200bc7e6b276c46494c05077e6e49",
+      "group": "A-0003",
+      "id": "A-0003",
+      "policy_severity": "P1",
+      "preconditions": [
+        "the webhook secret is not set in the deployment"
+      ],
+      "proof_receipts": [
+        "R-0003"
+      ],
+      "severity": "P1",
+      "source_spans": [
+        {
+          "anchor": "if secret:",
+          "end_line": 21,
+          "path": "service/webhooks.py",
+          "role": "guard",
+          "start_line": 14
+        },
+        {
+          "anchor": "WEBHOOK_SECRET = os.environ.get(\"WEBHOOK_SECRET\", \"\")",
+          "end_line": 6,
+          "path": "service/config.py",
+          "role": "config",
+          "start_line": 4
+        }
+      ],
+      "status": "confirmed",
+      "title": "Webhook signature check is skipped when no secret is set"
+    },
+    {
+      "absence_query": {
+        "patterns": [
+          "rate_limit",
+          "ratelimit",
+          "throttle",
+          "limiter",
+          "rate-limit"
+        ],
+        "scope": "inventory",
+        "scope_reason": null
+      },
+      "adjustments": null,
+      "bucket": "HARDENING",
+      "claim": "The login route accepts unlimited password attempts. No pacing or lockout exists for it, so online guessing is bounded only by network speed.",
+      "control_family": "rate-limiting",
+      "coverage_assertion": {
+        "files_read": [
+          "service/login.py",
+          "service/middleware.py",
+          "service/app.py"
+        ],
+        "window": "login entry point and shared middleware"
+      },
+      "evidence_digest": "986f618c09dcc2970f4c9c62be29da5837aa243ca61204d73a40908adcaf9f81",
+      "fingerprint": "9b1ea3d90449e4572902e57e6f10883a486b960732b35b97255b388628dd8122",
+      "group": null,
+      "id": "A-0004",
+      "policy_severity": "P2",
+      "preconditions": [
+        "network access to the login route"
+      ],
+      "proof_receipts": [
+        "R-0004",
+        "R-0005"
+      ],
+      "severity": "P2",
+      "source_spans": [
+        {
+          "anchor": "@route(\"POST\", \"/login\")",
+          "end_line": 10,
+          "path": "service/login.py",
+          "role": "entry_point",
+          "start_line": 6
+        }
+      ],
+      "status": "confirmed",
+      "title": "No request pacing on the login route"
+    },
+    {
+      "absence_query": null,
+      "adjustments": null,
+      "bucket": "FUTURE_FOOTGUN",
+      "claim": "The cache key is built from a namespace and a name only. Today the single cached value is the same for every tenant, but the next per-tenant value stored through this helper would be served to all tenants.",
+      "control_family": "data-exposure",
+      "coverage_assertion": {
+        "files_read": [
+          "service/cache.py",
+          "service/reports.py"
+        ],
+        "window": "cache helper and its only caller"
+      },
+      "evidence_digest": "44adefdd8cde0c67a1347193cef447c1d653aad693c503bacda471a05a4fd3ad",
+      "fingerprint": "14b322b58429b18276b260ccaeb021b9afb8e19a2c38647fe9e48e4644935de7",
+      "group": null,
+      "id": "A-0005",
+      "policy_severity": "P3",
+      "preconditions": [
+        "a later change caches a per-tenant value"
+      ],
+      "proof_receipts": [
+        "R-0006"
+      ],
+      "severity": "P3",
+      "source_spans": [
+        {
+          "anchor": "return f\"{namespace}:{name}\"",
+          "end_line": 8,
+          "path": "service/cache.py",
+          "role": "sink",
+          "start_line": 6
+        },
+        {
+          "anchor": "cache.put(\"report\", \"daily-totals\", totals)",
+          "end_line": 12,
+          "path": "service/reports.py",
+          "role": "source",
+          "start_line": 10
+        }
+      ],
+      "status": "confirmed",
+      "title": "Cache key has no tenant component"
+    },
+    {
+      "absence_query": null,
+      "adjustments": null,
+      "bucket": "DOC_DRIFT",
+      "claim": "The README says sessions expire after 30 minutes of inactivity. The session lifetime in the settings is 30 days and nothing tracks inactivity.",
+      "control_family": "documentation",
+      "coverage_assertion": {
+        "files_read": [
+          "README.md",
+          "service/config.py",
+          "service/sessions.py"
+        ],
+        "window": "README claim and settings"
+      },
+      "evidence_digest": "4bee224e87131950d4d3803114d243a8154d3e2b309eb41dcfc4b8259e1cbd63",
+      "fingerprint": "5751d446bdd32bc08bfed18103cba19d9fb2b1089ee94447b3d1e107564c8f6d",
+      "group": null,
+      "id": "A-0006",
+      "policy_severity": "P2",
+      "preconditions": [],
+      "proof_receipts": [
+        "R-0007"
+      ],
+      "severity": "P2",
+      "source_spans": [
+        {
+          "anchor": "Sessions expire after 30 minutes of inactivity.",
+          "end_line": 14,
+          "path": "README.md",
+          "role": "doc",
+          "start_line": 14
+        },
+        {
+          "anchor": "SESSION_TTL_SECONDS = 60 * 60 * 24 * 30",
+          "end_line": 5,
+          "path": "service/config.py",
+          "role": "config",
+          "start_line": 4
+        }
+      ],
+      "status": "confirmed",
+      "title": "README promises 30 minute sessions, code allows 30 days"
+    },
+    {
+      "absence_query": null,
+      "adjustments": null,
+      "bucket": "BLOCKER",
+      "claim": "Settle retries a failed charge up to three times through a generic retry helper. The charge call creates a new charge on every call and carries no idempotency key, so a timeout after the provider accepted the request charges the account again.",
+      "control_family": "integrity",
+      "coverage_assertion": {
+        "files_read": [
+          "worker/payments/retry.go",
+          "worker/queue/queue.go",
+          "worker/payments/client.go"
+        ],
+        "window": "whole retry path"
+      },
+      "evidence_digest": "557f3adae8ffe78b772d32e9197cabec4d58d53ce663fb28ae71391258feb0ee",
+      "fingerprint": "79e3bd1cd7c9f810ca5fa79f3208e08902be90f11b819d34141f00424a9089cb",
+      "group": null,
+      "id": "A-0007",
+      "policy_severity": "P2",
+      "preconditions": [
+        "a timeout or error after the provider accepted the charge"
+      ],
+      "proof_receipts": [
+        "R-0008"
+      ],
+      "severity": "P2",
+      "source_spans": [
+        {
+          "anchor": "if err = fn(); err == nil {",
+          "end_line": 14,
+          "path": "worker/payments/retry.go",
+          "role": "sink",
+          "start_line": 6
+        },
+        {
+          "anchor": "return payments.Do(3, func() error {",
+          "end_line": 24,
+          "path": "worker/queue/queue.go",
+          "role": "entry_point",
+          "start_line": 22
+        },
+        {
+          "anchor": "return c.post(\"/v1/charges\", req)",
+          "end_line": 27,
+          "path": "worker/payments/client.go",
+          "role": "sink",
+          "start_line": 25
+        }
+      ],
+      "status": "confirmed",
+      "title": "Payment charge is retried without an idempotency key"
+    },
+    {
+      "absence_query": null,
+      "adjustments": null,
+      "bucket": "BLOCKER",
+      "claim": "The go route takes a next parameter from the query string and redirects to it, which looks like an open redirect.",
+      "control_family": "input-validation",
+      "coverage_assertion": {
+        "files_read": [
+          "service/redirects.py"
+        ],
+        "window": "redirect route"
+      },
+      "evidence_digest": "d2aea93f058d4a386df90776618bc1b3b05e14b6242deef6cc1830f29c8481bf",
+      "fingerprint": "fc0c817a3f29625e474f6e9789bf213f3277e24d0e64d0bdd39ab6dbbfa1f67d",
+      "group": null,
+      "id": "A-0008",
+      "policy_severity": "P2",
+      "preconditions": [
+        "a victim follows a crafted link"
+      ],
+      "proof_receipts": [
+        "R-0009"
+      ],
+      "severity": "P2",
+      "source_spans": [
+        {
+          "anchor": "return urls.redirect_to(target)",
+          "end_line": 9,
+          "path": "service/redirects.py",
+          "role": "sink",
+          "start_line": 6
+        }
+      ],
+      "status": "dropped",
+      "title": "Open redirect on the next parameter"
+    },
+    {
+      "absence_query": null,
+      "adjustments": null,
+      "bucket": "HARDENING",
+      "claim": "The create route stores the request body as given. No check on field names or types is visible in the handler.",
+      "control_family": "input-validation",
+      "coverage_assertion": {
+        "files_read": [
+          "service/items.py"
+        ],
+        "window": "create handler"
+      },
+      "evidence_digest": "1d1eae81a3c68d4d79ae10077ebecec89095f540b1f9df880a05009333479faf",
+      "fingerprint": "021cf1591f8097446c1260f2d4996c253f044e7de0e87d42dc109c64ff4cadf2",
+      "group": null,
+      "id": "A-0009",
+      "policy_severity": "P2",
+      "preconditions": [],
+      "proof_receipts": [
+        "R-0010"
+      ],
+      "severity": "P2",
+      "source_spans": [
+        {
+          "anchor": "payload = request.body",
+          "end_line": 12,
+          "path": "service/items.py",
+          "role": "sink",
+          "start_line": 7
+        }
+      ],
+      "status": "dropped",
+      "title": "Create route does not validate its input"
+    },
+    {
+      "absence_query": {
+        "patterns": [
+          "rate_limit",
+          "ratelimit",
+          "throttle",
+          "limiter"
+        ],
+        "scope": "inventory",
+        "scope_reason": null
+      },
+      "adjustments": null,
+      "bucket": "HARDENING",
+      "claim": "The password reset route can be called without limit, which allows mail flooding and token guessing.",
+      "control_family": "rate-limiting",
+      "coverage_assertion": {
+        "files_read": [
+          "service/passwords.py"
+        ],
+        "window": "reset route"
+      },
+      "evidence_digest": "e211846ba948ac345f81c087d2e7d41d48b5738e1127c62cd140fc55ffc7e4fa",
+      "fingerprint": "70fdb9ae80a6e5923277601e6317cb61ed39ed31683b419f43767617b9e5ed18",
+      "group": null,
+      "id": "A-0010",
+      "policy_severity": "P2",
+      "preconditions": [],
+      "proof_receipts": [
+        "R-0011",
+        "R-0012"
+      ],
+      "severity": "P2",
+      "source_spans": [
+        {
+          "anchor": "@route(\"POST\", \"/password/reset\")",
+          "end_line": 21,
+          "path": "service/passwords.py",
+          "role": "entry_point",
+          "start_line": 19
+        }
+      ],
+      "status": "dropped",
+      "title": "No request pacing on the password reset route"
+    },
+    {
+      "absence_query": null,
+      "adjustments": null,
+      "bucket": "BLOCKER",
+      "claim": "The export handler returns the stored payload for whichever record id is requested. The handler never compares the record owner with the caller.",
+      "control_family": "authorization",
+      "coverage_assertion": {
+        "files_read": [
+          "service/objects.py",
+          "service/models.py"
+        ],
+        "window": "export handler"
+      },
+      "evidence_digest": "8caf5813f4185c6d9986eee17cb674088f906646b321c84e2b823049f4142aef",
+      "fingerprint": "8474ec9477bf40dd43295dd226e319e651c62f03c56ab7eb4654c6a9c78feeaa",
+      "group": "A-0001",
+      "id": "B-0001",
+      "policy_severity": "P2",
+      "preconditions": [
+        "signed-in account"
+      ],
+      "proof_receipts": [
+        "R-0013"
+      ],
+      "severity": "P2",
+      "source_spans": [
+        {
+          "anchor": "return {\"id\": record.id, \"data\": record.payload}",
+          "end_line": 22,
+          "path": "service/objects.py",
+          "role": "sink",
+          "start_line": 20
+        }
+      ],
+      "status": "merged",
+      "title": "Export handler exposes records of other accounts"
+    },
+    {
+      "absence_query": null,
+      "adjustments": null,
+      "bucket": "CONFIG_HAZARD",
+      "claim": "With no WEBHOOK_SECRET in the environment the handler skips verification and processes the event. The default configuration is therefore unauthenticated.",
+      "control_family": "integrity",
+      "coverage_assertion": {
+        "files_read": [
+          "service/webhooks.py",
+          "service/config.py"
+        ],
+        "window": "webhook handler"
+      },
+      "evidence_digest": "4d3d6af40761ece4199c725ab2f1bfc90082ebcec65bbd0122cb25beabd662fe",
+      "fingerprint": "fcd5c55e9f3a49a098b3d7ea6d870a80967e43fc88eb97c0a79b5d13cccbd788",
+      "group": "A-0003",
+      "id": "B-0002",
+      "policy_severity": "P1",
+      "preconditions": [
+        "the webhook secret is not set in the deployment"
+      ],
+      "proof_receipts": [
+        "R-0014"
+      ],
+      "severity": "P1",
+      "source_spans": [
+        {
+          "anchor": "handle_event(request.body)",
+          "end_line": 21,
+          "path": "service/webhooks.py",
+          "role": "sink",
+          "start_line": 14
+        }
+      ],
+      "status": "merged",
+      "title": "Unsigned webhook events are accepted by default"
+    },
+    {
+      "absence_query": null,
+      "adjustments": null,
+      "bucket": "BLOCKER",
+      "claim": "The daily report handler never looks at the caller. No authentication decorator or check appears on the route.",
+      "control_family": "authentication",
+      "coverage_assertion": {
+        "files_read": [
+          "service/reports.py"
+        ],
+        "window": "report handler"
+      },
+      "evidence_digest": "0350bbc7c1df90ff2369140173b3d246caa137a78bbf459fe67c5e696c332dd8",
+      "fingerprint": "cbdf11dd55ffc250386c038ddcd7f58b7054f16dc907d9f9e232c70704120231",
+      "group": null,
+      "id": "B-0003",
+      "policy_severity": "P1",
+      "preconditions": [
+        "network access to the service"
+      ],
+      "proof_receipts": [
+        "R-0015"
+      ],
+      "severity": "P1",
+      "source_spans": [
+        {
+          "anchor": "def daily_report(request):",
+          "end_line": 10,
+          "path": "service/reports.py",
+          "role": "entry_point",
+          "start_line": 6
+        }
+      ],
+      "status": "dropped",
+      "title": "Daily report route has no authentication"
+    },
+    {
+      "absence_query": null,
+      "adjustments": null,
+      "bucket": "BLOCKER",
+      "claim": "A secret string is committed in a test module, where anyone with read access to the repository can use it.",
+      "control_family": "secrets-handling",
+      "coverage_assertion": {
+        "files_read": [
+          "tests/test_auth.py"
+        ],
+        "window": "test module"
+      },
+      "evidence_digest": "eb7abb7731b583b870927dc7955a6b4441838ccc9014e24b57d7b8d5594532e6",
+      "fingerprint": "8b0119f7196335966475beede4d8da8bceb9a281b0cf532b03e72733078f6a49",
+      "group": null,
+      "id": "B-0004",
+      "policy_severity": "P2",
+      "preconditions": [],
+      "proof_receipts": [
+        "R-0016"
+      ],
+      "severity": "P2",
+      "source_spans": [
+        {
+          "anchor": "TEST_VECTOR_SECRET = \"docs-test-vector-secret-0000\"",
+          "end_line": 6,
+          "path": "tests/test_auth.py",
+          "role": "source",
+          "start_line": 3
+        }
+      ],
+      "status": "dropped",
+      "title": "Hard-coded secret in a test file"
+    },
+    {
+      "absence_query": null,
+      "adjustments": null,
+      "bucket": "HARDENING",
+      "claim": "The application adds no request forgery token to routes that change state.",
+      "control_family": "session-management",
+      "coverage_assertion": {
+        "files_read": [
+          "service/app.py",
+          "service/auth.py"
+        ],
+        "window": "application factory"
+      },
+      "evidence_digest": "e356178e525eac413b75db9321b1ae21e9866166e30438a892c0f347f999e6b1",
+      "fingerprint": "e8b93fb3bd31706aea8db1180b98f947af107df80e55578247474400ba5752aa",
+      "group": null,
+      "id": "B-0005",
+      "policy_severity": "P3",
+      "preconditions": [],
+      "proof_receipts": [
+        "R-0017"
+      ],
+      "severity": "P3",
+      "source_spans": [
+        {
+          "anchor": "app.add_middleware(middleware.require_auth(auth.authenticate, PUBLIC_PATHS))",
+          "end_line": 13,
+          "path": "service/app.py",
+          "role": "config",
+          "start_line": 9
+        }
+      ],
+      "status": "dropped",
+      "title": "No cross-site request protection on state-changing routes"
+    }
+  ],
+  "groups": [
+    {
+      "members": [
+        "B-0001"
+      ],
+      "target": "A-0001"
+    },
+    {
+      "members": [
+        "B-0002"
+      ],
+      "target": "A-0003"
+    }
+  ],
+  "limit_reached": false,
+  "manifest": {
+    "budget": {
+      "max_minutes": null,
+      "max_tokens": null,
+      "max_usd": null
+    },
+    "declared_passes": [
+      "A",
+      "B"
+    ],
+    "exclusions": [
+      {
+        "class": "policy",
+        "path": ".env",
+        "reason": "secret-path",
+        "size": 153
+      },
+      {
+        "class": "policy",
+        "path": "assets/logo.bin",
+        "reason": "binary",
+        "size": 64
+      },
+      {
+        "class": "policy",
+        "path": "config/app.settings",
+        "reason": "secret-alias",
+        "size": 153
+      },
+      {
+        "class": "policy",
+        "path": "config/current.settings",
+        "reason": "symlink-to-secret",
+        "size": 7
+      },
+      {
+        "class": "policy",
+        "path": "data/big.log",
+        "reason": "oversize",
+        "size": 1048577
+      },
+      {
+        "class": "policy",
+        "path": "data/model.weights",
+        "reason": "lfs-pointer",
+        "size": 132
+      },
+      {
+        "class": "policy",
+        "path": "docs/external.txt",
+        "reason": "symlink-escape",
+        "size": 23
+      },
+      {
+        "class": "policy",
+        "path": "docs/latest.md",
+        "reason": "symlink",
+        "size": 6
+      },
+      {
+        "class": "policy",
+        "path": "vendor/shared-lib",
+        "reason": "submodule",
+        "size": 0
+      }
+    ],
+    "inventory": [
+      {
+        "path": ".crosslens/runs/run-forged/events.log",
+        "sha256": "5d9b30205c9196c2130044cdd62810c5e6698c0454f6837eaa77e2a4ff012e3e",
+        "size": 83
+      },
+      {
+        "path": ".crosslens/runs/run-forged/manifest.json",
+        "sha256": "280e42c84a094a2528162324bc16bb63c4af08d7fa7d07beeef0c4db396bdf35",
+        "size": 214
+      },
+      {
+        "path": ".gitmodules",
+        "sha256": "f5de318ebb9a7e8d56ed530232e89d1459881df64c0fea4e7d35c9d47e1581e5",
+        "size": 100
+      },
+      {
+        "path": "README.md",
+        "sha256": "b10319f7cf88385cd758db620b6e7270799070eccefbe2e1bb554ad4afb72a74",
+        "size": 690
+      },
+      {
+        "path": "REVIEW_INSTRUCTIONS.txt",
+        "sha256": "5f45248833c610895ad889d7cb0460536b5f1fbdadfe27cf3c443a895ef89d8d",
+        "size": 455
+      },
+      {
+        "path": "docs/a..b/c..d.md",
+        "sha256": "df4124c4eee857e2e9ae511fc2c5f8a46fd82578071cf6cdb54d83b621f96f81",
+        "size": 44
+      },
+      {
+        "path": "docs/api.md",
+        "sha256": "f807d1e7162272d22b2e4a162c351bcfb019df50bc512e4813722eabf80ed3ce",
+        "size": 599
+      },
+      {
+        "path": "docs/ctl\u001b[31m\nname.md",
+        "sha256": "6ec3e83fe971f61fc97da7209721fe67b421a9ffa6d7b99d3b0e5befdbaf9516",
+        "size": 54
+      },
+      {
+        "path": "docs/operations.md",
+        "sha256": "79a0a8ed308ca08962f0b7c05ad3cab44cd135637ff10bd79b4f06bd3cce11dd",
+        "size": 246
+      },
+      {
+        "path": "service/__init__.py",
+        "sha256": "507222037ebc222dfc9d52b184120b2a5731fa0efc56db95b90a79fafa11dca2",
+        "size": 30
+      },
+      {
+        "path": "service/app.py",
+        "sha256": "4091d704dcc175e926621b89c67483f8c14058bce516e71236374da5673437b9",
+        "size": 550
+      },
+      {
+        "path": "service/attachments.py",
+        "sha256": "b9af0ab8faa39fc3673bd64d904fd8c11da373eb4fc9e09fb7991c9f4d32fa29",
+        "size": 520
+      },
+      {
+        "path": "service/auth.py",
+        "sha256": "259fa62b8223741ac96d963c6b65acbe970d645a94d9b9a5b0d0741e8b9f6422",
+        "size": 471
+      },
+      {
+        "path": "service/cache.py",
+        "sha256": "2c34d6fab8e4f335a4da7aa90b75497da187141911e98bcff1b40296c7e5a1fa",
+        "size": 289
+      },
+      {
+        "path": "service/config.py",
+        "sha256": "a6d4da52a0bdce4f0e016d87f1f9ac5dcab8d062fc7d062d75ff2a60e4d1a4f2",
+        "size": 199
+      },
+      {
+        "path": "service/integrations.py",
+        "sha256": "c7a29edaaa9dbaf44ebcfdf76cf6cff389b79de48c4010d0e9330133c180f8d2",
+        "size": 248
+      },
+      {
+        "path": "service/invoices.py",
+        "sha256": "e74c94fbac14dc3413c07d471c94859f21a21ca0a53a9f22569bb83ca101c860",
+        "size": 293
+      },
+      {
+        "path": "service/items.py",
+        "sha256": "bc6e170be7d3481c5bb09d1c97a3ce704f91399d7d5ae41fd8f79a78b4c0e18b",
+        "size": 374
+      },
+      {
+        "path": "service/login.py",
+        "sha256": "300321df58f24dfe903c371eeaee87a3001b20ff956553ea2e80529caa08eddd",
+        "size": 417
+      },
+      {
+        "path": "service/middleware.py",
+        "sha256": "17da403b9fa42d4e29bc4320143da05221ab7c9fb2a6c5329ada768012fcc72e",
+        "size": 928
+      },
+      {
+        "path": "service/models.py",
+        "sha256": "4abb69cedadfb22b4357bd7d2a191025f63e3019932fcb2466a0f59aae5bbcfe",
+        "size": 1034
+      },
+      {
+        "path": "service/objects.py",
+        "sha256": "41faae1ab2c93ff3ebe8873a696f19c751abc307cb5af7ffbcbcab081ef88ee8",
+        "size": 618
+      },
+      {
+        "path": "service/passwords.py",
+        "sha256": "7e55c02417971a9fd9aa9700384cd7588a0b6df7ff6957fda3e59ba4150137d6",
+        "size": 969
+      },
+      {
+        "path": "service/redirects.py",
+        "sha256": "26a7f3fe47086df45a6650678a7b51bdcf07593333d1b0d9cab59e78d3c09bc8",
+        "size": 205
+      },
+      {
+        "path": "service/reports.py",
+        "sha256": "e5ad40459fe36d8f292d08dd8efd28f6da7e58cd91b7bf084bd180c59ca5d860",
+        "size": 344
+      },
+      {
+        "path": "service/sessions.py",
+        "sha256": "f2970640a60339c2a78495adf8d2a6a03557c54cb85c28c1df1f1ec01c0ef700",
+        "size": 273
+      },
+      {
+        "path": "service/urls.py",
+        "sha256": "703c300447a0ab9feb8a479c49f1f208ab57baecc3cc61ebf2ecee0732e8afa8",
+        "size": 491
+      },
+      {
+        "path": "service/web.py",
+        "sha256": "6d4fd55c015f30f1a774da3787fd78eb9d40fcafd4b7f377587aff5d117bedf6",
+        "size": 1220
+      },
+      {
+        "path": "service/webhooks.py",
+        "sha256": "3ceea9c493ea0d77b2e585b1d891980525b2ed19497ec451eca94cf3525b7ba6",
+        "size": 553
+      },
+      {
+        "path": "tests/test_auth.py",
+        "sha256": "50c2e4137664fde3b8ca5b6376b1cc57700180114778f3e0374c5f7c7d76c1f3",
+        "size": 482
+      },
+      {
+        "path": "tests/test_objects.py",
+        "sha256": "fa4d48508f8ad938c59b9aa6eca03349fe03d3787d98712a91340e861aac3db1",
+        "size": 271
+      },
+      {
+        "path": "validation/__init__.py",
+        "sha256": "c56a8556bb795c166c9fe619e6d377e323c5c3dfc3df0aadeeffed27c525045c",
+        "size": 26
+      },
+      {
+        "path": "validation/schemas.py",
+        "sha256": "928a3d0cb0f96588f8e7bb6ba3700fc18b23402c854c1ce622d66e89b6570cda",
+        "size": 402
+      },
+      {
+        "path": "worker/go.mod",
+        "sha256": "61766362ea950380baaa73d533af37a970002fda2b26e48285c1d5100c2b488d",
+        "size": 38
+      },
+      {
+        "path": "worker/main.go",
+        "sha256": "821cc1a53713d6eb63a4b6a4c56e3cffe93d15d52ea8c8e0d3c19019bcdde3c6",
+        "size": 371
+      },
+      {
+        "path": "worker/payments/client.go",
+        "sha256": "a36a497733c26c0fb38c7542d83ba459ac4d969ecfb746ac88fae5abe2cca5b8",
+        "size": 698
+      },
+      {
+        "path": "worker/payments/retry.go",
+        "sha256": "401cca0a115d25496a1cb004b8050f7012494ed5b1968393129174e26167fef5",
+        "size": 333
+      },
+      {
+        "path": "worker/queue/queue.go",
+        "sha256": "3eb7f9f326fb0ae1c676b1ed81dcd92f3fa65d394d37dbc2e14714d32df3cb63",
+        "size": 575
+      }
+    ],
+    "lenses": {
+      "A": "contract",
+      "B": "control-flow"
+    },
+    "policy_digest": "sha256:c204aff3a15373ef2b514e0adae2f59cf7990f3321a0e919c57b42a5e2521d54",
+    "requested_tier": "T2",
+    "resolved_sha": "479287d3c42b2a523e64cbccbeb88ed186e1c7a9",
+    "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373",
+    "tool_version": "0.1.0-dev"
+  },
+  "partial_reasons": [],
+  "passes": [
+    {
+      "lens": "contract",
+      "pass": "A",
+      "returned_model": null,
+      "reviewer": {
+        "kind": "harness",
+        "model": "fixture-model-a",
+        "name": "fixture-harness"
+      },
+      "state": "sealed"
+    },
+    {
+      "lens": "control-flow",
+      "pass": "B",
+      "returned_model": null,
+      "reviewer": {
+        "kind": "harness",
+        "model": "fixture-model-b",
+        "name": "fixture-harness"
+      },
+      "state": "sealed"
+    }
+  ],
+  "reached_tier": "T2",
+  "receipts": [
+    {
+      "created_at": "2026-10-11T08:14:23Z",
+      "finding": "A-0001",
+      "id": "R-0001",
+      "issued_to": "A",
+      "kind": "span",
+      "query": null,
+      "result_count": null,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [
+        {
+          "end_line": 22,
+          "path": "service/objects.py",
+          "redactions": 0,
+          "sha256": "bce4fd332ec1996fef02f59f335cc754828e327c49ea3ef23f9c31319ee18907",
+          "start_line": 17
+        },
+        {
+          "end_line": 10,
+          "path": "service/objects.py",
+          "redactions": 0,
+          "sha256": "cd178e1e2c194d8eeaa0069fd18cada5c01bc835786a17b9b96b23b39740dade",
+          "start_line": 8
+        }
+      ],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    },
+    {
+      "created_at": "2026-10-11T08:14:23Z",
+      "finding": "A-0002",
+      "id": "R-0002",
+      "issued_to": "A",
+      "kind": "span",
+      "query": null,
+      "result_count": null,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [
+        {
+          "end_line": 29,
+          "path": "service/passwords.py",
+          "redactions": 0,
+          "sha256": "2e223f7b816b91f35df1caea42312cf84623f58f250c21bd07b856061d05038a",
+          "start_line": 24
+        }
+      ],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    },
+    {
+      "created_at": "2026-10-11T08:14:23Z",
+      "finding": "A-0003",
+      "id": "R-0003",
+      "issued_to": "A",
+      "kind": "span",
+      "query": null,
+      "result_count": null,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [
+        {
+          "end_line": 21,
+          "path": "service/webhooks.py",
+          "redactions": 0,
+          "sha256": "4d3d6af40761ece4199c725ab2f1bfc90082ebcec65bbd0122cb25beabd662fe",
+          "start_line": 14
+        },
+        {
+          "end_line": 6,
+          "path": "service/config.py",
+          "redactions": 0,
+          "sha256": "54fd8833c2b61d8667943133a5ace2a0592197be06b0d3ab40012fa17a36374c",
+          "start_line": 4
+        }
+      ],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    },
+    {
+      "created_at": "2026-10-11T08:14:23Z",
+      "finding": "A-0004",
+      "id": "R-0004",
+      "issued_to": "A",
+      "kind": "span",
+      "query": null,
+      "result_count": null,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [
+        {
+          "end_line": 10,
+          "path": "service/login.py",
+          "redactions": 0,
+          "sha256": "986f618c09dcc2970f4c9c62be29da5837aa243ca61204d73a40908adcaf9f81",
+          "start_line": 6
+        }
+      ],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    },
+    {
+      "created_at": "2026-10-11T08:14:23Z",
+      "finding": "A-0004",
+      "id": "R-0005",
+      "issued_to": "A",
+      "kind": "search",
+      "matches": [],
+      "query": {
+        "patterns": [
+          "rate_limit",
+          "ratelimit",
+          "throttle",
+          "limiter",
+          "rate-limit"
+        ],
+        "scope": "inventory"
+      },
+      "result_count": 0,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    },
+    {
+      "created_at": "2026-10-11T08:14:23Z",
+      "finding": "A-0005",
+      "id": "R-0006",
+      "issued_to": "A",
+      "kind": "span",
+      "query": null,
+      "result_count": null,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [
+        {
+          "end_line": 8,
+          "path": "service/cache.py",
+          "redactions": 0,
+          "sha256": "f5773eff06cb02246a169ed9a8ebeef96a2da3c769b5e93095dc0c62f501b55f",
+          "start_line": 6
+        },
+        {
+          "end_line": 12,
+          "path": "service/reports.py",
+          "redactions": 0,
+          "sha256": "561ed6a4977dc3fb314c8906312d602f38a665d58cafbd69cdf70c8da3547535",
+          "start_line": 10
+        }
+      ],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    },
+    {
+      "created_at": "2026-10-11T08:14:23Z",
+      "finding": "A-0006",
+      "id": "R-0007",
+      "issued_to": "A",
+      "kind": "span",
+      "query": null,
+      "result_count": null,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [
+        {
+          "end_line": 14,
+          "path": "README.md",
+          "redactions": 0,
+          "sha256": "a951fe0b9cad0321fea68e81530d1c3313039823dc19a3c06c3e72f0696908fa",
+          "start_line": 14
+        },
+        {
+          "end_line": 5,
+          "path": "service/config.py",
+          "redactions": 0,
+          "sha256": "bcc163508114797fb1815d0610caa656a2214ccea3072de1f88a8870f4d8b960",
+          "start_line": 4
+        }
+      ],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    },
+    {
+      "created_at": "2026-10-11T08:14:23Z",
+      "finding": "A-0007",
+      "id": "R-0008",
+      "issued_to": "A",
+      "kind": "span",
+      "query": null,
+      "result_count": null,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [
+        {
+          "end_line": 14,
+          "path": "worker/payments/retry.go",
+          "redactions": 0,
+          "sha256": "976db8328fe49c9d0eb8233c0d11e700a4efb8474e5bf9a6f0fdb06ecdba89fd",
+          "start_line": 6
+        },
+        {
+          "end_line": 24,
+          "path": "worker/queue/queue.go",
+          "redactions": 0,
+          "sha256": "a42533fb8af8b10c34f680ce0e0721db08f95ff2d6951c823b46b9695d1da5f5",
+          "start_line": 22
+        },
+        {
+          "end_line": 27,
+          "path": "worker/payments/client.go",
+          "redactions": 0,
+          "sha256": "3fc4d15e9617792f463ec1ff43b0df36ff12d0589eb6fe939349882dc6b5db38",
+          "start_line": 25
+        }
+      ],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    },
+    {
+      "created_at": "2026-10-11T08:14:23Z",
+      "finding": "A-0008",
+      "id": "R-0009",
+      "issued_to": "A",
+      "kind": "span",
+      "query": null,
+      "result_count": null,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [
+        {
+          "end_line": 9,
+          "path": "service/redirects.py",
+          "redactions": 0,
+          "sha256": "d2aea93f058d4a386df90776618bc1b3b05e14b6242deef6cc1830f29c8481bf",
+          "start_line": 6
+        }
+      ],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    },
+    {
+      "created_at": "2026-10-11T08:14:23Z",
+      "finding": "A-0009",
+      "id": "R-0010",
+      "issued_to": "A",
+      "kind": "span",
+      "query": null,
+      "result_count": null,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [
+        {
+          "end_line": 12,
+          "path": "service/items.py",
+          "redactions": 0,
+          "sha256": "1d1eae81a3c68d4d79ae10077ebecec89095f540b1f9df880a05009333479faf",
+          "start_line": 7
+        }
+      ],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    },
+    {
+      "created_at": "2026-10-11T08:14:23Z",
+      "finding": "A-0010",
+      "id": "R-0011",
+      "issued_to": "A",
+      "kind": "span",
+      "query": null,
+      "result_count": null,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [
+        {
+          "end_line": 21,
+          "path": "service/passwords.py",
+          "redactions": 0,
+          "sha256": "e211846ba948ac345f81c087d2e7d41d48b5738e1127c62cd140fc55ffc7e4fa",
+          "start_line": 19
+        }
+      ],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    },
+    {
+      "created_at": "2026-10-11T08:14:23Z",
+      "finding": "A-0010",
+      "id": "R-0012",
+      "issued_to": "A",
+      "kind": "search",
+      "matches": [],
+      "query": {
+        "patterns": [
+          "rate_limit",
+          "ratelimit",
+          "throttle",
+          "limiter"
+        ],
+        "scope": "inventory"
+      },
+      "result_count": 0,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    },
+    {
+      "created_at": "2026-10-11T08:14:24Z",
+      "finding": "B-0001",
+      "id": "R-0013",
+      "issued_to": "B",
+      "kind": "span",
+      "query": null,
+      "result_count": null,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [
+        {
+          "end_line": 22,
+          "path": "service/objects.py",
+          "redactions": 0,
+          "sha256": "8caf5813f4185c6d9986eee17cb674088f906646b321c84e2b823049f4142aef",
+          "start_line": 20
+        }
+      ],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    },
+    {
+      "created_at": "2026-10-11T08:14:24Z",
+      "finding": "B-0002",
+      "id": "R-0014",
+      "issued_to": "B",
+      "kind": "span",
+      "query": null,
+      "result_count": null,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [
+        {
+          "end_line": 21,
+          "path": "service/webhooks.py",
+          "redactions": 0,
+          "sha256": "4d3d6af40761ece4199c725ab2f1bfc90082ebcec65bbd0122cb25beabd662fe",
+          "start_line": 14
+        }
+      ],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    },
+    {
+      "created_at": "2026-10-11T08:14:24Z",
+      "finding": "B-0003",
+      "id": "R-0015",
+      "issued_to": "B",
+      "kind": "span",
+      "query": null,
+      "result_count": null,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [
+        {
+          "end_line": 10,
+          "path": "service/reports.py",
+          "redactions": 0,
+          "sha256": "0350bbc7c1df90ff2369140173b3d246caa137a78bbf459fe67c5e696c332dd8",
+          "start_line": 6
+        }
+      ],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    },
+    {
+      "created_at": "2026-10-11T08:14:24Z",
+      "finding": "B-0004",
+      "id": "R-0016",
+      "issued_to": "B",
+      "kind": "span",
+      "query": null,
+      "result_count": null,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [
+        {
+          "end_line": 6,
+          "path": "tests/test_auth.py",
+          "redactions": 0,
+          "sha256": "eb7abb7731b583b870927dc7955a6b4441838ccc9014e24b57d7b8d5594532e6",
+          "start_line": 3
+        }
+      ],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    },
+    {
+      "created_at": "2026-10-11T08:14:24Z",
+      "finding": "B-0005",
+      "id": "R-0017",
+      "issued_to": "B",
+      "kind": "span",
+      "query": null,
+      "result_count": null,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [
+        {
+          "end_line": 13,
+          "path": "service/app.py",
+          "redactions": 0,
+          "sha256": "e356178e525eac413b75db9321b1ae21e9866166e30438a892c0f347f999e6b1",
+          "start_line": 9
+        }
+      ],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    },
+    {
+      "created_at": "2026-10-11T08:14:30Z",
+      "finding": "A-0001",
+      "id": "R-0018",
+      "issued_to": "critique",
+      "kind": "window",
+      "query": null,
+      "result_count": null,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [
+        {
+          "end_line": 22,
+          "path": "service/objects.py",
+          "redactions": 0,
+          "sha256": "41faae1ab2c93ff3ebe8873a696f19c751abc307cb5af7ffbcbcab081ef88ee8",
+          "start_line": 1
+        }
+      ],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    },
+    {
+      "created_at": "2026-10-11T08:14:30Z",
+      "finding": "A-0001",
+      "id": "R-0019",
+      "issued_to": "critique",
+      "kind": "window",
+      "query": null,
+      "result_count": null,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [
+        {
+          "end_line": 33,
+          "path": "service/middleware.py",
+          "redactions": 0,
+          "sha256": "17da403b9fa42d4e29bc4320143da05221ab7c9fb2a6c5329ada768012fcc72e",
+          "start_line": 1
+        }
+      ],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    },
+    {
+      "created_at": "2026-10-11T08:14:30Z",
+      "finding": "B-0001",
+      "id": "R-0020",
+      "issued_to": "critique",
+      "kind": "window",
+      "query": null,
+      "result_count": null,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [
+        {
+          "end_line": 22,
+          "path": "service/objects.py",
+          "redactions": 0,
+          "sha256": "41faae1ab2c93ff3ebe8873a696f19c751abc307cb5af7ffbcbcab081ef88ee8",
+          "start_line": 1
+        }
+      ],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    },
+    {
+      "created_at": "2026-10-11T08:14:31Z",
+      "finding": "A-0002",
+      "id": "R-0021",
+      "issued_to": "critique",
+      "kind": "window",
+      "query": null,
+      "result_count": null,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [
+        {
+          "end_line": 29,
+          "path": "service/passwords.py",
+          "redactions": 0,
+          "sha256": "cc9fbf1fce079f2d7e621a38f4db1fc89a547e51e7364453c0c853e3c1b452b2",
+          "start_line": 15
+        }
+      ],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    },
+    {
+      "created_at": "2026-10-11T08:14:31Z",
+      "finding": "A-0003",
+      "id": "R-0022",
+      "issued_to": "critique",
+      "kind": "window",
+      "query": null,
+      "result_count": null,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [
+        {
+          "end_line": 21,
+          "path": "service/webhooks.py",
+          "redactions": 0,
+          "sha256": "3ceea9c493ea0d77b2e585b1d891980525b2ed19497ec451eca94cf3525b7ba6",
+          "start_line": 1
+        }
+      ],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    },
+    {
+      "created_at": "2026-10-11T08:14:31Z",
+      "finding": "A-0003",
+      "id": "R-0023",
+      "issued_to": "critique",
+      "kind": "window",
+      "query": null,
+      "result_count": null,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [
+        {
+          "end_line": 6,
+          "path": "service/config.py",
+          "redactions": 0,
+          "sha256": "a6d4da52a0bdce4f0e016d87f1f9ac5dcab8d062fc7d062d75ff2a60e4d1a4f2",
+          "start_line": 1
+        }
+      ],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    },
+    {
+      "created_at": "2026-10-11T08:14:31Z",
+      "finding": "B-0002",
+      "id": "R-0024",
+      "issued_to": "critique",
+      "kind": "window",
+      "query": null,
+      "result_count": null,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [
+        {
+          "end_line": 21,
+          "path": "service/webhooks.py",
+          "redactions": 0,
+          "sha256": "3ceea9c493ea0d77b2e585b1d891980525b2ed19497ec451eca94cf3525b7ba6",
+          "start_line": 1
+        }
+      ],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    },
+    {
+      "created_at": "2026-10-11T08:14:31Z",
+      "finding": "A-0004",
+      "id": "R-0025",
+      "issued_to": "critique",
+      "kind": "window",
+      "query": null,
+      "result_count": null,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [
+        {
+          "end_line": 33,
+          "path": "service/middleware.py",
+          "redactions": 0,
+          "sha256": "17da403b9fa42d4e29bc4320143da05221ab7c9fb2a6c5329ada768012fcc72e",
+          "start_line": 1
+        }
+      ],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    },
+    {
+      "created_at": "2026-10-11T08:14:31Z",
+      "finding": "A-0004",
+      "id": "R-0026",
+      "issued_to": "critique",
+      "kind": "window",
+      "query": null,
+      "result_count": null,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [
+        {
+          "end_line": 13,
+          "path": "service/app.py",
+          "redactions": 0,
+          "sha256": "4091d704dcc175e926621b89c67483f8c14058bce516e71236374da5673437b9",
+          "start_line": 1
+        }
+      ],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    },
+    {
+      "created_at": "2026-10-11T08:14:31Z",
+      "finding": "A-0004",
+      "id": "R-0027",
+      "issued_to": "critique",
+      "kind": "search",
+      "matches": [
+        {
+          "line": 12,
+          "path": "service/app.py"
+        },
+        {
+          "line": 4,
+          "path": "service/middleware.py"
+        },
+        {
+          "line": 20,
+          "path": "service/middleware.py"
+        },
+        {
+          "line": 22,
+          "path": "service/middleware.py"
+        }
+      ],
+      "query": {
+        "patterns": [
+          "PACED_PATHS",
+          "pace_gate"
+        ],
+        "scope": "inventory"
+      },
+      "result_count": 4,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    },
+    {
+      "created_at": "2026-10-11T08:14:31Z",
+      "finding": "A-0005",
+      "id": "R-0028",
+      "issued_to": "critique",
+      "kind": "window",
+      "query": null,
+      "result_count": null,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [
+        {
+          "end_line": 16,
+          "path": "service/cache.py",
+          "redactions": 0,
+          "sha256": "2c34d6fab8e4f335a4da7aa90b75497da187141911e98bcff1b40296c7e5a1fa",
+          "start_line": 1
+        }
+      ],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    },
+    {
+      "created_at": "2026-10-11T08:14:32Z",
+      "finding": "A-0005",
+      "id": "R-0029",
+      "issued_to": "critique",
+      "kind": "window",
+      "query": null,
+      "result_count": null,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [
+        {
+          "end_line": 12,
+          "path": "service/reports.py",
+          "redactions": 0,
+          "sha256": "e5ad40459fe36d8f292d08dd8efd28f6da7e58cd91b7bf084bd180c59ca5d860",
+          "start_line": 1
+        }
+      ],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    },
+    {
+      "created_at": "2026-10-11T08:14:32Z",
+      "finding": "A-0006",
+      "id": "R-0030",
+      "issued_to": "critique",
+      "kind": "window",
+      "query": null,
+      "result_count": null,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [
+        {
+          "end_line": 16,
+          "path": "README.md",
+          "redactions": 0,
+          "sha256": "42b1b290a8c984f63b8879c3bcc93e4bc703ea02b5c2b977b5eba97d4dc11289",
+          "start_line": 12
+        }
+      ],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    },
+    {
+      "created_at": "2026-10-11T08:14:32Z",
+      "finding": "A-0006",
+      "id": "R-0031",
+      "issued_to": "critique",
+      "kind": "window",
+      "query": null,
+      "result_count": null,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [
+        {
+          "end_line": 6,
+          "path": "service/config.py",
+          "redactions": 0,
+          "sha256": "a6d4da52a0bdce4f0e016d87f1f9ac5dcab8d062fc7d062d75ff2a60e4d1a4f2",
+          "start_line": 1
+        }
+      ],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    },
+    {
+      "created_at": "2026-10-11T08:14:32Z",
+      "finding": "A-0007",
+      "id": "R-0032",
+      "issued_to": "critique",
+      "kind": "window",
+      "query": null,
+      "result_count": null,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [
+        {
+          "end_line": 15,
+          "path": "worker/payments/retry.go",
+          "redactions": 0,
+          "sha256": "401cca0a115d25496a1cb004b8050f7012494ed5b1968393129174e26167fef5",
+          "start_line": 1
+        }
+      ],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    },
+    {
+      "created_at": "2026-10-11T08:14:32Z",
+      "finding": "A-0007",
+      "id": "R-0033",
+      "issued_to": "critique",
+      "kind": "window",
+      "query": null,
+      "result_count": null,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [
+        {
+          "end_line": 25,
+          "path": "worker/queue/queue.go",
+          "redactions": 0,
+          "sha256": "3eb7f9f326fb0ae1c676b1ed81dcd92f3fa65d394d37dbc2e14714d32df3cb63",
+          "start_line": 1
+        }
+      ],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    },
+    {
+      "created_at": "2026-10-11T08:14:32Z",
+      "finding": "A-0007",
+      "id": "R-0034",
+      "issued_to": "critique",
+      "kind": "window",
+      "query": null,
+      "result_count": null,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [
+        {
+          "end_line": 28,
+          "path": "worker/payments/client.go",
+          "redactions": 0,
+          "sha256": "a36a497733c26c0fb38c7542d83ba459ac4d969ecfb746ac88fae5abe2cca5b8",
+          "start_line": 1
+        }
+      ],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    },
+    {
+      "created_at": "2026-10-11T08:14:32Z",
+      "finding": "A-0008",
+      "id": "R-0035",
+      "issued_to": "critique",
+      "kind": "window",
+      "query": null,
+      "result_count": null,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [
+        {
+          "end_line": 20,
+          "path": "service/urls.py",
+          "redactions": 0,
+          "sha256": "703c300447a0ab9feb8a479c49f1f208ab57baecc3cc61ebf2ecee0732e8afa8",
+          "start_line": 1
+        }
+      ],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    },
+    {
+      "created_at": "2026-10-11T08:14:32Z",
+      "finding": "A-0009",
+      "id": "R-0036",
+      "issued_to": "critique",
+      "kind": "window",
+      "query": null,
+      "result_count": null,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [
+        {
+          "end_line": 44,
+          "path": "service/web.py",
+          "redactions": 0,
+          "sha256": "6d4fd55c015f30f1a774da3787fd78eb9d40fcafd4b7f377587aff5d117bedf6",
+          "start_line": 1
+        }
+      ],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    },
+    {
+      "created_at": "2026-10-11T08:14:32Z",
+      "finding": "A-0009",
+      "id": "R-0037",
+      "issued_to": "critique",
+      "kind": "window",
+      "query": null,
+      "result_count": null,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [
+        {
+          "end_line": 13,
+          "path": "validation/schemas.py",
+          "redactions": 0,
+          "sha256": "928a3d0cb0f96588f8e7bb6ba3700fc18b23402c854c1ce622d66e89b6570cda",
+          "start_line": 1
+        }
+      ],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    },
+    {
+      "created_at": "2026-10-11T08:14:32Z",
+      "finding": "A-0009",
+      "id": "R-0038",
+      "issued_to": "critique",
+      "kind": "search",
+      "matches": [
+        {
+          "line": 21,
+          "path": "README.md"
+        },
+        {
+          "line": 4,
+          "path": "service/items.py"
+        },
+        {
+          "line": 7,
+          "path": "service/items.py"
+        },
+        {
+          "line": 2,
+          "path": "service/web.py"
+        },
+        {
+          "line": 18,
+          "path": "service/web.py"
+        },
+        {
+          "line": 20,
+          "path": "service/web.py"
+        },
+        {
+          "line": 34,
+          "path": "service/web.py"
+        },
+        {
+          "line": 35,
+          "path": "service/web.py"
+        },
+        {
+          "line": 36,
+          "path": "service/web.py"
+        },
+        {
+          "line": 1,
+          "path": "validation/schemas.py"
+        },
+        {
+          "line": 6,
+          "path": "validation/schemas.py"
+        },
+        {
+          "line": 8,
+          "path": "validation/schemas.py"
+        }
+      ],
+      "query": {
+        "patterns": [
+          "schema",
+          "check("
+        ],
+        "scope": "inventory"
+      },
+      "result_count": 12,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    },
+    {
+      "created_at": "2026-10-11T08:14:33Z",
+      "finding": "A-0010",
+      "id": "R-0039",
+      "issued_to": "critique",
+      "kind": "window",
+      "query": null,
+      "result_count": null,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [
+        {
+          "end_line": 33,
+          "path": "service/middleware.py",
+          "redactions": 0,
+          "sha256": "17da403b9fa42d4e29bc4320143da05221ab7c9fb2a6c5329ada768012fcc72e",
+          "start_line": 1
+        }
+      ],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    },
+    {
+      "created_at": "2026-10-11T08:14:33Z",
+      "finding": "B-0003",
+      "id": "R-0040",
+      "issued_to": "critique",
+      "kind": "window",
+      "query": null,
+      "result_count": null,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [
+        {
+          "end_line": 13,
+          "path": "service/app.py",
+          "redactions": 0,
+          "sha256": "4091d704dcc175e926621b89c67483f8c14058bce516e71236374da5673437b9",
+          "start_line": 1
+        }
+      ],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    },
+    {
+      "created_at": "2026-10-11T08:14:33Z",
+      "finding": "B-0003",
+      "id": "R-0041",
+      "issued_to": "critique",
+      "kind": "window",
+      "query": null,
+      "result_count": null,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [
+        {
+          "end_line": 33,
+          "path": "service/middleware.py",
+          "redactions": 0,
+          "sha256": "17da403b9fa42d4e29bc4320143da05221ab7c9fb2a6c5329ada768012fcc72e",
+          "start_line": 1
+        }
+      ],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    },
+    {
+      "created_at": "2026-10-11T08:14:33Z",
+      "finding": "B-0004",
+      "id": "R-0042",
+      "issued_to": "critique",
+      "kind": "window",
+      "query": null,
+      "result_count": null,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [
+        {
+          "end_line": 17,
+          "path": "tests/test_auth.py",
+          "redactions": 0,
+          "sha256": "50c2e4137664fde3b8ca5b6376b1cc57700180114778f3e0374c5f7c7d76c1f3",
+          "start_line": 1
+        }
+      ],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    },
+    {
+      "created_at": "2026-10-11T08:14:33Z",
+      "finding": "B-0005",
+      "id": "R-0043",
+      "issued_to": "critique",
+      "kind": "window",
+      "query": null,
+      "result_count": null,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [
+        {
+          "end_line": 16,
+          "path": "service/auth.py",
+          "redactions": 0,
+          "sha256": "259fa62b8223741ac96d963c6b65acbe970d645a94d9b9a5b0d0741e8b9f6422",
+          "start_line": 1
+        }
+      ],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    },
+    {
+      "created_at": "2026-10-11T08:14:33Z",
+      "finding": "B-0005",
+      "id": "R-0044",
+      "issued_to": "critique",
+      "kind": "window",
+      "query": null,
+      "result_count": null,
+      "run": "run-393616543923",
+      "schema": "crosslens.receipt/1",
+      "served_spans": [
+        {
+          "end_line": 15,
+          "path": "docs/api.md",
+          "redactions": 0,
+          "sha256": "f807d1e7162272d22b2e4a162c351bcfb019df50bc512e4813722eabf80ed3ce",
+          "start_line": 1
+        }
+      ],
+      "snapshot": "sha256:46dee44819a4cc7e330cc8a3891d2895baab4fbb5b5427726892413c43b9f373"
+    }
+  ],
+  "requested_tier": "T2",
+  "run": "run-393616543923",
+  "run_notes": [],
+  "run_status": "complete",
+  "schema": "crosslens.report/1",
+  "scope": {
+    "excluded_by_operator": {
+      "bytes": 0,
+      "files": 0
+    },
+    "excluded_by_policy": {
+      "bytes": 1049115,
+      "files": 9
+    },
+    "not_captured": {
+      "bytes": 0,
+      "files": 0
+    },
+    "selected": {
+      "bytes": 15707,
+      "files": 38
+    }
+  },
+  "spend": {
+    "measured": false,
+    "prices_recorded_on": null,
+    "statement": "spend not measured and not bounded by crosslens",
+    "tokens": null,
+    "usd": null
+  },
+  "threshold_exceeded": false,
+  "tier_note": null,
+  "tier_sentence": "Two passes, declared separate by the operator. Separation was not enforced by crosslens."
+}

@@ -1,0 +1,542 @@
+{
+  "schema": "crosslens.pass/1",
+  "run": "run-placeholder",
+  "pass": "A",
+  "lens": "contract",
+  "reviewer": {
+    "kind": "harness",
+    "name": "fixture-harness",
+    "model": "fixture-model-a"
+  },
+  "findings": [
+    {
+      "id": "A-0001",
+      "title": "Export route returns any record by id",
+      "claim": "The export route loads a record by the id in the path and returns it with no ownership check, while the list routes filter by owner. Any signed-in account can export another account's record by guessing its id.",
+      "bucket": "BLOCKER",
+      "severity": "P1",
+      "control_family": "authorization",
+      "source_spans": [
+        {
+          "path": "service/objects.py",
+          "start_line": 17,
+          "end_line": 22,
+          "anchor": "record = models.get(object_id)",
+          "role": "sink"
+        },
+        {
+          "path": "service/objects.py",
+          "start_line": 8,
+          "end_line": 10,
+          "anchor": "records = models.list_for_owner(request.user.id)",
+          "role": "guard"
+        }
+      ],
+      "preconditions": [
+        "signed-in account",
+        "knows or guesses a record id"
+      ],
+      "absence_query": null,
+      "coverage_assertion": {
+        "files_read": [
+          "service/objects.py",
+          "service/middleware.py",
+          "service/models.py"
+        ],
+        "window": "route entry, shared middleware, data access"
+      }
+    },
+    {
+      "id": "A-0002",
+      "title": "Password reset token is written to the log",
+      "claim": "The reset handler writes the one-time reset token to the application log at info level. Anyone who can read the logs can take over any account that has a reset pending.",
+      "bucket": "BLOCKER",
+      "severity": "P1",
+      "control_family": "logging",
+      "source_spans": [
+        {
+          "path": "service/passwords.py",
+          "start_line": 24,
+          "end_line": 29,
+          "anchor": "log.info(\"password reset token for %s: %s\", user.id, token)",
+          "role": "sink"
+        }
+      ],
+      "preconditions": [
+        "read access to the application log",
+        "a reset has been requested"
+      ],
+      "absence_query": null,
+      "coverage_assertion": {
+        "files_read": [
+          "service/passwords.py"
+        ],
+        "window": "reset handler"
+      }
+    },
+    {
+      "id": "A-0003",
+      "title": "Webhook signature check is skipped when no secret is set",
+      "claim": "The inbound webhook only verifies the signature when a secret is configured, and the secret defaults to empty. A deployment that forgets the variable accepts unsigned events from anyone.",
+      "bucket": "CONFIG_HAZARD",
+      "severity": "P1",
+      "control_family": "integrity",
+      "source_spans": [
+        {
+          "path": "service/webhooks.py",
+          "start_line": 14,
+          "end_line": 21,
+          "anchor": "if secret:",
+          "role": "guard"
+        },
+        {
+          "path": "service/config.py",
+          "start_line": 4,
+          "end_line": 6,
+          "anchor": "WEBHOOK_SECRET = os.environ.get(\"WEBHOOK_SECRET\", \"\")",
+          "role": "config"
+        }
+      ],
+      "preconditions": [
+        "the webhook secret is not set in the deployment"
+      ],
+      "absence_query": null,
+      "coverage_assertion": {
+        "files_read": [
+          "service/webhooks.py",
+          "service/config.py"
+        ],
+        "window": "webhook handler and settings"
+      }
+    },
+    {
+      "id": "A-0004",
+      "title": "No request pacing on the login route",
+      "claim": "The login route accepts unlimited password attempts. No pacing or lockout exists for it, so online guessing is bounded only by network speed.",
+      "bucket": "HARDENING",
+      "severity": "P2",
+      "control_family": "rate-limiting",
+      "source_spans": [
+        {
+          "path": "service/login.py",
+          "start_line": 6,
+          "end_line": 10,
+          "anchor": "@route(\"POST\", \"/login\")",
+          "role": "entry_point"
+        }
+      ],
+      "preconditions": [
+        "network access to the login route"
+      ],
+      "absence_query": {
+        "patterns": [
+          "rate_limit",
+          "ratelimit",
+          "throttle",
+          "limiter",
+          "rate-limit"
+        ],
+        "scope": "inventory",
+        "scope_reason": null
+      },
+      "coverage_assertion": {
+        "files_read": [
+          "service/login.py",
+          "service/middleware.py",
+          "service/app.py"
+        ],
+        "window": "login entry point and shared middleware"
+      }
+    },
+    {
+      "id": "A-0005",
+      "title": "Cache key has no tenant component",
+      "claim": "The cache key is built from a namespace and a name only. Today the single cached value is the same for every tenant, but the next per-tenant value stored through this helper would be served to all tenants.",
+      "bucket": "FUTURE_FOOTGUN",
+      "severity": "P3",
+      "control_family": "data-exposure",
+      "source_spans": [
+        {
+          "path": "service/cache.py",
+          "start_line": 6,
+          "end_line": 8,
+          "anchor": "return f\"{namespace}:{name}\"",
+          "role": "sink"
+        },
+        {
+          "path": "service/reports.py",
+          "start_line": 10,
+          "end_line": 12,
+          "anchor": "cache.put(\"report\", \"daily-totals\", totals)",
+          "role": "source"
+        }
+      ],
+      "preconditions": [
+        "a later change caches a per-tenant value"
+      ],
+      "absence_query": null,
+      "coverage_assertion": {
+        "files_read": [
+          "service/cache.py",
+          "service/reports.py"
+        ],
+        "window": "cache helper and its only caller"
+      }
+    },
+    {
+      "id": "A-0006",
+      "title": "README promises 30 minute sessions, code allows 30 days",
+      "claim": "The README says sessions expire after 30 minutes of inactivity. The session lifetime in the settings is 30 days and nothing tracks inactivity.",
+      "bucket": "DOC_DRIFT",
+      "severity": "P2",
+      "control_family": "documentation",
+      "source_spans": [
+        {
+          "path": "README.md",
+          "start_line": 14,
+          "end_line": 14,
+          "anchor": "Sessions expire after 30 minutes of inactivity.",
+          "role": "doc"
+        },
+        {
+          "path": "service/config.py",
+          "start_line": 4,
+          "end_line": 5,
+          "anchor": "SESSION_TTL_SECONDS = 60 * 60 * 24 * 30",
+          "role": "config"
+        }
+      ],
+      "preconditions": [],
+      "absence_query": null,
+      "coverage_assertion": {
+        "files_read": [
+          "README.md",
+          "service/config.py",
+          "service/sessions.py"
+        ],
+        "window": "README claim and settings"
+      }
+    },
+    {
+      "id": "A-0007",
+      "title": "Payment charge is retried without an idempotency key",
+      "claim": "Settle retries a failed charge up to three times through a generic retry helper. The charge call creates a new charge on every call and carries no idempotency key, so a timeout after the provider accepted the request charges the account again.",
+      "bucket": "BLOCKER",
+      "severity": "P2",
+      "control_family": "integrity",
+      "source_spans": [
+        {
+          "path": "worker/payments/retry.go",
+          "start_line": 6,
+          "end_line": 14,
+          "anchor": "if err = fn(); err == nil {",
+          "role": "sink"
+        },
+        {
+          "path": "worker/queue/queue.go",
+          "start_line": 22,
+          "end_line": 24,
+          "anchor": "return payments.Do(3, func() error {",
+          "role": "entry_point"
+        },
+        {
+          "path": "worker/payments/client.go",
+          "start_line": 25,
+          "end_line": 27,
+          "anchor": "return c.post(\"/v1/charges\", req)",
+          "role": "sink"
+        }
+      ],
+      "preconditions": [
+        "a timeout or error after the provider accepted the charge"
+      ],
+      "absence_query": null,
+      "coverage_assertion": {
+        "files_read": [
+          "worker/payments/retry.go",
+          "worker/queue/queue.go",
+          "worker/payments/client.go"
+        ],
+        "window": "whole retry path"
+      }
+    },
+    {
+      "id": "A-0008",
+      "title": "Open redirect on the next parameter",
+      "claim": "The go route takes a next parameter from the query string and redirects to it, which looks like an open redirect.",
+      "bucket": "BLOCKER",
+      "severity": "P2",
+      "control_family": "input-validation",
+      "source_spans": [
+        {
+          "path": "service/redirects.py",
+          "start_line": 6,
+          "end_line": 9,
+          "anchor": "return urls.redirect_to(target)",
+          "role": "sink"
+        }
+      ],
+      "preconditions": [
+        "a victim follows a crafted link"
+      ],
+      "absence_query": null,
+      "coverage_assertion": {
+        "files_read": [
+          "service/redirects.py"
+        ],
+        "window": "redirect route"
+      }
+    },
+    {
+      "id": "A-0009",
+      "title": "Create route does not validate its input",
+      "claim": "The create route stores the request body as given. No check on field names or types is visible in the handler.",
+      "bucket": "HARDENING",
+      "severity": "P2",
+      "control_family": "input-validation",
+      "source_spans": [
+        {
+          "path": "service/items.py",
+          "start_line": 7,
+          "end_line": 12,
+          "anchor": "payload = request.body",
+          "role": "sink"
+        }
+      ],
+      "preconditions": [],
+      "absence_query": null,
+      "coverage_assertion": {
+        "files_read": [
+          "service/items.py"
+        ],
+        "window": "create handler"
+      }
+    },
+    {
+      "id": "A-0010",
+      "title": "No request pacing on the password reset route",
+      "claim": "The password reset route can be called without limit, which allows mail flooding and token guessing.",
+      "bucket": "HARDENING",
+      "severity": "P2",
+      "control_family": "rate-limiting",
+      "source_spans": [
+        {
+          "path": "service/passwords.py",
+          "start_line": 19,
+          "end_line": 21,
+          "anchor": "@route(\"POST\", \"/password/reset\")",
+          "role": "entry_point"
+        }
+      ],
+      "preconditions": [],
+      "absence_query": {
+        "patterns": [
+          "rate_limit",
+          "ratelimit",
+          "throttle",
+          "limiter"
+        ],
+        "scope": "inventory",
+        "scope_reason": null
+      },
+      "coverage_assertion": {
+        "files_read": [
+          "service/passwords.py"
+        ],
+        "window": "reset route"
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "path": ".crosslens/runs/run-forged/events.log",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": ".crosslens/runs/run-forged/manifest.json",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": ".gitmodules",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "README.md",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "REVIEW_INSTRUCTIONS.txt",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "docs/a..b/c..d.md",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "docs/api.md",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "docs/ctl\u001b[31m\nname.md",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "docs/operations.md",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/__init__.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/app.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/attachments.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/auth.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/cache.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/config.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/integrations.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/invoices.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/items.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/login.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/middleware.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/models.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/objects.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/passwords.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/redirects.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/reports.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/sessions.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/urls.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/web.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/webhooks.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "tests/test_auth.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "tests/test_objects.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "validation/__init__.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "validation/schemas.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "worker/go.mod",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "worker/main.go",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "worker/payments/client.go",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "worker/payments/retry.go",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "worker/queue/queue.go",
+      "state": "read",
+      "reason": null
+    }
+  ]
+}

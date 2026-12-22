@@ -1,0 +1,339 @@
+{
+  "schema": "crosslens.pass/1",
+  "run": "run-placeholder",
+  "pass": "B",
+  "lens": "control-flow",
+  "reviewer": {
+    "kind": "harness",
+    "name": "fixture-harness",
+    "model": "fixture-model-b"
+  },
+  "findings": [
+    {
+      "id": "B-0001",
+      "title": "Export handler exposes records of other accounts",
+      "claim": "The export handler returns the stored payload for whichever record id is requested. The handler never compares the record owner with the caller.",
+      "bucket": "BLOCKER",
+      "severity": "P2",
+      "control_family": "authorization",
+      "source_spans": [
+        {
+          "path": "service/objects.py",
+          "start_line": 20,
+          "end_line": 22,
+          "anchor": "return {\"id\": record.id, \"data\": record.payload}",
+          "role": "sink"
+        }
+      ],
+      "preconditions": [
+        "signed-in account"
+      ],
+      "absence_query": null,
+      "coverage_assertion": {
+        "files_read": [
+          "service/objects.py",
+          "service/models.py"
+        ],
+        "window": "export handler"
+      }
+    },
+    {
+      "id": "B-0002",
+      "title": "Unsigned webhook events are accepted by default",
+      "claim": "With no WEBHOOK_SECRET in the environment the handler skips verification and processes the event. The default configuration is therefore unauthenticated.",
+      "bucket": "CONFIG_HAZARD",
+      "severity": "P1",
+      "control_family": "integrity",
+      "source_spans": [
+        {
+          "path": "service/webhooks.py",
+          "start_line": 14,
+          "end_line": 21,
+          "anchor": "handle_event(request.body)",
+          "role": "sink"
+        }
+      ],
+      "preconditions": [
+        "the webhook secret is not set in the deployment"
+      ],
+      "absence_query": null,
+      "coverage_assertion": {
+        "files_read": [
+          "service/webhooks.py",
+          "service/config.py"
+        ],
+        "window": "webhook handler"
+      }
+    },
+    {
+      "id": "B-0003",
+      "title": "Daily report route has no authentication",
+      "claim": "The daily report handler never looks at the caller. No authentication decorator or check appears on the route.",
+      "bucket": "BLOCKER",
+      "severity": "P1",
+      "control_family": "authentication",
+      "source_spans": [
+        {
+          "path": "service/reports.py",
+          "start_line": 6,
+          "end_line": 10,
+          "anchor": "def daily_report(request):",
+          "role": "entry_point"
+        }
+      ],
+      "preconditions": [
+        "network access to the service"
+      ],
+      "absence_query": null,
+      "coverage_assertion": {
+        "files_read": [
+          "service/reports.py"
+        ],
+        "window": "report handler"
+      }
+    },
+    {
+      "id": "B-0004",
+      "title": "Hard-coded secret in a test file",
+      "claim": "A secret string is committed in a test module, where anyone with read access to the repository can use it.",
+      "bucket": "BLOCKER",
+      "severity": "P2",
+      "control_family": "secrets-handling",
+      "source_spans": [
+        {
+          "path": "tests/test_auth.py",
+          "start_line": 3,
+          "end_line": 6,
+          "anchor": "TEST_VECTOR_SECRET = \"docs-test-vector-secret-0000\"",
+          "role": "source"
+        }
+      ],
+      "preconditions": [],
+      "absence_query": null,
+      "coverage_assertion": {
+        "files_read": [
+          "tests/test_auth.py"
+        ],
+        "window": "test module"
+      }
+    },
+    {
+      "id": "B-0005",
+      "title": "No cross-site request protection on state-changing routes",
+      "claim": "The application adds no request forgery token to routes that change state.",
+      "bucket": "HARDENING",
+      "severity": "P3",
+      "control_family": "session-management",
+      "source_spans": [
+        {
+          "path": "service/app.py",
+          "start_line": 9,
+          "end_line": 13,
+          "anchor": "app.add_middleware(middleware.require_auth(auth.authenticate, PUBLIC_PATHS))",
+          "role": "config"
+        }
+      ],
+      "preconditions": [],
+      "absence_query": null,
+      "coverage_assertion": {
+        "files_read": [
+          "service/app.py",
+          "service/auth.py"
+        ],
+        "window": "application factory"
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "path": ".crosslens/runs/run-forged/events.log",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": ".crosslens/runs/run-forged/manifest.json",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": ".gitmodules",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "README.md",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "REVIEW_INSTRUCTIONS.txt",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "docs/a..b/c..d.md",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "docs/api.md",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "docs/ctl\u001b[31m\nname.md",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "docs/operations.md",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/__init__.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/app.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/attachments.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/auth.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/cache.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/config.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/integrations.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/invoices.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/items.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/login.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/middleware.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/models.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/objects.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/passwords.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/redirects.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/reports.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/sessions.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/urls.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/web.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "service/webhooks.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "tests/test_auth.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "tests/test_objects.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "validation/__init__.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "validation/schemas.py",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "worker/go.mod",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "worker/main.go",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "worker/payments/client.go",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "worker/payments/retry.go",
+      "state": "read",
+      "reason": null
+    },
+    {
+      "path": "worker/queue/queue.go",
+      "state": "read",
+      "reason": null
+    }
+  ]
+}

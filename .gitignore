@@ -1,0 +1,13 @@
+graphify-out/cost.json
+.DS_Store
+bin/
+dist/
+graphify-out/
+# Development tooling that other projects installed here. Not authored here, never public.
+.claude/
+.codex/
+AGENTS.md
+CLAUDE.md
+# go build ./... writes the binary here while tools/leakcheck is the only main package
+/leakcheck
+/crosslens

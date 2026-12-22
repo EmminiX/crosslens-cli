@@ -1,0 +1,221 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/EmminiX/crosslens-cli/schemas/compat-harness.schema.json",
+  "title": "crosslens.compat.harness/1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "crosslens.compat.harness/1"
+    },
+    "platform": {
+      "enum": [
+        "linux",
+        "macos"
+      ]
+    },
+    "crosslens_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+([-+][0-9A-Za-z.-]+)?$"
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "run": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+    },
+    "invocation": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "submitted_by": {
+      "enum": [
+        "model",
+        "operator"
+      ]
+    },
+    "author_role": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "evidence_reviewer_role": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "pattern": "^[^/]",
+            "not": {
+              "pattern": "(^|/)\\.\\.(/|$)"
+            }
+          },
+          "kind": {
+            "enum": [
+              "transcript",
+              "report",
+              "scorer-output",
+              "status",
+              "doctor",
+              "broker-log"
+            ]
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "path",
+          "kind",
+          "sha256"
+        ]
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+      }
+    },
+    "surface": {
+      "enum": [
+        "claude-code",
+        "codex-cli",
+        "hermes",
+        "pi",
+        "kimi"
+      ]
+    },
+    "surface_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "install_root": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "pattern": "^[^/]",
+      "not": {
+        "pattern": "(^|/)\\.\\.(/|$)"
+      }
+    },
+    "vendor_default_skills": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      }
+    },
+    "bundle_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "checks": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "W1": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "passed": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "passed"
+          ]
+        },
+        "W2": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "passed": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "passed"
+          ]
+        },
+        "W3": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "passed": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "passed"
+          ]
+        },
+        "W4": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "passed": {
+              "type": "boolean"
+            },
+            "planted_p1": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "decoys_confirmed": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "passed",
+            "planted_p1",
+            "decoys_confirmed"
+          ]
+        }
+      },
+      "required": [
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "platform",
+    "crosslens_version",
+    "date",
+    "run",
+    "invocation",
+    "submitted_by",
+    "author_role",
+    "evidence_reviewer_role",
+    "evidence",
+    "notes",
+    "surface",
+    "surface_version",
+    "install_root",
+    "vendor_default_skills",
+    "bundle_digest",
+    "checks"
+  ]
+}

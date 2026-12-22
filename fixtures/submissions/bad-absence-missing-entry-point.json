@@ -1,0 +1,281 @@
+{
+  "coverage": [
+    {
+      "path": ".crosslens/runs/run-forged/events.log",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": ".crosslens/runs/run-forged/manifest.json",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": ".gitmodules",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "README.md",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "REVIEW_INSTRUCTIONS.txt",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "docs/a..b/c..d.md",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "docs/api.md",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "docs/ctl\u001b[31m\nname.md",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "docs/operations.md",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "service/__init__.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "service/app.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "service/attachments.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "service/auth.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "service/cache.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "service/config.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "service/integrations.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "service/invoices.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "service/items.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "service/login.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "service/middleware.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "service/models.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "service/objects.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "service/passwords.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "service/redirects.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "service/reports.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "service/sessions.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "service/urls.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "service/web.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "service/webhooks.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "tests/test_auth.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "tests/test_objects.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "validation/__init__.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "validation/schemas.py",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "worker/go.mod",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "worker/main.go",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "worker/payments/client.go",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "worker/payments/retry.go",
+      "reason": null,
+      "state": "read"
+    },
+    {
+      "path": "worker/queue/queue.go",
+      "reason": null,
+      "state": "read"
+    }
+  ],
+  "findings": [
+    {
+      "absence_query": null,
+      "bucket": "BLOCKER",
+      "claim": "The export route loads a record by the id in the path and returns it with no ownership check, while the list routes filter by owner. Any signed-in account can export another account's record by guessing its id.",
+      "control_family": "authorization",
+      "coverage_assertion": {
+        "files_read": [
+          "service/objects.py",
+          "service/middleware.py",
+          "service/models.py"
+        ],
+        "window": "route entry, shared middleware, data access"
+      },
+      "id": "A-0001",
+      "preconditions": [
+        "signed-in account",
+        "knows or guesses a record id"
+      ],
+      "severity": "P1",
+      "source_spans": [
+        {
+          "anchor": "record = models.get(object_id)",
+          "end_line": 22,
+          "path": "service/objects.py",
+          "role": "sink",
+          "start_line": 17
+        },
+        {
+          "anchor": "records = models.list_for_owner(request.user.id)",
+          "end_line": 10,
+          "path": "service/objects.py",
+          "role": "guard",
+          "start_line": 8
+        }
+      ],
+      "title": "Export route returns any record by id"
+    },
+    {
+      "absence_query": {
+        "patterns": [
+          "rate_limit",
+          "ratelimit",
+          "throttle",
+          "limiter",
+          "rate-limit"
+        ],
+        "scope": "inventory",
+        "scope_reason": null
+      },
+      "bucket": "HARDENING",
+      "claim": "The login route accepts unlimited password attempts. No pacing or lockout exists for it, so online guessing is bounded only by network speed.",
+      "control_family": "rate-limiting",
+      "coverage_assertion": {
+        "files_read": [
+          "service/login.py",
+          "service/middleware.py",
+          "service/app.py"
+        ],
+        "window": "login entry point and shared middleware"
+      },
+      "id": "A-0004",
+      "preconditions": [
+        "network access to the login route"
+      ],
+      "severity": "P2",
+      "source_spans": [
+        {
+          "anchor": "@route(\"POST\", \"/login\")",
+          "end_line": 10,
+          "path": "service/login.py",
+          "role": "config",
+          "start_line": 6
+        }
+      ],
+      "title": "No request pacing on the login route"
+    }
+  ],
+  "lens": "contract",
+  "pass": "A",
+  "reviewer": {
+    "kind": "harness",
+    "model": "fixture-model-a",
+    "name": "fixture-harness"
+  },
+  "run": "run-placeholder",
+  "schema": "crosslens.pass/1"
+}

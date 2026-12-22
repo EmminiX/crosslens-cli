@@ -1,0 +1,410 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/EmminiX/crosslens-cli/schemas/assessment.schema.json",
+  "title": "crosslens critique assessment as submitted",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "crosslens.assessment/1"
+    },
+    "finding": {
+      "type": "string",
+      "pattern": "^[AB]-[0-9]{4}$"
+    },
+    "decision": {
+      "enum": [
+        "keep",
+        "downgrade",
+        "rebucket",
+        "merge",
+        "drop",
+        "unresolved"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "receipts": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "string",
+        "pattern": "^R-[0-9]{4,}$"
+      }
+    },
+    "new_bucket": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "enum": [
+            "BLOCKER",
+            "CONFIG_HAZARD",
+            "HARDENING",
+            "FUTURE_FOOTGUN",
+            "DOC_DRIFT"
+          ]
+        }
+      ]
+    },
+    "new_severity": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "enum": [
+            "P0",
+            "P1",
+            "P2",
+            "P3"
+          ]
+        }
+      ]
+    },
+    "merge_into": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^[AB]-[0-9]{4}$"
+        }
+      ]
+    },
+    "search_adequacy": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "enum": [
+            "adequate",
+            "inadequate"
+          ]
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "finding",
+    "decision",
+    "reason",
+    "receipts",
+    "new_bucket",
+    "new_severity",
+    "merge_into",
+    "search_adequacy"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "enum": [
+              "keep",
+              "downgrade",
+              "rebucket",
+              "merge",
+              "drop"
+            ]
+          }
+        },
+        "required": [
+          "decision"
+        ]
+      },
+      "then": {
+        "properties": {
+          "receipts": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "const": "downgrade"
+          }
+        },
+        "required": [
+          "decision"
+        ]
+      },
+      "then": {
+        "properties": {
+          "new_severity": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "const": "rebucket"
+          }
+        },
+        "required": [
+          "decision"
+        ]
+      },
+      "then": {
+        "properties": {
+          "new_bucket": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "const": "merge"
+          }
+        },
+        "required": [
+          "decision"
+        ]
+      },
+      "then": {
+        "properties": {
+          "merge_into": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "stored_assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "crosslens.assessment/1"
+        },
+        "finding": {
+          "type": "string",
+          "pattern": "^[AB]-[0-9]{4}$"
+        },
+        "decision": {
+          "enum": [
+            "keep",
+            "downgrade",
+            "rebucket",
+            "merge",
+            "drop",
+            "unresolved"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "receipts": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "string",
+            "pattern": "^R-[0-9]{4,}$"
+          }
+        },
+        "new_bucket": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "enum": [
+                "BLOCKER",
+                "CONFIG_HAZARD",
+                "HARDENING",
+                "FUTURE_FOOTGUN",
+                "DOC_DRIFT"
+              ]
+            }
+          ]
+        },
+        "new_severity": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "enum": [
+                "P0",
+                "P1",
+                "P2",
+                "P3"
+              ]
+            }
+          ]
+        },
+        "merge_into": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^[AB]-[0-9]{4}$"
+            }
+          ]
+        },
+        "search_adequacy": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "enum": [
+                "adequate",
+                "inadequate"
+              ]
+            }
+          ]
+        },
+        "authority": {
+          "const": "declared"
+        },
+        "reviewer": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "harness",
+                "provider"
+              ]
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "model": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          },
+          "required": [
+            "kind",
+            "name",
+            "model"
+          ]
+        }
+      },
+      "required": [
+        "schema",
+        "finding",
+        "decision",
+        "reason",
+        "receipts",
+        "new_bucket",
+        "new_severity",
+        "merge_into",
+        "search_adequacy",
+        "authority",
+        "reviewer"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "decision": {
+                "enum": [
+                  "keep",
+                  "downgrade",
+                  "rebucket",
+                  "merge",
+                  "drop"
+                ]
+              }
+            },
+            "required": [
+              "decision"
+            ]
+          },
+          "then": {
+            "properties": {
+              "receipts": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "decision": {
+                "const": "downgrade"
+              }
+            },
+            "required": [
+              "decision"
+            ]
+          },
+          "then": {
+            "properties": {
+              "new_severity": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "decision": {
+                "const": "rebucket"
+              }
+            },
+            "required": [
+              "decision"
+            ]
+          },
+          "then": {
+            "properties": {
+              "new_bucket": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "decision": {
+                "const": "merge"
+              }
+            },
+            "required": [
+              "decision"
+            ]
+          },
+          "then": {
+            "properties": {
+              "merge_into": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ],
+      "title": "assessment as stored by the tool"
+    }
+  }
+}
