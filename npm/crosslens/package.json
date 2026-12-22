@@ -1,6 +1,6 @@
 {
   "name": "@mayart-labs/crosslens",
-  "private": true,
+  "publishConfig": { "access": "public" },
   "version": "0.1.0",
   "description": "Launcher for the crosslens binary. The binary itself comes from one platform package.",
   "author": "MayArt Labs",

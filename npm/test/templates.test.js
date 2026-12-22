@@ -42,7 +42,8 @@ test('templates: one launcher and five platform packages, pinned to the launcher
 test('templates: no script of any kind, no dependency but the pinned platform packages', () => {
   for (const pkg of [launcherPkg, ...templates()]) {
     assert.equal(pkg.repository, 'github:EmminiX/crosslens-cli');
-    assert.equal(pkg.private, true, 'publication is still gated');
+    assert.equal(pkg.private, undefined, `${pkg.name} can be published`);
+    assert.deepEqual(pkg.publishConfig, { access: 'public' }, `${pkg.name} publishes publicly, nothing else`);
     assert.equal(pkg.scripts, undefined, `${pkg.name} has no scripts`);
     for (const s of NO_SCRIPT) assert.equal(pkg.scripts?.[s], undefined);
     assert.equal(pkg.dependencies, undefined);

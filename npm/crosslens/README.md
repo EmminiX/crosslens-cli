@@ -6,7 +6,7 @@ platform package in the same scope, which npm installs inside this package's own
 
 ## Install
 
-These candidate packages are private. Public installation requires a verified
+Public installation requires a verified
 publisher and a signed release. After release, obtain the approved package
 name and version independently and use npm's global install with optional
 dependencies enabled. Node.js 18 or later is required.

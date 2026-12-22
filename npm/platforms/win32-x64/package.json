@@ -1,6 +1,6 @@
 {
   "name": "@mayart-labs/crosslens-win32-x64",
-  "private": true,
+  "publishConfig": { "access": "public" },
   "version": "0.1.0",
   "description": "The crosslens binary for win32 on x64, built and untested. Installed through the crosslens package, not on its own.",
   "author": "MayArt Labs",
